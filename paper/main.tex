@@ -1,0 +1,560 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zi}{\mathbb{Z}[i]}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\st}[1]{(\mathrm{#1})}
+
+\title[Fixed-length redundant expansions in the bases $-n+i$]{%
+  Maximal multiplicity of fixed-length redundant expansions\\
+  in the Gaussian bases $-n+i$}
+\author{Yanis Bardes}
+\date{\today}
+\subjclass[2020]{Primary 11A63; Secondary 05A17, 68Q45.}
+\keywords{Canonical number systems, Gaussian integers, redundant digit sets,
+  fixed-length representations, Penney's base, compositions.}
+
+\begin{document}
+
+\begin{abstract}
+For $n \ge 1$, every Gaussian integer has a unique finite expansion in base $-n+i$ with digits
+$0, 1, \dots, n^2$. We add one redundant digit, $n^2+1$, and ask how many words of length $k$ can
+represent the same Gaussian integer. We show that the maximum is always attained at $0$.
+For Penney's base $-1+i$ it equals the number of compositions of $k$ into parts $1, 3, 5$; for
+every $n \ge 2$ it equals, independently of $n$, the number of compositions of $k$ into parts
+$1, 3$. In both cases the representations of $0$ form a free monoid on explicit words of these
+lengths. The proof is a short induction on sums of the counting function over a few neighbouring
+points, with a finite table of cases that does not depend on $n$. We also describe a family of
+maximizers. The main theorems are formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+In base $2$ with the digits $\{0, 1, 2\}$, the number of ways to write an integer is given by
+Stern's diatomic sequence~\cite{Stern1858, Reznick1990}; on the integers below $2^k$ its maximum is
+a Fibonacci number, so it grows like the golden ratio. We study the analogous question for the
+Gaussian integers.
+
+Fix $n \ge 1$ and put
+\[
+  \beta = -n + i, \qquad N = n^2 + 1 = |\beta|^2 .
+\]
+By a theorem of K\'atai and Szab\'o~\cite{KataiSzabo1975} (the case $n = 1$ is due to
+Penney~\cite{Penney1965}; see also Knuth~\cite[\S4.1]{KnuthTAOCP2}), every $z \in \Zi$ has a unique
+finite expansion $z = \sum_j d_j \beta^j$ with digits $d_j \in \{0, \dots, N - 1\}$. We enlarge the
+digit set by one digit,
+\[
+  \cD = \{0, 1, \dots, N\},
+\]
+and count the words of a fixed length. A \emph{word} of length $k$ is a tuple
+$(d_0, \dots, d_{k-1}) \in \cD^k$, written $d_0 d_1 \cdots d_{k-1}$ with the least significant digit
+first; its \emph{value} is $\sum_{j<k} d_j \beta^j$. We set
+\[
+  g_k(z) = \#\Bigl\{ (d_0, \dots, d_{k-1}) \in \cD^k : \sum_{j<k} d_j \beta^j = z \Bigr\}
+  \quad\text{and}\quad M_n(k) = \max_{z \in \Zi} g_k(z).
+\]
+The function $g_k$ depends on $n$; when needed we write $g^{(n)}_k$. Since $\cD$ contains two digits,
+$0$ and $N$, that are congruent modulo $\beta$, the digit set is \emph{redundant} in the sense
+of~\cite[Def.~1.1]{vandeWoestijne2011}, and $g_k(z)$ can exceed $1$.
+
+Equivalently, since $\Z[X]/(X^2 + 2nX + N) \cong \Zi$ via $X \mapsto \beta$, the number $M_n(k)$ is
+the largest number of polynomials of degree less than $k$ with coefficients in $\{0, \dots, N\}$ that
+are congruent modulo $X^2 + 2nX + n^2 + 1$.
+
+\subsection{Results}
+Let $a_k$ be the number of compositions of $k$ into parts $1, 3, 5$, and $b_k$ the number of
+compositions of $k$ into parts $1, 3$ (OEIS~\cite{OEIS} A060961 and A000930):
+\[
+  \sum_{k \ge 0} a_k x^k = \frac{1}{1 - x - x^3 - x^5}, \qquad
+  \sum_{k \ge 0} b_k x^k = \frac{1}{1 - x - x^3}.
+\]
+
+\begin{theorem}\label{thm:main}
+For all $k \ge 0$ and $z \in \Zi$ we have $g_k(z) \le g_k(0)$. Moreover
+\[
+  M_1(k) = g^{(1)}_k(0) = a_k, \qquad M_n(k) = g^{(n)}_k(0) = b_k \quad (n \ge 2).
+\]
+Consequently $M_1(k)^{1/k} \to B \approx 1.5701$, the real root of $x^5 - x^4 - x^2 - 1$, and
+$M_n(k)^{1/k} \to \psi \approx 1.4656$, the real root of $x^3 - x^2 - 1$, for every $n \ge 2$.
+\end{theorem}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+$k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+\midrule
+$M_1(k) = a_k$ & 1 & 1 & 1 & 2 & 3 & 5 & 8 & 12 & 19 & 30 & 47 & 74 & 116 \\
+$M_n(k) = b_k$, $n \ge 2$ & 1 & 1 & 1 & 2 & 3 & 4 & 6 & 9 & 13 & 19 & 28 & 41 & 60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two features are worth stressing. First, the value $g_k(0)$ is easy to compute
+(Proposition~\ref{prop:zero}); the content of the theorem is that no other Gaussian integer has more
+representations. Second, Penney's base is exceptional: for $n \ge 2$ the answer does not depend on $n$,
+and it differs for $n = 1$ because of one extra word representing $0$, of length $5$.
+
+\begin{example}
+For $n = 1$ and $k = 5$, the $a_5 = 5$ words of value $0$ are
+$00000$, $00221$, $02210$, $22100$ and $20111$. They are the products of the words $0$, $221$ and $20111$
+of lengths $1, 3, 5$, matching the compositions $1{+}1{+}1{+}1{+}1$, $1{+}1{+}3$, $1{+}3{+}1$, $3{+}1{+}1$ and $5$.
+\end{example}
+
+The proof of Theorem~\ref{thm:main} (Section~\ref{sec:proof}) shows more: it bounds the sum of
+$g_k$ over a few neighbouring points, for six small patterns of points. These bounds can be proved
+together by induction on $k$, using only the effect of removing the last digit
+(Lemma~\ref{lem:step}). The cases form a table of fixed size: $2$ residue classes for $n = 1$ and
+$6$ ranges of residues for every $n \ge 2$.
+
+In Section~\ref{sec:max} we describe $2N\bigl((n-1)^2 + 1\bigr)$ maximizers of $g_k$; for $n = 1$ these are
+four points. We also show that the same maximal multiplicity occurs in the bases $n \pm i$ and
+$-n - i$.
+
+\subsection{Related work}
+Our count includes \emph{every} word of the given length; no weight is minimized. This distinguishes
+the question from the study of optimal (minimal-weight) representations with redundant digits, as in
+Grabner and Heuberger~\cite{GrabnerHeuberger2006} for base $2$, Heuberger and
+Krenn~\cite{HeubergerKrenn2013} for imaginary quadratic bases, Bla\v{z}ek, Pelantov\'a and
+Svobodov\'a~\cite{Blazek2024} for base $i - 1$, and Grabner and Steiner~\cite{GrabnerSteiner2011},
+who relate the maximal number of optimal representations to a joint spectral radius.
+
+For integer bases, the maximal order of the number of representations with one redundant digit was
+determined by Coons and Spiegelhofer~\cite{CoonsSpiegelhofer2017}; growth rates of $b$-ary
+partition functions are computed through joint spectral radii by Protasov~\cite{Protasov2000}. In
+our setting $g_k$ is computed by a finite automaton, so the growth rate alone could also be
+obtained by such methods (e.g.\ \cite{GuglielmiProtasov2013}); what is new here is the exact value
+of $M_n(k)$ for every $k$, the location of the maximum, and an elementary proof.
+
+On the side of complex bases, Gilbert~\cite{Gilbert1981} determined the quadratic integers that are
+bases of canonical number systems, and in~\cite{Gilbert1982} described the complex numbers with several
+\emph{infinite} expansions in the bases $-n+i$ with the usual digits $\{0, \dots, n^2\}$. In a broader
+direction, Kala and Zindulka~\cite{KalaZindulka2024} study partitions into powers of an algebraic
+number, i.e.\ expansions with unbounded digits. We are not aware of a previous determination of the
+maximal fixed-length multiplicity for a bounded redundant digit set in a Gaussian base.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $n \ge 1$, $\beta = -n + i$, $N = n^2 + 1$ and $\cD = \{0, \dots, N\}$. We also use
+\[
+  \gamma = n + i = -\overline{\beta}.
+\]
+The following facts are immediate.
+\begin{enumerate}
+  \item[(F1)] $\beta\gamma = -N$ and $\gamma = \beta + 2n$.
+  \item[(F2)] $\{1, \gamma\}$ is a $\Z$-basis of $\Zi$.
+  \item[(F3)] The map $\Z/N\Z \to \Zi/(\beta)$ is an isomorphism. So an integer $s$ is divisible by
+    $\beta$ if and only if $N \mid s$, and every $x \in \Zi$ can be written $x = \beta y + \rho$
+    with $y \in \Zi$ and $\rho \in \{0, \dots, N - 1\}$.
+\end{enumerate}
+For (F3): since $i \equiv n \pmod\beta$, every $a + bi$ is congruent to the integer $a + bn$, so the
+map is surjective; it is well defined because $N = \beta\overline\beta \equiv 0$; and both groups have
+$N$ elements, as $|\Zi/(\beta)| = |\beta|^2$.
+
+We also extend the sequences to negative indices so that the recurrences
+\[
+  a_k = a_{k-1} + a_{k-3} + a_{k-5}, \qquad b_k = b_{k-1} + b_{k-3}
+\]
+hold for every $k \ge 0$: $a_{-1} = a_{-2} = a_{-3} = a_{-4} = 0$, $a_{-5} = 1$, and
+$b_{-1} = b_{-2} = 0$, $b_{-3} = 1$. All these values are nonnegative, so both sequences are
+non-decreasing from index $-4$ (respectively $-2$) on.
+
+\begin{lemma}[Removing the last digit]\label{lem:step}
+Let $k \ge 1$, $x = \beta y + \rho$ with $\rho \in \{0, \dots, N-1\}$, and let $p, q \in \Z$. Put
+$s = \rho + p + 2nq$. Then
+\[
+  g_k(x + p + q\gamma) =
+  \begin{cases}
+    g_{k-1}\bigl(y + q - \lfloor s/N \rfloor\, \gamma\bigr) & \text{if } N \nmid s, \\[3pt]
+    g_{k-1}\bigl(y + q - \tfrac{s}{N}\gamma\bigr) + g_{k-1}\bigl(y + q - (\tfrac{s}{N} - 1)\gamma\bigr)
+      & \text{if } N \mid s.
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+By (F1), $x + p + q\gamma = \beta(y + q) + s$. The first digit $d$ of a word with this value satisfies
+$d \equiv s \pmod{\beta}$, that is, $d \equiv s \pmod N$ by (F3). If $N \nmid s$ there is one such digit
+in $\cD$, namely $d = s - N\lfloor s/N \rfloor$; if $N \mid s$ there are two, $d = 0$ and $d = N$. Removing
+$d$ leaves a word of length $k - 1$ with value
+$(x + p + q\gamma - d)/\beta = y + q + \frac{s - d}{N}\cdot\frac{N}{\beta} = y + q - \frac{s-d}{N}\gamma$,
+again by (F1).
+\end{proof}
+
+\begin{proposition}[Representations of zero]\label{prop:zero}
+The words of value $0$ are exactly the concatenations of the following words:
+\[
+  0,\quad 221,\quad 20111 \quad (n = 1); \qquad\qquad 0,\quad (N)(2n)(1) \quad (n \ge 2).
+\]
+Each such word factors uniquely. Hence $g^{(1)}_k(0) = a_k$ and $g^{(n)}_k(0) = b_k$ for $n \ge 2$.
+\end{proposition}
+
+\begin{proof}
+The listed words have value $0$, since $N + 2n\beta + \beta^2 = 0$ and, for $n = 1$,
+$2 + \beta^2 + \beta^3 + \beta^4 = 0$. Concatenating a word of value $0$ multiplies the value of what
+follows by a power of $\beta$, so concatenations have value $0$. No listed word is a prefix of another,
+so factorizations are unique.
+
+Conversely, let $w$ be a nonempty word of value $0$. Its first digit is $0$ or $N$. If it is $0$, the
+rest has value $0$. If it is $N$, the rest has value $-N/\beta = \gamma$, and the digits are then forced
+one by one (each time the value is not divisible by $\beta$, the digit is unique). For $n \ge 2$ we have
+$0 < 2n < N$, so the next digit is $2n$, leaving $(\gamma - 2n)/\beta = 1$; the next digit is $1$,
+leaving $0$. For $n = 1$, $\gamma = 1 + i$ is divisible by $\beta$, so the second digit is $0$ or $2$.
+With $2$ the remaining value is $(1 + i - 2)/\beta = 1$, forcing the digit $1$ and leaving $0$: this gives
+$221$. With $0$ the values $(1+i)/\beta = -i$, then $i$, then $1$ force the digits $1, 1, 1$ and leave $0$:
+this gives $20111$. Induction on the length concludes.
+\end{proof}
+
+\begin{proof}[Proof of the growth rates in Theorem~\ref{thm:main}]
+Let $Q(x) = 1 - x - x^3 - x^5$ and $c_k = a_k$ (for $n = 1$), or $Q(x) = 1 - x - x^3$ and
+$c_k = b_k$ (for $n \ge 2$), so that $\sum_k c_k x^k = 1/Q(x)$. Since compositions can be concatenated,
+$c_{k+l} \ge c_k c_l$, so $\lim c_k^{1/k}$ exists by Fekete's lemma. The function $Q$ decreases on
+$[0, \infty)$ from $1$, so it has a unique positive root $r$, and $|Q(x)| \ge Q(|x|) > 0$ for $|x| < r$.
+Hence $1/Q$ is analytic on $|x| < r$ and unbounded as $x \to r^-$, so the radius of convergence is $r$
+and $\lim c_k^{1/k} = 1/r$. Finally $1/r$ is the positive root of $x^5 Q(1/x) = x^5 - x^4 - x^2 - 1$,
+respectively of $x^3 Q(1/x) = x^3 - x^2 - 1$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+By Proposition~\ref{prop:zero} it remains to show $g_k(z) \le a_k$ (for $n = 1$) and
+$g_k(z) \le b_k$ (for $n \ge 2$). Removing the last digit expresses $g_k$ at one point through $g_{k-1}$
+at one or two points (Lemma~\ref{lem:step}). A bound for a single point therefore cannot be proved by
+induction on its own: we need bounds for sums over a few points, and these sums must reproduce themselves.
+
+\subsection{Six patterns}
+For $x \in \Zi$ consider the following sets of points, and the claimed bounds on the sum of $g_m$ over
+them, at every level $m \ge 0$ and for every $x \in \Zi$:
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Pattern & Points & Bound for $n = 1$ & Bound for $n \ge 2$ \\
+\midrule
+$\st{S}$ & $x$ & $a_m$ & $b_m$ \\
+$\st{P}$ & $x,\ x + \gamma$ & $a_{m+1}$ & $b_{m+1}$ \\
+$\st{Q}$ & $x,\ x + \gamma - 1$ & $a_m + a_{m-2}$ & $b_{m+1}$ \\
+$\st{I}$ & $x,\ x + 1$ & --- & $b_m + b_{m-1}$ \\
+$\st{A}$ & $x,\ x + 1,\ x + \gamma$ & $a_{m+1} + a_{m-1}$ & $b_{m+2}$ \\
+$\st{B}$ & $x,\ x + \gamma - 1,\ x + \gamma$ & $a_{m+1} + a_{m-1}$ & $b_{m+2}$ \\
+$\st{F}$ & $x,\ x + 1,\ x + \gamma,\ x + 1 - \gamma$ & $a_{m+2}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+So for $n = 1$ we use the six patterns S, P, Q, A, B, F, and for $n \ge 2$ the six patterns
+S, P, Q, I, A, B. For example, $\st{P}$ at level $m$ claims
+$g_m(x) + g_m(x + \gamma) \le b_{m+1}$ for all $x$ when $n \ge 2$. The claim $\st{S}$ is
+Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:induction}
+For $n = 1$ the claims S, P, Q, A, B, F hold at every level $m \ge 0$. For $n \ge 2$ the claims
+S, P, Q, I, A, B hold at every level $m \ge 0$.
+\end{proposition}
+
+The proof is by induction on $m$. \emph{Level $0$}: $g_0$ is the indicator function of $\{0\}$, and in
+each pattern the points are distinct, so every sum is at most $1$; every bound equals $1$ at $m = 0$
+(for instance $a_0 + a_{-2} = 1$ and $b_0 + b_{-1} = 1$).
+
+\emph{Induction step.} Let $m \ge 1$ and assume all claims at level $m - 1$. Write $x = \beta y + \rho$
+as in (F3) and let $h = g_{m-1}$. Lemma~\ref{lem:step} replaces each point of a pattern by one or
+two points at level $m - 1$, which we call its \emph{children}. We then group the children of a
+pattern into patterns again, apply the claims at level $m - 1$ to each group, and compare the sum of
+the bounds with the bound to be proved. We write $u = y + 1 - \gamma$.
+
+\subsection{The case $n = 1$}
+Here $N = 2$, $\gamma = 1 + i$ and $\rho \in \{0, 1\}$. Lemma~\ref{lem:step} gives:
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\rho$ & $x$ & $x + 1$ & $x + \gamma$ & $x + \gamma - 1$ & $x + 1 - \gamma$ \\
+\midrule
+$0$ & $y,\ y + \gamma$ & $y$ & $u,\ y + 1$ & $y + 1$ & $y - 1 + \gamma$ \\
+$1$ & $y$ & $y - \gamma,\ y$ & $u$ & $u,\ y + 1$ & $y - 1,\ y - 1 + \gamma$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The children are grouped as follows (the anchor $x$ of each pattern is given in brackets):
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\rho$ & $\st{S}$ & $\st{P}$ & $\st{Q}$ & $\st{A}$ & $\st{B}$ & $\st{F}$ \\
+\midrule
+$0$ & P$[y]$ & F$[y]$ & A$[y]$ & F$[y]$ + S$[y]$ & F$[y]$ + S$[y{+}1]$ & F$[y]$ + Q$[y]$ \\
+$1$ & S$[y]$ & Q$[u]$ & B$[u]$ & A$[y{-}\gamma]$ + S$[y]$ & B$[u]$ + S$[u]$ & F$[y{-}1]$ + Q$[u]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, for $\st{F}$ with $\rho = 1$ the children are $y, y - \gamma, y, u, y - 1, y - 1 + \gamma$;
+the pattern F with anchor $y - 1$ is $\{y - 1, y, y - 1 + \gamma, y - \gamma\}$, and the remaining
+points $u, y$ form Q with anchor $u$ (as $u + \gamma - 1 = y$).
+Adding the bounds at level $m - 1$ of the groups in each cell gives exactly the required bound in
+the row $\rho = 0$ and in the columns Q and F; for instance, in column F the sum is
+$a_{m+1} + (a_{m-1} + a_{m-3}) = a_{m+2}$. The remaining cells (row $\rho = 1$, columns S, P, A and B) require
+respectively
+\begin{gather*}
+  a_{m-1} \le a_m, \qquad a_{m-1} + a_{m-3} \le a_{m+1}, \\
+  a_m + a_{m-2} + a_{m-1} \le a_{m+1} + a_{m-1}.
+\end{gather*}
+They hold because $a_m - a_{m-1} = a_{m-3} + a_{m-5} \ge 0$ and $a_{m+1} - a_m - a_{m-2} = a_{m-4} \ge 0$.
+
+\subsection{The case $n \ge 2$}
+Now $2n < N$, and the integers $1$, $2n - 1$, $2n$ are nonzero and pairwise distinct modulo $N$. The
+residue $\rho$ falls into one of six ranges (the second is empty when $n = 2$), and
+Lemma~\ref{lem:step} gives:
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\rho$ & $x$ & $x + 1$ & $x + \gamma$ & $x + \gamma - 1$ \\
+\midrule
+$0$ & $y,\ y + \gamma$ & $y$ & $y + 1$ & $y + 1$ \\
+$1, \dots, N - 2n - 1$ & $y$ & $y$ & $y + 1$ & $y + 1$ \\
+$N - 2n$ & $y$ & $y$ & $u,\ y + 1$ & $y + 1$ \\
+$N - 2n + 1$ & $y$ & $y$ & $u$ & $u,\ y + 1$ \\
+$N - 2n + 2, \dots, N - 2$ & $y$ & $y$ & $u$ & $u$ \\
+$N - 1$ & $y$ & $y - \gamma,\ y$ & $u$ & $u$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The children are grouped as follows:
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\rho$ & $\st{S}$ & $\st{P}$ & $\st{Q}$ & $\st{I}$ & $\st{A}$ & $\st{B}$ \\
+\midrule
+$0$ & P$[y]$ & A$[y]$ & A$[y]$ & P$[y]$+S$[y]$ & A$[y]$+S$[y]$ & I$[y]$+Q$[y{+}1]$ \\
+$1, \dots, N{-}2n{-}1$ & S$[y]$ & I$[y]$ & I$[y]$ & S$[y]$+S$[y]$ & I$[y]$+S$[y]$ & I$[y]$+S$[y{+}1]$ \\
+$N - 2n$ & S$[y]$ & B$[u]$ & I$[y]$ & S$[y]$+S$[y]$ & B$[u]$+S$[y]$ & I$[y]$+P$[u]$ \\
+$N - 2n + 1$ & S$[y]$ & Q$[u]$ & B$[u]$ & S$[y]$+S$[y]$ & Q$[u]$+S$[y]$ & Q$[u]$+P$[u]$ \\
+$N{-}2n{+}2, \dots, N{-}2$ & S$[y]$ & Q$[u]$ & Q$[u]$ & S$[y]$+S$[y]$ & Q$[u]$+S$[y]$ & Q$[u]$+S$[u]$ \\
+$N - 1$ & S$[y]$ & Q$[u]$ & Q$[u]$ & P$[y{-}\gamma]$+S$[y]$ & P$[y{-}\gamma]$+Q$[u]$ & Q$[u]$+S$[u]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, for $\st{A}$ with $\rho = N - 2n$ the children are $y, y, u, y + 1$; the points
+$u, u + \gamma - 1 = y, u + \gamma = y + 1$ form B with anchor $u$, and the remaining $y$ is S.
+In each cell, the sum of the bounds of the groups at level $m - 1$ is either exactly the required
+bound (by the recurrences $b_{m+1} = b_m + b_{m-2}$ and $b_{m+2} = b_{m+1} + b_{m-1}$), or smaller than
+it by one of the following facts, valid for $m \ge 1$:
+\begin{gather*}
+  b_{m-1} \le b_m, \qquad b_{m-1} + b_{m-2} \le b_{m+1}, \\
+  b_m + b_{m-1} \le b_{m+2}, \qquad 2b_m \le b_{m+2}.
+\end{gather*}
+The first is monotonicity. The second and third follow from the two recurrences above and
+monotonicity. The last follows from $2b_m = b_m + b_{m-1} + b_{m-3}$ and $b_{m-3} \le b_{m-2}$.
+
+This completes the proof of Proposition~\ref{prop:induction}, and hence of Theorem~\ref{thm:main}.
+
+\begin{remark}
+The only place where the two cases differ is the position of $\gamma$ modulo $\beta$: for $n \ge 2$,
+$\gamma \equiv 2n \not\equiv 0$, whereas for $n = 1$ the point $\gamma = 1 + i$ is itself divisible by
+$\beta$. This is also what produces the extra word $20111$ in Proposition~\ref{prop:zero}.
+\end{remark}
+
+\section{Maximizers and other bases}\label{sec:max}
+
+Let $S_k = \sum_{j<k} \beta^j$. Replacing every digit $d$ by $N - d$ shows that
+\begin{equation}\label{eq:complement}
+  g_k(z) = g_k(N S_k - z) \qquad (z \in \Zi).
+\end{equation}
+
+\begin{proposition}\label{prop:argmax}
+Let $k \ge 2$. Every point of $\mathcal{M}_{n,k} = \mathcal{M}^0 \cup (N S_k - \mathcal{M}^0)$, where
+\[
+  \mathcal{M}^0 = \bigl\{ c_1\beta^{k-1} + c_2\beta^{k-2} : 0 \le c_1 \le N - 1,\ 0 \le c_2 \le (n-1)^2 \bigr\},
+\]
+is a maximizer of $g_k$. For $k \ge 4$ these $2N\bigl((n-1)^2 + 1\bigr)$ points are distinct.
+For $n = 1$ this gives the four maximizers $0$, $\beta^{k-1}$, $2S_k$ and $2S_k - \beta^{k-1}$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:zero}, every word of value $0$ and length $k \ge 2$ has last digit at most $1$
+and second-to-last digit at most $2n$. Adding $c_1$ to the last digit and $c_2$ to the second-to-last
+one keeps all digits in $\cD$, since $1 + c_1 \le N$ and $2n + c_2 \le N$. This maps the words of value $0$
+injectively to words of value $c_1\beta^{k-1} + c_2\beta^{k-2}$, so $g_k$ is at least $g_k(0) = M_n(k)$
+there. The second half follows from~\eqref{eq:complement}.
+
+For distinctness, $c_1\beta + c_2$ determines $c_1$ (its imaginary part) and then $c_2$. It remains to
+see that $z + z' \ne N S_k$ for $z, z' \in \mathcal{M}^0$. As $S_k \equiv 1 \pmod\beta$ and
+$N = -\beta\gamma$, the largest power of $\beta$ dividing $N S_k$ is $\beta$ when $n \ge 2$ (because
+$\gamma \not\equiv 0$) and $\beta^2$ when $n = 1$ (because $\gamma = -i\beta$). On the other hand
+$z + z'$ is divisible by $\beta^{k-2}$, and by $\beta^{k-1}$ when $n = 1$ (then $c_2 = 0$); for $k \ge 4$
+this is a higher power.
+\end{proof}
+
+Exhaustive computation shows that for $n = 1$ the maximizers are exactly these four points for every
+$9 \le k \le 22$, and that for $n = 2$ the set $\mathcal{M}_{2,k}$ is the full set of maximizers for
+$8 \le k \le 11$. For small $k$ there are additional maximizers (for $n = 1$, when $k \in \{2, 5, 6, 7, 8\}$).
+
+\begin{proposition}\label{prop:signs}
+The bases $-n + i$, $-n - i$, $n + i$ and $n - i$, with the digits $\{0, \dots, N\}$, have the same
+maximal multiplicity $M_n(k)$ for every $k$.
+\end{proposition}
+
+\begin{proof}
+Complex conjugation of digit words shows $g^{(\overline\beta)}_k(\overline z) = g^{(\beta)}_k(z)$. For the
+base $-\beta$, replace each digit $d_j$ with $j$ odd by $N - d_j$ and keep the others. This is a
+bijection of $\cD^k$, and since $(-\beta)^j = -\beta^j$ for odd $j$,
+\[
+  \sum_{j<k} d_j(-\beta)^j = \sum_{j<k} d'_j\beta^j - N C_k, \qquad
+  C_k = \sum_{\substack{j < k\\ j \text{ odd}}} \beta^j .
+\]
+Hence $g^{(-\beta)}_k(z) = g^{(\beta)}_k(z + N C_k)$. Conjugating once more handles $-\overline\beta$.
+\end{proof}
+
+\section{Open question and verification}\label{sec:final}
+
+\begin{question}
+Is $\mathcal{M}_{n,k}$ the full set of maximizers of $g_k$ for all $n \ge 1$ and all sufficiently large
+$k$ (from $k = 9$ for $n = 1$, from $k = 8$ for $n \ge 2$)?
+\end{question}
+
+\paragraph{Formal proof.}
+Theorem~\ref{thm:main} (apart from the growth rates) is formalized in Lean~4 (version 4.36.0, core
+library only, no \texttt{sorry}, only the standard axioms). In the formal file, $g_k(z)$ is defined
+directly as the number of words of length $k$ whose value is $z$:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean theorem (file \texttt{RedundantPenney.lean}) \\
+\midrule
+$g^{(1)}_k(0) = a_k$ & \texttt{penney\_zero\_eq\_comp} \\
+$g^{(1)}_k(z) \le g^{(1)}_k(0)$ & \texttt{penney\_max\_multiplicity} \\
+$g^{(n)}_k(0) = b_k$ for $n \ge 2$ & \texttt{general\_zero\_eq\_comp} \\
+$g^{(n)}_k(z) \le g^{(n)}_k(0)$ for $n \ge 2$ & \texttt{general\_max\_multiplicity} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The formal proof follows Section~\ref{sec:proof} for all $n \ge 1$, with the same one-digit step,
+the same patterns and the same tables. Section~\ref{sec:max} is not formalized. The file compiles with
+\texttt{lean RedundantPenney.lean} in a few seconds. The script \texttt{verify\_tables.py} checks the
+tables of Section~\ref{sec:proof} cell by cell (for $n = 1$ and $2 \le n \le 40$) and recomputes $M_n(k)$
+and the maximizers by exhaustive enumeration. Both files are provided as ancillary files and at
+\url{https://github.com/sinaayyy/redundant-gaussian-expansions}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blazek2024}
+A.~Bla\v{z}ek, E.~Pelantov\'a, and M.~Svobodov\'a,
+\emph{Optimal representations of Gaussian and Eisenstein integers using digit sets closed under multiplication},
+preprint, \href{https://arxiv.org/abs/2410.02418}{arXiv:2410.02418}, 2024.
+
+\bibitem{CoonsSpiegelhofer2017}
+M.~Coons and L.~Spiegelhofer,
+\emph{The maximal order of hyper-($b$-ary)-expansions},
+Electron. J. Combin. \textbf{24} (2017), no.~1, Paper~1.15.
+\doi{10.37236/5441}
+
+\bibitem{Gilbert1981}
+W.~J.~Gilbert,
+\emph{Radix representations of quadratic fields},
+J. Math. Anal. Appl. \textbf{83} (1981), 264--274.
+\doi{10.1016/0022-247X(81)90262-6}
+
+\bibitem{Gilbert1982}
+W.~J.~Gilbert,
+\emph{Complex numbers with three radix expansions},
+Canad. J. Math. \textbf{34} (1982), no.~6, 1335--1348.
+\doi{10.4153/CJM-1982-093-4}
+
+\bibitem{GrabnerHeuberger2006}
+P.~J.~Grabner and C.~Heuberger,
+\emph{On the number of optimal base $2$ representations of integers},
+Des. Codes Cryptogr. \textbf{40} (2006), no.~1, 25--39.
+\doi{10.1007/s10623-005-6158-y}
+
+\bibitem{GrabnerSteiner2011}
+P.~J.~Grabner and W.~Steiner,
+\emph{Redundancy of minimal weight expansions in Pisot bases},
+Theoret. Comput. Sci. \textbf{412} (2011), no.~45, 6303--6315.
+\doi{10.1016/j.tcs.2011.08.018}
+
+\bibitem{GuglielmiProtasov2013}
+N.~Guglielmi and V.~Yu.~Protasov,
+\emph{Exact computation of joint spectral characteristics of linear operators},
+Found. Comput. Math. \textbf{13} (2013), no.~1, 37--97.
+\doi{10.1007/s10208-012-9121-0}
+
+\bibitem{HeubergerKrenn2013}
+C.~Heuberger and D.~Krenn,
+\emph{Optimality of the width-$w$ non-adjacent form: general characterisation and the case of imaginary quadratic bases},
+J. Th\'eor. Nombres Bordeaux \textbf{25} (2013), no.~2, 353--386.
+\doi{10.5802/jtnb.840}
+
+\bibitem{KalaZindulka2024}
+V.~Kala and M.~Zindulka,
+\emph{Partitions into powers of an algebraic number},
+Ramanujan J. \textbf{64} (2024), no.~2, 537--551.
+\doi{10.1007/s11139-024-00845-2}
+
+\bibitem{KataiSzabo1975}
+I.~K\'atai and J.~Szab\'o,
+\emph{Canonical number systems for complex integers},
+Acta Sci. Math. (Szeged) \textbf{37} (1975), 255--260.
+
+\bibitem{KnuthTAOCP2}
+D.~E.~Knuth,
+\emph{The Art of Computer Programming, Vol.~2: Seminumerical Algorithms},
+3rd ed., Addison--Wesley, Reading, MA, 1997.
+
+\bibitem{OEIS}
+OEIS Foundation Inc.,
+\emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A000930}{A000930} and \href{https://oeis.org/A060961}{A060961},
+\url{https://oeis.org}.
+
+\bibitem{Penney1965}
+W.~Penney,
+\emph{A ``binary'' system for complex numbers},
+J. Assoc. Comput. Mach. \textbf{12} (1965), 247--248.
+
+\bibitem{Protasov2000}
+V.~Yu.~Protasov,
+\emph{Asymptotic behaviour of the partition function},
+Sb. Math. \textbf{191} (2000), no.~3, 381--414.
+
+\bibitem{Reznick1990}
+B.~Reznick,
+\emph{Some binary partition functions},
+in \emph{Analytic Number Theory} (Allerton Park, IL, 1989), Progr. Math., vol.~85,
+Birkh\"auser, Boston, 1990, pp.~451--477.
+
+\bibitem{Stern1858}
+M.~A.~Stern,
+\emph{Ueber eine zahlentheoretische Funktion},
+J. Reine Angew. Math. \textbf{55} (1858), 193--220.
+
+\bibitem{vandeWoestijne2011}
+C.~E.~van de Woestijne,
+\emph{Number systems and the Chinese Remainder Theorem},
+preprint, \href{https://arxiv.org/abs/1106.4219}{arXiv:1106.4219}, 2011.
+
+\end{thebibliography}
+
+\end{document}
