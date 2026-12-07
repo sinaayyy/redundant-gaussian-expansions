@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<defs>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#e11d48"/></marker>
+<marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0284c7"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="12" fill="#fafbfc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="28" y="34" font-size="18" font-weight="700" fill="#0f172a">The Free Monoid of Zero-Sums: Why n = 1 Has an Extra Length-5 Loop</text>
+<text x="28" y="54" font-size="12.5" fill="#475569">Every zero representation is a unique concatenation of primitive closed vector loops &#x2211; d&#x2C7C;&#x3B2;&#x2B2; = 0 in &#x2102;</text>
+<rect x="28" y="76" width="424" height="316" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="42" y="100" font-size="13.5" font-weight="700" fill="#0f172a">A. Penney n = 1 (&#x3B2; = &#x2212;1+i, N = 2 = 2n)</text>
+<text x="42" y="118" font-size="11" fill="#475569">2n = N opens a second branch d&#x2081;=0 &#x21D2; blocks {0, 221, 20111}</text>
+<line x1="58" y1="253.0" x2="422" y2="253.0" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="126.2" y1="132" x2="126.2" y2="366" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="418" y="248.0" font-size="10" fill="#94a3b8" text-anchor="end">Re</text>
+<text x="132.2" y="142" font-size="10" fill="#94a3b8">Im</text>
+<line x1="126.2" y1="253.0" x2="232.0" y2="253.0" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arr-red)"/>
+<line x1="240.0" y1="253.0" x2="132.8" y2="177.0" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arr-red)"/>
+<line x1="126.2" y1="172.3" x2="126.2" y2="245.0" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arr-red)"/>
+<circle cx="126.2" cy="253.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="240.0" cy="253.0" r="4.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="240.0" y="244.0" font-size="10.5" font-weight="600" fill="#e11d48" text-anchor="middle">2+0i</text>
+<circle cx="126.2" cy="172.3" r="4.2" fill="#e11d48" stroke="#ffffff" stroke-width="1.5"/>
+<text x="126.2" y="163.3" font-size="10.5" font-weight="600" fill="#e11d48" text-anchor="middle">0+2i</text>
+<circle cx="126.2" cy="253.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="42" y="366" font-size="11.5" font-weight="700" fill="#e11d48">221 (len 3): 2 + 2&#x3B2; + &#x3B2;&#xB2; = 0</text>
+<line x1="126.2" y1="253.0" x2="232.0" y2="253.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+<line x1="240.0" y1="253.0" x2="240.0" y2="325.7" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+<line x1="240.0" y1="333.7" x2="347.2" y2="257.7" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+<line x1="353.8" y1="253.0" x2="134.2" y2="253.0" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+<circle cx="126.2" cy="253.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="240.0" cy="253.0" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="240.0" y="244.0" font-size="10.5" font-weight="600" fill="#d97706" text-anchor="middle">2+0i</text>
+<circle cx="240.0" cy="253.0" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="240.0" y="244.0" font-size="10.5" font-weight="600" fill="#d97706" text-anchor="middle">2+0i</text>
+<circle cx="240.0" cy="333.7" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="240.0" y="348.7" font-size="10.5" font-weight="600" fill="#d97706" text-anchor="middle">2-2i</text>
+<circle cx="353.8" cy="253.0" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<text x="353.8" y="244.0" font-size="10.5" font-weight="600" fill="#d97706" text-anchor="middle">4+0i</text>
+<circle cx="126.2" cy="253.0" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="42" y="383" font-size="11.5" font-weight="700" fill="#d97706">20111 (len 5): 2 + &#x3B2;&#xB2; + &#x3B2;&#xB3; + &#x3B2;&#x2074; = 0</text>
+<text x="118.2" y="268.0" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">0</text>
+<rect x="468" y="76" width="424" height="316" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="482" y="100" font-size="13.5" font-weight="700" fill="#0f172a">B. General n = 2 (&#x3B2; = &#x2212;2+i, N = 5 &gt; 4 = 2n)</text>
+<text x="482" y="118" font-size="11" fill="#475569">0 &lt; 2n &lt; N forces d&#x2081;=2n &#x21D2; ONLY blocks {0, 541}</text>
+<line x1="498" y1="313.6" x2="862" y2="313.6" stroke="#cbd5e1" stroke-width="1.2"/>
+<line x1="645.0" y1="132" x2="645.0" y2="366" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="858" y="308.6" font-size="10" fill="#94a3b8" text-anchor="end">Re</text>
+<text x="651.0" y="142" font-size="10" fill="#94a3b8">Im</text>
+<line x1="645.0" y1="313.6" x2="812.0" y2="313.6" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<line x1="820.0" y1="313.6" x2="547.2" y2="177.5" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<line x1="540.0" y1="173.9" x2="640.2" y2="307.2" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<circle cx="645.0" cy="313.6" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="820.0" cy="313.6" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+<text x="820.0" y="304.6" font-size="10.5" font-weight="600" fill="#0284c7" text-anchor="middle">5+0i</text>
+<circle cx="540.0" cy="173.9" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+<text x="540.0" y="164.9" font-size="10.5" font-weight="600" fill="#0284c7" text-anchor="middle">-3+4i</text>
+<circle cx="645.0" cy="313.6" r="5.5" fill="#0f172a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="482" y="374" font-size="11.5" font-weight="700" fill="#0284c7">541 (len 3): 5 + 4&#x3B2; + &#x3B2;&#xB2; = 0  (unique non-trivial loop!)</text>
+<text x="637.0" y="328.6" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">0</text>
+</svg>
