@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One extra digit: which point of the plane has the most spellings?</title>
-<meta name="description" content="A visual explanation of a result by Yanis Bardes on writing points of the plane with one digit too many.">
+<title>One extra digit | Un chiffre de trop</title>
+<meta name="description" content="A visual explanation of a result by Yanis Bardes on writing points of the plane with one digit too many. Explication visuelle en anglais et en français.">
 <style>
   .viz-root {
     color-scheme: light;
@@ -15,6 +15,7 @@
     --seq-100: #cce3fd; --seq-200: #9dc8f7; --seq-300: #6aabf1; --seq-400: #338ced;
     --seq-500: #2370cd; --seq-600: #1757ac; --seq-700: #0e3d7e;
   }
+  html[lang="fr"] .en, html[lang="en"] .fr { display: none !important; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--page); color: var(--text-primary);
     font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -22,7 +23,7 @@
   h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
   h2 { font-size: 24px; margin: 0 0 6px; }
   p { margin: 6px 0; }
-  .lead { font-size: 20px; color: var(--text-secondary); max-width: 640px; }
+  .lead { font-size: 20px; color: var(--text-secondary); max-width: 660px; }
   .lead b { color: var(--text-primary); }
   section { margin-top: 56px; }
   .step { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--series-1); margin-bottom: 4px; }
@@ -36,6 +37,7 @@
   .seg button { border: 0; background: var(--surface-1); padding: 5px 11px; font: inherit; font-size: 14px; cursor: pointer; color: var(--text-primary); }
   .seg button + button { border-left: 1px solid var(--axis); }
   .seg button[aria-pressed="true"] { background: var(--text-primary); color: #fff; }
+  .lang { position: fixed; top: 14px; right: 14px; z-index: 20; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
   input[type=range] { width: 170px; vertical-align: middle; accent-color: var(--series-1); }
   canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
   .digitpad button { width: 46px; height: 42px; margin: 0 6px 6px 0; font: 600 19px system-ui, sans-serif;
@@ -50,7 +52,7 @@
     display: flex; align-items: center; justify-content: center; letter-spacing: 2px; }
   .tiles { max-height: 340px; overflow-y: auto; }
   .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); margin: 6px 0 10px; }
-  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+  .legend > span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
     margin-right: 6px; vertical-align: -1px; background: var(--c); }
   .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
   .finding { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
@@ -64,46 +66,60 @@
 </style>
 </head>
 <body class="viz-root">
+<div class="seg lang" role="group" aria-label="Language / Langue">
+  <button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button>
+</div>
 <main>
 
-<h1>One extra digit</h1>
-<p class="lead">When numbers can be written in several ways, which one has the most spellings?
+<h1><span class="en">One extra digit</span><span class="fr">Un chiffre de trop</span></h1>
+<p class="lead en">When numbers can be written in several ways, which one has the most spellings?
 For the points of the plane, the answer is always <b>the center</b>, and the number of spellings is a
 <b>simple tiling count</b>.</p>
-<p class="caption">A result by Yanis Bardes. Everything on this page is computed live in your browser.</p>
+<p class="lead fr">Quand on peut écrire les nombres de plusieurs façons, lequel a le plus d'écritures ?
+Pour les points du plan, la réponse est toujours <b>le centre</b>, et le nombre d'écritures se compte comme
+<b>de simples pavages</b>.</p>
+<p class="caption"><span class="en">A result by Yanis Bardes. Everything on this page is computed live in your browser.</span>
+<span class="fr">Un résultat de Yanis Bardes. Tout ce qui est sur cette page est calculé en direct dans votre navigateur.</span></p>
 
 <section>
-  <div class="step">The question</div>
-  <h2>One digit too many means several spellings</h2>
-  <p>In base 2 we use the digits 0 and 1, and every number has exactly one spelling. Add the digit 2, and the
+  <div class="step"><span class="en">The question</span><span class="fr">La question</span></div>
+  <h2><span class="en">One digit too many means several spellings</span><span class="fr">Un chiffre de trop, plusieurs écritures</span></h2>
+  <p class="en">In base 2 we use the digits 0 and 1, and every number has exactly one spelling. Add the digit 2, and the
     number 4 suddenly has three:</p>
+  <p class="fr">En base 2, on utilise les chiffres 0 et 1, et chaque nombre s'écrit d'une seule façon. Ajoutons le chiffre 2 :
+    le nombre 4 a soudain trois écritures.</p>
   <div class="example"><span>100</span><span>020</span><span>012</span></div>
-  <p>The same happens for the points of a grid, using the complex number &minus;1&nbsp;+&nbsp;i as a base.
+  <p class="en">The same happens for the points of a grid, using the complex number &minus;1&nbsp;+&nbsp;i as a base.
     Each digit moves the point; type a few and watch where you land.</p>
+  <p class="fr">Il se passe la même chose pour les points d'une grille, en prenant le nombre complexe &minus;1&nbsp;+&nbsp;i
+    comme base. Chaque chiffre déplace le point : tapez-en quelques-uns et regardez où vous arrivez.</p>
   <div class="card">
     <div class="row">
       <div class="grow" style="flex-basis:240px">
         <div class="digitpad" role="group" aria-label="Digits">
           <button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button><br>
-          <button class="aux" id="undo">Undo</button><button class="aux" id="clear">Clear</button>
-          <button class="aux" id="zeroword">Example 11102</button>
+          <button class="aux" id="undo"><span class="en">Undo</span><span class="fr">Annuler</span></button>
+          <button class="aux" id="clear"><span class="en">Clear</span><span class="fr">Effacer</span></button>
+          <button class="aux" id="zeroword"><span class="en">Example</span><span class="fr">Exemple</span> 11102</button>
         </div>
         <p class="word" id="wordOut" aria-live="polite"></p>
         <p id="valueOut" class="caption"></p>
       </div>
-      <div class="grow" style="flex-basis:380px"><canvas id="path" width="520" height="340" aria-label="Path of the point as digits are added"></canvas></div>
+      <div class="grow" style="flex-basis:380px"><canvas id="path" width="520" height="340" aria-label="Path of the point"></canvas></div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="step">The answer</div>
-  <h2>The center always wins</h2>
-  <p>Take every word of a given length and count how many land on each point. Darker means more words.
+  <div class="step"><span class="en">The answer</span><span class="fr">La réponse</span></div>
+  <h2><span class="en">The center always wins</span><span class="fr">Le centre gagne toujours</span></h2>
+  <p class="en">Take every word of a given length and count how many land on each point. Darker means more words.
     The circled points hold the record, and the center (orange) is always one of them.</p>
+  <p class="fr">Prenons tous les mots d'une longueur donnée et comptons combien arrivent sur chaque point. Plus c'est foncé,
+    plus il y en a. Les points entourés détiennent le record, et le centre (en orange) en fait toujours partie.</p>
   <div class="card">
     <div class="controls">
-      <label for="kSlider">Word length <span class="num" id="kOut"></span></label>
+      <label for="kSlider"><span class="en">Word length</span><span class="fr">Longueur des mots</span> <span class="num" id="kOut"></span></label>
       <input type="range" id="kSlider" min="2" max="11" value="10">
       <span style="margin-left:auto">Base</span>
       <div class="seg" id="baseSeg">
@@ -118,13 +134,15 @@ For the points of the plane, the answer is always <b>the center</b>, and the num
 </section>
 
 <section>
-  <div class="step">Why</div>
-  <h2>The spellings of the center are tilings</h2>
-  <p>Every word that lands on the center is a chain of a few fixed blocks. So counting them is just
+  <div class="step"><span class="en">Why</span><span class="fr">Pourquoi</span></div>
+  <h2><span class="en">The spellings of the center are tilings</span><span class="fr">Les écritures du centre sont des pavages</span></h2>
+  <p class="en">Every word that lands on the center is a chain of a few fixed blocks. So counting them is just
     counting the ways to tile a strip with these blocks.</p>
+  <p class="fr">Chaque mot qui arrive sur le centre est une suite de quelques blocs fixes. Les compter revient donc à compter
+    les façons de paver une bande avec ces blocs.</p>
   <div class="card">
     <div class="controls">
-      <label for="kSlider2">Length <span class="num" id="kOut2"></span></label>
+      <label for="kSlider2"><span class="en">Length</span><span class="fr">Longueur</span> <span class="num" id="kOut2"></span></label>
       <input type="range" id="kSlider2" min="1" max="9" value="6">
       <span style="margin-left:auto">Base</span>
       <div class="seg" id="baseSeg2">
@@ -139,45 +157,56 @@ For the points of the plane, the answer is always <b>the center</b>, and the num
 </section>
 
 <section>
-  <div class="step">The exception</div>
-  <h2>One base stands out</h2>
-  <p>All the bases &minus;n&nbsp;+&nbsp;i share the same two blocks, and so the same record. Only
+  <div class="step"><span class="en">The exception</span><span class="fr">L'exception</span></div>
+  <h2><span class="en">One base stands out</span><span class="fr">Une base se distingue</span></h2>
+  <p class="en">All the bases &minus;n&nbsp;+&nbsp;i share the same two blocks, and so the same record. Only
     &minus;1&nbsp;+&nbsp;i has an extra block, of length 5, and its record grows faster.</p>
+  <p class="fr">Toutes les bases &minus;n&nbsp;+&nbsp;i ont les deux mêmes blocs, donc le même record. Seule
+    &minus;1&nbsp;+&nbsp;i a un bloc de plus, de longueur 5, et son record grandit plus vite.</p>
   <div class="card">
-    <canvas id="growth" width="800" height="300" aria-label="Record number of spellings by word length"></canvas>
+    <canvas id="growth" width="800" height="300" aria-label="Record by word length"></canvas>
     <div class="legend" style="margin-top:8px">
       <span style="--c: var(--series-1)">base &minus;1+i</span>
-      <span style="--c: var(--series-2)">every other base &minus;n+i</span>
+      <span style="--c: var(--series-2)"><span class="en">every other base &minus;n+i</span><span class="fr">toutes les autres bases &minus;n+i</span></span>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="step">What we proved</div>
-  <h2>In three sentences</h2>
+  <div class="step"><span class="en">What we proved</span><span class="fr">Ce que nous avons démontré</span></div>
+  <h2><span class="en">In three sentences</span><span class="fr">En trois phrases</span></h2>
   <div class="findings">
-    <div class="finding"><div class="big">0 wins</div>
-      <p>For every length and every base &minus;n&nbsp;+&nbsp;i, no point has more spellings than the center.</p></div>
-    <div class="finding"><div class="big">= tilings</div>
-      <p>The record equals the number of ways to tile a strip with blocks of length 1, 3, 5 (base &minus;1&nbsp;+&nbsp;i)
-        or 1, 3 (all other bases).</p></div>
-    <div class="finding"><div class="big">Checked</div>
-      <p>The proof is short, and a computer has verified it line by line in the proof assistant Lean.</p></div>
+    <div class="finding"><div class="big"><span class="en">0 wins</span><span class="fr">0 gagne</span></div>
+      <p class="en">For every length and every base &minus;n&nbsp;+&nbsp;i, no point has more spellings than the center.</p>
+      <p class="fr">Pour toute longueur et toute base &minus;n&nbsp;+&nbsp;i, aucun point n'a plus d'écritures que le centre.</p></div>
+    <div class="finding"><div class="big"><span class="en">= tilings</span><span class="fr">= pavages</span></div>
+      <p class="en">The record equals the number of ways to tile a strip with blocks of length 1, 3, 5 (base &minus;1&nbsp;+&nbsp;i)
+        or 1, 3 (all other bases).</p>
+      <p class="fr">Le record est le nombre de façons de paver une bande avec des blocs de longueur 1, 3, 5 (base &minus;1&nbsp;+&nbsp;i)
+        ou 1, 3 (toutes les autres bases).</p></div>
+    <div class="finding"><div class="big"><span class="en">Checked</span><span class="fr">Vérifié</span></div>
+      <p class="en">The proof is short, and a computer has verified it line by line in the proof assistant Lean.</p>
+      <p class="fr">La preuve est courte, et un ordinateur l'a vérifiée ligne à ligne avec l'assistant de preuve Lean.</p></div>
   </div>
-  <p class="caption" style="margin-top:14px">As far as we know, this question had been answered for base 2 and a few
+  <p class="caption en" style="margin-top:14px">As far as we know, this question had been answered for base 2 and a few
     other bases, but not for these complex bases. It is a small, precise result: a clean answer to a natural question.</p>
+  <p class="caption fr" style="margin-top:14px">À notre connaissance, cette question avait été résolue pour la base 2 et quelques
+    autres bases, mais pas pour ces bases complexes. C'est un résultat modeste et précis : une réponse nette à une question naturelle.</p>
 </section>
 
 <footer>
-  <p><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf">Read the paper (PDF)</a>
-  &middot; <a href="https://github.com/sinaayyy/redundant-gaussian-expansions">Code, Lean proof and checks on GitHub</a></p>
-  <p>Paper: Yanis Bardes, <i>Maximal multiplicity of fixed-length redundant expansions in the Gaussian bases &minus;n&nbsp;+&nbsp;i</i>, 2026.</p>
+  <p><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf"><span class="en">Read the paper (PDF, in English)</span><span class="fr">Lire l'article (PDF, en anglais)</span></a>
+  &middot; <a href="https://github.com/sinaayyy/redundant-gaussian-expansions"><span class="en">Code, Lean proof and checks on GitHub</span><span class="fr">Code, preuve Lean et vérifications sur GitHub</span></a></p>
+  <p><span class="en">Paper:</span><span class="fr">Article :</span> Yanis Bardes, <i>Maximal multiplicity of fixed-length redundant expansions in the Gaussian bases &minus;n&nbsp;+&nbsp;i</i>, 2026.</p>
 </footer>
 </main>
 <div class="tooltip" id="tip"></div>
 
 <script>
 "use strict";
+let LANG = "en";
+const t = (en, fr) => LANG === "fr" ? fr : en;
+const nf = x => x.toLocaleString(LANG === "fr" ? "fr-FR" : "en");
 const css = getComputedStyle(document.body);
 const C = name => css.getPropertyValue(name).trim();
 const SEQ = ["--seq-100","--seq-200","--seq-300","--seq-400","--seq-500","--seq-600","--seq-700"].map(C);
@@ -228,16 +257,16 @@ function drawPath() {
   });
   const [x, y] = pts[pts.length - 1];
   document.getElementById("wordOut").textContent = digits.length ? digits.join("") : " ";
-  document.getElementById("valueOut").textContent = !digits.length ? "Type digits to start."
-    : (x === 0 && y === 0) ? "This word lands back on the center: it is one of the spellings of 0."
-    : `This word lands on the point ${fmt(x, y)}.`;
+  document.getElementById("valueOut").textContent = !digits.length ? t("Type digits to start.", "Tapez des chiffres pour commencer.")
+    : (x === 0 && y === 0) ? t("This word lands back on the center: it is one of the spellings of 0.",
+                               "Ce mot revient au centre : c'est une des écritures de 0.")
+    : t(`This word lands on the point ${fmt(x, y)}.`, `Ce mot arrive sur le point ${fmt(x, y)}.`);
 }
 document.querySelectorAll(".digitpad button[data-d]").forEach(b =>
   b.addEventListener("click", () => { if (digits.length < 12) { digits.push(+b.dataset.d); drawPath(); } }));
 document.getElementById("undo").onclick = () => { digits.pop(); drawPath(); };
 document.getElementById("clear").onclick = () => { digits = []; drawPath(); };
 document.getElementById("zeroword").onclick = () => { digits = [1, 1, 1, 0, 2]; drawPath(); };
-drawPath();
 
 /* ---------- the answer: heat map ---------- */
 const KMAX = { 1: 11, 2: 6, 3: 5 };
@@ -274,8 +303,8 @@ function drawHeat() {
   const cell = Math.max(s, 1.2), recs = [];
   for (const [p, c] of m) {
     const [x, y] = p.split(",").map(Number);
-    const t = max > 1 ? Math.sqrt((c - 1) / (max - 1)) : 1;
-    ctx.fillStyle = SEQ[Math.min(SEQ.length - 1, Math.floor(t * (SEQ.length - 1) + 0.5))];
+    const tt = max > 1 ? Math.sqrt((c - 1) / (max - 1)) : 1;
+    ctx.fillStyle = SEQ[Math.min(SEQ.length - 1, Math.floor(tt * (SEQ.length - 1) + 0.5))];
     ctx.fillRect(ox + x * s, oy - y * s - s, cell, cell);
     if (c === max) recs.push([x, y]);
   }
@@ -285,13 +314,14 @@ function drawHeat() {
     ctx.beginPath(); ctx.arc(ox + x * s + s / 2, oy - y * s - s / 2, ring, 0, 7);
     ctx.lineWidth = zero ? 3 : 2; ctx.strokeStyle = zero ? C("--series-2") : C("--text-primary"); ctx.stroke();
   }
-  const zx = ox + s / 2, zy = oy - s / 2;
+  const zx = ox + s / 2, zy = oy - s / 2, lab = t("center", "centre");
   ctx.font = "700 14px system-ui, sans-serif"; ctx.textAlign = "left";
-  ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.strokeText("center", zx + ring + 6, zy + 5);
-  ctx.fillStyle = C("--series-2"); ctx.fillText("center", zx + ring + 6, zy + 5);
-  document.getElementById("heatNote").textContent =
-    `${Math.pow(heatN * heatN + 2, k).toLocaleString("en")} words of length ${k}. The record is ${max} words, ` +
-    `held by ${recs.length} point${recs.length > 1 ? "s" : ""}, including the center. Hover to read a point.`;
+  ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.strokeText(lab, zx + ring + 6, zy + 5);
+  ctx.fillStyle = C("--series-2"); ctx.fillText(lab, zx + ring + 6, zy + 5);
+  const total = nf(Math.pow(heatN * heatN + 2, k)), np = recs.length;
+  document.getElementById("heatNote").textContent = t(
+    `${total} words of length ${k}. The record is ${max} words, held by ${np} point${np > 1 ? "s" : ""}, including the center. Hover to read a point.`,
+    `${total} mots de longueur ${k}. Le record est de ${max} mots, atteint par ${np} point${np > 1 ? "s" : ""}, dont le centre. Survolez pour lire un point.`);
 }
 heatCv.addEventListener("mousemove", e => {
   if (!heatGeom) return; const r = heatCv.getBoundingClientRect();
@@ -302,7 +332,8 @@ heatCv.addEventListener("mousemove", e => {
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
     const c = m.get((x + dx) + "," + (y + dy)); if (c && (!best || Math.abs(dx) + Math.abs(dy) < best[3])) best = [x + dx, y + dy, c, Math.abs(dx) + Math.abs(dy)];
   }
-  if (best) showTip(e, `point <b>${fmt(best[0], best[1])}</b>: ${best[2]} word${best[2] > 1 ? "s" : ""}`); else hideTip();
+  if (best) showTip(e, t(`point <b>${fmt(best[0], best[1])}</b>: ${best[2]} word${best[2] > 1 ? "s" : ""}`,
+                         `point <b>${fmt(best[0], best[1])}</b> : ${best[2]} mot${best[2] > 1 ? "s" : ""}`)); else hideTip();
 });
 heatCv.addEventListener("mouseleave", hideTip);
 document.getElementById("kSlider").addEventListener("input", drawHeat);
@@ -311,7 +342,6 @@ document.querySelectorAll("#baseSeg button").forEach(b => b.addEventListener("cl
   heatN = +b.dataset.n; const sl = document.getElementById("kSlider");
   sl.max = KMAX[heatN]; if (+sl.value > KMAX[heatN]) sl.value = KMAX[heatN]; drawHeat();
 }));
-drawHeat();
 
 /* ---------- why: tilings ---------- */
 let tileN = 1;
@@ -333,17 +363,19 @@ function drawTiles() {
   const comps = compositions(k, parts);
   const lg = document.getElementById("tileLegend"); lg.innerHTML = "";
   blocks.forEach(b => { const s = document.createElement("span"); s.style.setProperty("--c", C(b.c));
-    s.textContent = `${b.w} (length ${b.w.length})`; lg.appendChild(s); });
-  document.getElementById("tileCount").textContent =
+    s.textContent = t(`${b.w} (length ${b.w.length})`, `${b.w} (longueur ${b.w.length})`); lg.appendChild(s); });
+  document.getElementById("tileCount").textContent = t(
     `${comps.length} words of length ${k} land on the center: one per tiling.` +
-    (tileN === 2 ? " Shown for base −2+i; for −n+i the long block is 1, 2n, n²+1." : "");
+      (tileN === 2 ? " Shown for base −2+i; for −n+i the long block is 1, 2n, n²+1." : ""),
+    `${comps.length} mots de longueur ${k} arrivent sur le centre : un par pavage.` +
+      (tileN === 2 ? " Ici pour la base −2+i ; pour −n+i le grand bloc est 1, 2n, n²+1." : ""));
   const box = document.getElementById("tiles"); box.innerHTML = "";
   for (const comp of comps.slice(0, 60)) {
     const row = document.createElement("div"); row.className = "tilerow";
     for (const p of comp) {
-      const b = byLen[p], t = document.createElement("div"); t.className = "tile";
-      t.style.background = C(b.c); t.style.flex = `0 0 calc(${p} * 40px + ${(p - 1) * 3}px)`;
-      t.textContent = b.w; row.appendChild(t);
+      const b = byLen[p], el = document.createElement("div"); el.className = "tile";
+      el.style.background = C(b.c); el.style.flex = `0 0 calc(${p} * 40px + ${(p - 1) * 3}px)`;
+      el.textContent = b.w; row.appendChild(el);
     }
     box.appendChild(row);
   }
@@ -353,7 +385,6 @@ document.querySelectorAll("#baseSeg2 button").forEach(b => b.addEventListener("c
   document.querySelectorAll("#baseSeg2 button").forEach(o => o.setAttribute("aria-pressed", o === b));
   tileN = +b.dataset.n; drawTiles();
 }));
-drawTiles();
 
 /* ---------- the exception: growth ---------- */
 function seq(parts, K) { const a = [1]; for (let k = 1; k <= K; k++) a.push(parts.reduce((s, p) => s + (k >= p ? a[k - p] : 0), 0)); return a; }
@@ -362,7 +393,7 @@ const growCv = document.getElementById("growth");
 let growGeom = null;
 function drawGrowth(hoverK) {
   const { ctx, W, H } = setupCanvas(growCv);
-  const L = 56, R = 190, T = 16, Bm = 38, ymax = 5000;
+  const L = 56, R = 210, T = 16, Bm = 38, ymax = 5000;
   const X = k => L + (W - L - R) * k / K, Y = v => H - Bm - (H - T - Bm) * v / ymax;
   growGeom = { L, R, W };
   ctx.fillStyle = C("--surface-1"); ctx.fillRect(0, 0, W, H);
@@ -370,12 +401,12 @@ function drawGrowth(hoverK) {
   for (let v = 0; v <= ymax; v += 1000) {
     ctx.strokeStyle = v ? C("--grid") : C("--axis"); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(W - R, Y(v)); ctx.stroke();
-    ctx.fillText(v.toLocaleString("en"), L - 8, Y(v) + 4);
+    ctx.fillText(nf(v), L - 8, Y(v) + 4);
   }
   ctx.textAlign = "center";
   for (let k = 0; k <= K; k += 5) ctx.fillText(k, X(k), H - Bm + 18);
-  ctx.fillText("word length", (L + W - R) / 2, H - 4);
-  const series = [[A, "--series-1", "base −1+i"], [Bs, "--series-2", "every other base"]];
+  ctx.fillText(t("word length", "longueur des mots"), (L + W - R) / 2, H - 4);
+  const series = [[A, "--series-1", t("base −1+i", "base −1+i")], [Bs, "--series-2", t("every other base", "toutes les autres")]];
   for (const [a, col, name] of series) {
     ctx.strokeStyle = C(col); ctx.lineWidth = 2.5; ctx.beginPath();
     a.forEach((v, k) => k ? ctx.lineTo(X(k), Y(v)) : ctx.moveTo(X(k), Y(v))); ctx.stroke();
@@ -383,8 +414,8 @@ function drawGrowth(hoverK) {
     ctx.fillText(name, X(K) + 10, Y(a[K]) + 5);
   }
   ctx.fillStyle = C("--text-secondary"); ctx.font = "13px system-ui, sans-serif";
-  ctx.fillText("× 1.570 per step", X(K) + 10, Y(A[K]) + 22);
-  ctx.fillText("× 1.466 per step", X(K) + 10, Y(Bs[K]) + 22);
+  ctx.fillText(t("× 1.570 per step", "× 1,570 par pas"), X(K) + 10, Y(A[K]) + 22);
+  ctx.fillText(t("× 1.466 per step", "× 1,466 par pas"), X(K) + 10, Y(Bs[K]) + 22);
   if (hoverK != null) {
     ctx.strokeStyle = C("--axis"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(hoverK), T); ctx.lineTo(X(hoverK), H - Bm); ctx.stroke();
     for (const [a, col] of series) { ctx.beginPath(); ctx.arc(X(hoverK), Y(a[hoverK]), 5, 0, 7);
@@ -396,10 +427,23 @@ growCv.addEventListener("mousemove", e => {
   const { L, R, W } = growGeom; const k = Math.round((px - L) / (W - L - R) * K);
   if (k < 0 || k > K) { hideTip(); drawGrowth(); return; }
   drawGrowth(k);
-  showTip(e, `length ${k}<br>base −1+i: <b>${A[k]}</b><br>other bases: <b>${Bs[k]}</b>`);
+  showTip(e, t(`length ${k}<br>base −1+i: <b>${A[k]}</b><br>other bases: <b>${Bs[k]}</b>`,
+               `longueur ${k}<br>base −1+i : <b>${A[k]}</b><br>autres bases : <b>${Bs[k]}</b>`));
 });
 growCv.addEventListener("mouseleave", () => { hideTip(); drawGrowth(); });
-drawGrowth();
+
+/* ---------- language switch ---------- */
+function setLang(l) {
+  LANG = l; document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  drawPath(); drawHeat(); drawTiles(); drawGrowth();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let start = "en";
+try { start = localStorage.getItem("lang") || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en"); } catch (e) {}
+const q = new URLSearchParams(location.search).get("lang"); if (q === "fr" || q === "en") start = q;
+setLang(start);
 </script>
 </body>
 </html>

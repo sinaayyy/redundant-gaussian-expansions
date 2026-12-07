@@ -1,3 +1,5 @@
+**English** | [Français](README.fr.md)
+
 # One extra digit
 
 **When numbers can be written in several ways, which one has the most spellings?**
