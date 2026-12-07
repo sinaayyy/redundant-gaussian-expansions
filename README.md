@@ -10,7 +10,10 @@ In base $2$, every nonnegative integer has a unique expansion with digits $\{0, 
 In the Gaussian integers $\mathbb{Z}[i]$, Penney (1965) and Kátai and Szabó (1975) showed that every element has a unique expansion in base $\beta_n = -n + i$ ($n \ge 1$, $N = n^2 + 1$) with canonical digits $\{0, \dots, N - 1\}$.
 
 What happens when we add **one** redundant digit, allowing $\mathcal{D} = \{0, \dots, N\}$? For each length $k \ge 0$ and $z \in \mathbb{Z}[i]$, let
-$$g_k(z) := \#\left\{(d_0, \dots, d_{k-1}) \in \mathcal{D}^k : \sum_{j=0}^{k-1} d_j (-n + i)^j = z\right\}, \qquad M_n(k) := \max_{z \in \mathbb{Z}[i]} g_k(z).$$
+
+$$
+g_k(z) := \left|\left\{(d_0, \dots, d_{k-1}) \in \mathcal{D}^k : \sum_{j=0}^{k-1} d_j (-n + i)^j = z\right\}\right|, \qquad M_n(k) := \max_{z \in \mathbb{Z}[i]} g_k(z).
+$$
 
 Take Penney's base $n = 1$ ($\beta = -1 + i$, digits $\{0, 1, 2\}$). Because $2 + 2\beta + \beta^2 = 0$, the origin $z = 0$ immediately gains nontrivial words:
 - At $k = 3$, $0$ has **$2$** representations: `(0,0,0)` and `(2,2,1)`.

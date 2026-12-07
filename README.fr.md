@@ -10,7 +10,10 @@ En base $2$, tout entier naturel possède une unique écriture avec les chiffres
 Dans les entiers de Gauss $\mathbb{Z}[i]$, Penney (1965) puis Kátai et Szabó (1975) ont montré que tout élément admet une unique écriture en base $\beta_n = -n + i$ ($n \ge 1$, $N = n^2 + 1$) avec les chiffres canoniques $\{0, \dots, N - 1\}$.
 
 Que se passe-t-il si l'on ajoute **un seul** chiffre redondant, avec $\mathcal{D} = \{0, \dots, N\}$ ? Pour chaque longueur $k \ge 0$ et chaque $z \in \mathbb{Z}[i]$, posons
-$$g_k(z) := \#\left\{(d_0, \dots, d_{k-1}) \in \mathcal{D}^k : \sum_{j=0}^{k-1} d_j (-n + i)^j = z\right\}, \qquad M_n(k) := \max_{z \in \mathbb{Z}[i]} g_k(z).$$
+
+$$
+g_k(z) := \left|\left\{(d_0, \dots, d_{k-1}) \in \mathcal{D}^k : \sum_{j=0}^{k-1} d_j (-n + i)^j = z\right\}\right|, \qquad M_n(k) := \max_{z \in \mathbb{Z}[i]} g_k(z).
+$$
 
 Prenons la base de Penney $n = 1$ ($\beta = -1 + i$, chiffres $\{0, 1, 2\}$). Comme $2 + 2\beta + \beta^2 = 0$, l'origine $z = 0$ possède aussitôt des écritures non triviales :
 - Pour $k = 3$, $0$ a **$2$** écritures : `(0,0,0)` et `(2,2,1)`.
