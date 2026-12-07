@@ -3,208 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One extra digit: counting the ways to write a point of the plane</title>
-<meta name="description" content="A visual explanation of a result on redundant expansions in the complex bases -n+i.">
+<title>One extra digit: which point of the plane has the most spellings?</title>
+<meta name="description" content="A visual explanation of a result by Yanis Bardes on writing points of the plane with one digit too many.">
 <style>
   .viz-root {
     color-scheme: light;
-    --surface-1: #ffffff;
-    --page: #f9f9f9;
-    --text-primary: #191919;
-    --text-secondary: #666666;
-    --grid: #e7e7e7;
-    --axis: #c2c2c2;
-    --border: rgba(11,11,11,0.10);
-    --series-1: #257de0;
-    --series-2: #f47230;
-    --series-3: #00b894;
+    --surface-1: #ffffff; --page: #f6f7f9;
+    --text-primary: #191919; --text-secondary: #5f6368;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.08);
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
     --seq-100: #cce3fd; --seq-200: #9dc8f7; --seq-300: #6aabf1; --seq-400: #338ced;
     --seq-500: #2370cd; --seq-600: #1757ac; --seq-700: #0e3d7e;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--page); color: var(--text-primary);
-    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-  }
-  main { max-width: 820px; margin: 0 auto; padding: 40px 20px 80px; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
-  h2 { font-size: 21px; margin: 48px 0 8px; }
-  p { margin: 8px 0; }
-  .lead { color: var(--text-secondary); font-size: 17px; }
-  .card {
-    background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
-    padding: 18px; margin: 16px 0;
-  }
-  .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 12px; }
-  .controls label { color: var(--text-secondary); font-size: 14px; }
+  body { margin: 0; background: var(--page); color: var(--text-primary);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 24px; margin: 0 0 6px; }
+  p { margin: 6px 0; }
+  .lead { font-size: 20px; color: var(--text-secondary); max-width: 640px; }
+  .lead b { color: var(--text-primary); }
+  section { margin-top: 56px; }
+  .step { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--series-1); margin-bottom: 4px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-top: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .caption { font-size: 14px; color: var(--text-secondary); margin-top: 10px; }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .row > .grow { flex: 1 1 300px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; font-size: 14px; color: var(--text-secondary); }
   .seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
-  .seg button {
-    border: 0; background: var(--surface-1); padding: 6px 12px; font: inherit; font-size: 14px;
-    cursor: pointer; color: var(--text-primary);
-  }
+  .seg button { border: 0; background: var(--surface-1); padding: 5px 11px; font: inherit; font-size: 14px; cursor: pointer; color: var(--text-primary); }
   .seg button + button { border-left: 1px solid var(--axis); }
   .seg button[aria-pressed="true"] { background: var(--text-primary); color: #fff; }
-  input[type=range] { width: 180px; vertical-align: middle; }
-  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
-  canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
-  .tooltip {
-    position: fixed; pointer-events: none; background: var(--text-primary); color: #fff;
-    font-size: 13px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .12s;
-    white-space: nowrap; z-index: 10;
-  }
-  .note { color: var(--text-secondary); font-size: 14px; }
-  .digitpad button {
-    width: 44px; height: 40px; margin-right: 6px; font: 600 18px system-ui, sans-serif;
-    border: 1px solid var(--axis); border-radius: 8px; background: var(--surface-1); cursor: pointer;
-  }
+  input[type=range] { width: 170px; vertical-align: middle; accent-color: var(--series-1); }
+  canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
+  .digitpad button { width: 46px; height: 42px; margin: 0 6px 6px 0; font: 600 19px system-ui, sans-serif;
+    border: 1px solid var(--axis); border-radius: 10px; background: var(--surface-1); cursor: pointer; }
   .digitpad button.aux { width: auto; padding: 0 12px; font-size: 14px; font-weight: 500; }
-  .word { font: 600 24px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 3px; min-height: 34px; }
-  .tilerow { display: flex; gap: 2px; margin: 3px 0; }
-  .tile {
-    height: 26px; border-radius: 4px; color: #fff; font: 600 13px ui-monospace, Menlo, monospace;
-    display: flex; align-items: center; justify-content: center; letter-spacing: 2px;
-  }
-  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); margin-top: 8px; }
-  .legend span::before {
-    content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
-    margin-right: 6px; vertical-align: -1px; background: var(--c);
-  }
-  .tiles { max-height: 360px; overflow-y: auto; }
-  .scale { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); margin-top: 8px; }
-  .scale .bar { height: 10px; width: 160px; border-radius: 3px;
-    background: linear-gradient(90deg, var(--seq-100), var(--seq-300), var(--seq-500), var(--seq-700)); }
-  .short ol { margin: 6px 0 0; padding-left: 22px; }
-  .short li { margin: 6px 0; }
-  .kicker { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
-  .new li { margin: 6px 0; }
-  footer { margin-top: 56px; font-size: 14px; color: var(--text-secondary); }
+  .word { font: 600 30px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 4px; min-height: 40px; margin: 6px 0; }
+  .example { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .example span { font: 600 20px ui-monospace, Menlo, monospace; background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 12px; letter-spacing: 2px; }
+  .tilerow { display: flex; gap: 3px; margin: 4px 0; }
+  .tile { height: 30px; border-radius: 6px; color: #fff; font: 600 14px ui-monospace, Menlo, monospace;
+    display: flex; align-items: center; justify-content: center; letter-spacing: 2px; }
+  .tiles { max-height: 340px; overflow-y: auto; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); margin: 6px 0 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px;
+    margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+  .finding { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .finding .big { font-size: 30px; font-weight: 700; line-height: 1.1; margin-bottom: 6px; color: var(--series-1); }
+  .finding p { font-size: 15px; color: var(--text-secondary); }
+  .tooltip { position: fixed; pointer-events: none; background: var(--text-primary); color: #fff; font-size: 13px;
+    padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .12s; white-space: nowrap; z-index: 10; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  footer { margin-top: 64px; font-size: 14px; color: var(--text-secondary); border-top: 1px solid var(--border); padding-top: 18px; }
   a { color: var(--seq-600); }
 </style>
 </head>
 <body class="viz-root">
 <main>
 
-<h1>One extra digit: how many ways to write a point of the plane?</h1>
-<p class="lead">A visual tour of a result by Yanis Bardes on redundant number systems in the complex plane.</p>
+<h1>One extra digit</h1>
+<p class="lead">When numbers can be written in several ways, which one has the most spellings?
+For the points of the plane, the answer is always <b>the center</b>, and the number of spellings is a
+<b>simple tiling count</b>.</p>
+<p class="caption">A result by Yanis Bardes. Everything on this page is computed live in your browser.</p>
 
-<div class="card short">
-  <p class="kicker">In short</p>
-  <ol>
-    <li>Points of the plane can be written with digits, like numbers. If we allow <b>one digit too many</b>,
-      the same point can be written in several ways.</li>
-    <li>For each length of word, we find <b>which point has the most spellings, and how many</b>:
-      it is always the center <b>0</b>, and the number of spellings equals the number of ways to tile a strip
-      with tiles of a few fixed lengths.</li>
-    <li>This holds for a whole family of bases. One base, Penney's base &minus;1&nbsp;+&nbsp;i, is the
-      <b>only exception</b>: it has one extra tile, which makes its count grow faster.</li>
-  </ol>
-</div>
-
-<h2>1. Writing numbers with one digit too many</h2>
-<p>In base 2 we normally use the digits 0 and 1, and every number is written in exactly one way.
-Allow a third digit, 2, and some numbers get several spellings. For instance, the number 4 can be written
-<span class="num">100</span>, <span class="num">020</span> or <span class="num">012</span>, since
-1&middot;4 = 2&middot;2 = 1&middot;2 + 2&middot;1 = 4.</p>
-<p>The question is simple: <b>with words of a given length, which number has the most spellings, and how many?</b>
-We ask it not for ordinary numbers, but for points of the plane.</p>
-
-<h2>2. A base for the points of the plane</h2>
-<p>The points with integer coordinates form a grid. In 1965, Penney noticed that the complex number
-<b>&minus;1 + i</b> works as a base for this grid: multiplying by it turns a point by 135&deg; and moves it
-away from the center, much like multiplying by 2 shifts a binary number. With the digits 0 and 1,
-every grid point is written in exactly one way. More generally the base &minus;n + i works with the
-digits 0, 1, &hellip;, n&sup2;.</p>
-<p>Type digits below (base &minus;1 + i, digits 0, 1, 2). As in ordinary numbers, each new digit multiplies
-what you have by the base and adds the digit.</p>
-<div class="card">
-  <div class="digitpad" role="group" aria-label="Digits">
-    <button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button>
-    <button class="aux" id="undo">Undo</button><button class="aux" id="clear">Clear</button>
-    <button class="aux" id="zeroword">Try 11102</button>
-  </div>
-  <p class="word" id="wordOut" aria-live="polite"></p>
-  <p id="valueOut" class="note"></p>
-  <canvas id="path" width="760" height="380" aria-label="Path of the point while digits are added"></canvas>
-</div>
-
-<h2>3. How many words land on each point?</h2>
-<p>Now take <b>all</b> words of a fixed length and plot, for each grid point, how many of them land on it.
-Darker means more words. Hover to read the count. The circled points are the record holders.</p>
-<div class="card">
-  <div class="controls">
-    <label>Base</label>
-    <div class="seg" id="baseSeg">
-      <button data-n="1" aria-pressed="true">&minus;1 + i</button>
-      <button data-n="2" aria-pressed="false">&minus;2 + i</button>
-      <button data-n="3" aria-pressed="false">&minus;3 + i</button>
+<section>
+  <div class="step">The question</div>
+  <h2>One digit too many means several spellings</h2>
+  <p>In base 2 we use the digits 0 and 1, and every number has exactly one spelling. Add the digit 2, and the
+    number 4 suddenly has three:</p>
+  <div class="example"><span>100</span><span>020</span><span>012</span></div>
+  <p>The same happens for the points of a grid, using the complex number &minus;1&nbsp;+&nbsp;i as a base.
+    Each digit moves the point; type a few and watch where you land.</p>
+  <div class="card">
+    <div class="row">
+      <div class="grow" style="flex-basis:240px">
+        <div class="digitpad" role="group" aria-label="Digits">
+          <button data-d="0">0</button><button data-d="1">1</button><button data-d="2">2</button><br>
+          <button class="aux" id="undo">Undo</button><button class="aux" id="clear">Clear</button>
+          <button class="aux" id="zeroword">Example 11102</button>
+        </div>
+        <p class="word" id="wordOut" aria-live="polite"></p>
+        <p id="valueOut" class="caption"></p>
+      </div>
+      <div class="grow" style="flex-basis:380px"><canvas id="path" width="520" height="340" aria-label="Path of the point as digits are added"></canvas></div>
     </div>
-    <label for="kSlider">Word length <span class="num" id="kOut"></span></label>
-    <input type="range" id="kSlider" min="1" max="11" value="8">
   </div>
-  <canvas id="heat" width="760" height="520" aria-label="Number of words landing on each point"></canvas>
-  <div class="scale"><span>1 word</span><span class="bar"></span><span id="maxOut"></span></div>
-  <p id="heatNote" class="note"></p>
-</div>
-<p>Whatever the base and the length, the point <b>0</b> is always among the record holders.
-This is the main theorem: no point of the plane has more spellings than 0.</p>
+</section>
 
-<h2>4. Why 0 wins: building blocks</h2>
-<p>The words that land on 0 have a simple structure: they are exactly the words obtained by gluing
-a few fixed blocks together, in any order. So counting them is like counting the ways to tile a strip.</p>
-<div class="card">
-  <div class="controls">
-    <label>Base</label>
-    <div class="seg" id="baseSeg2">
-      <button data-n="1" aria-pressed="true">&minus;1 + i</button>
-      <button data-n="2" aria-pressed="false">&minus;n + i, n &ge; 2</button>
+<section>
+  <div class="step">The answer</div>
+  <h2>The center always wins</h2>
+  <p>Take every word of a given length and count how many land on each point. Darker means more words.
+    The circled points hold the record, and the center (orange) is always one of them.</p>
+  <div class="card">
+    <div class="controls">
+      <label for="kSlider">Word length <span class="num" id="kOut"></span></label>
+      <input type="range" id="kSlider" min="2" max="11" value="10">
+      <span style="margin-left:auto">Base</span>
+      <div class="seg" id="baseSeg">
+        <button data-n="1" aria-pressed="true">&minus;1+i</button>
+        <button data-n="2" aria-pressed="false">&minus;2+i</button>
+        <button data-n="3" aria-pressed="false">&minus;3+i</button>
+      </div>
     </div>
-    <label for="kSlider2">Length <span class="num" id="kOut2"></span></label>
-    <input type="range" id="kSlider2" min="1" max="10" value="5">
+    <canvas id="heat" width="800" height="500" aria-label="Number of words landing on each point"></canvas>
+    <p id="heatNote" class="caption"></p>
   </div>
-  <p class="note">Each row is one word that lands on 0: read the coloured blocks from left to right to spell it.</p>
-  <div class="legend" id="tileLegend"></div>
-  <p id="tileCount" class="note"></p>
-  <div class="tiles" id="tiles"></div>
-</div>
-<p>For the base &minus;1 + i the blocks have lengths 1, 3 and 5. For every base &minus;n + i with n &ge; 2
-there are only two blocks, of lengths 1 and 3, so the count does not depend on n. The base &minus;1 + i is
-the only exception, because of its extra block of length 5.</p>
+</section>
 
-<h2>5. How fast the record grows</h2>
-<p>The record grows exponentially with the length: it is multiplied by about <b>1.570</b> at each step for
-the base &minus;1 + i, and by about <b>1.466</b> for all the other bases.</p>
-<div class="card">
-  <canvas id="growth" width="760" height="320" aria-label="Record number of spellings by word length"></canvas>
-  <div class="legend">
-    <span style="--c: var(--series-1)">base &minus;1 + i</span>
-    <span style="--c: var(--series-2)">bases &minus;n + i, n &ge; 2</span>
+<section>
+  <div class="step">Why</div>
+  <h2>The spellings of the center are tilings</h2>
+  <p>Every word that lands on the center is a chain of a few fixed blocks. So counting them is just
+    counting the ways to tile a strip with these blocks.</p>
+  <div class="card">
+    <div class="controls">
+      <label for="kSlider2">Length <span class="num" id="kOut2"></span></label>
+      <input type="range" id="kSlider2" min="1" max="9" value="6">
+      <span style="margin-left:auto">Base</span>
+      <div class="seg" id="baseSeg2">
+        <button data-n="1" aria-pressed="true">&minus;1+i</button>
+        <button data-n="2" aria-pressed="false">&minus;n+i, n &ge; 2</button>
+      </div>
+    </div>
+    <div class="legend" id="tileLegend"></div>
+    <div class="tiles" id="tiles"></div>
+    <p id="tileCount" class="caption"></p>
   </div>
-</div>
+</section>
 
-<h2>6. What is new here</h2>
-<div class="card new">
-  <ul>
-    <li><b>The exact answer.</b> Mathematicians have long studied these redundant ways of writing numbers,
-      mostly to find the shortest or lightest spelling. Counting <i>all</i> spellings of a given length and finding
-      the record holder had been done for ordinary base 2 and a few other bases, but, as far as we know, not for
-      the complex bases &minus;n&nbsp;+&nbsp;i. Here the answer is exact, for every length.</li>
-    <li><b>A simple reason.</b> The record is always at 0, and the words that land on 0 are exactly the
-      tilings by a few blocks. So a question about the plane turns into counting tilings of a strip.</li>
-    <li><b>An exception explained.</b> All bases &minus;n&nbsp;+&nbsp;i behave the same, except Penney's base
-      &minus;1&nbsp;+&nbsp;i, because of one extra block.</li>
-    <li><b>A short proof, checked by computer.</b> The proof fits in a few pages and the two main theorems
-      are verified line by line in the proof assistant Lean.</li>
-  </ul>
-  <p class="note">It is a small, precise result, not a new theory: a clean answer to a natural question.</p>
-</div>
+<section>
+  <div class="step">The exception</div>
+  <h2>One base stands out</h2>
+  <p>All the bases &minus;n&nbsp;+&nbsp;i share the same two blocks, and so the same record. Only
+    &minus;1&nbsp;+&nbsp;i has an extra block, of length 5, and its record grows faster.</p>
+  <div class="card">
+    <canvas id="growth" width="800" height="300" aria-label="Record number of spellings by word length"></canvas>
+    <div class="legend" style="margin-top:8px">
+      <span style="--c: var(--series-1)">base &minus;1+i</span>
+      <span style="--c: var(--series-2)">every other base &minus;n+i</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="step">What we proved</div>
+  <h2>In three sentences</h2>
+  <div class="findings">
+    <div class="finding"><div class="big">0 wins</div>
+      <p>For every length and every base &minus;n&nbsp;+&nbsp;i, no point has more spellings than the center.</p></div>
+    <div class="finding"><div class="big">= tilings</div>
+      <p>The record equals the number of ways to tile a strip with blocks of length 1, 3, 5 (base &minus;1&nbsp;+&nbsp;i)
+        or 1, 3 (all other bases).</p></div>
+    <div class="finding"><div class="big">Checked</div>
+      <p>The proof is short, and a computer has verified it line by line in the proof assistant Lean.</p></div>
+  </div>
+  <p class="caption" style="margin-top:14px">As far as we know, this question had been answered for base 2 and a few
+    other bases, but not for these complex bases. It is a small, precise result: a clean answer to a natural question.</p>
+</section>
 
 <footer>
-  <p>Paper: <i>Maximal multiplicity of fixed-length redundant expansions in the Gaussian bases &minus;n + i</i>
-  (<a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf">PDF</a>).
-  The two main theorems are checked by computer in the proof assistant Lean
-  (<a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/lean/RedundantPenney.lean">source</a>).
-  Code and paper: <a href="https://github.com/sinaayyy/redundant-gaussian-expansions">github.com/sinaayyy/redundant-gaussian-expansions</a>.</p>
-  <p>All pictures on this page are computed live in your browser from the definitions.</p>
+  <p><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf">Read the paper (PDF)</a>
+  &middot; <a href="https://github.com/sinaayyy/redundant-gaussian-expansions">Code, Lean proof and checks on GitHub</a></p>
+  <p>Paper: Yanis Bardes, <i>Maximal multiplicity of fixed-length redundant expansions in the Gaussian bases &minus;n&nbsp;+&nbsp;i</i>, 2026.</p>
 </footer>
 </main>
 <div class="tooltip" id="tip"></div>
@@ -224,15 +191,15 @@ function fmt(x, y) {
   return x + (y < 0 ? " − " : " + ") + im;
 }
 function setupCanvas(cv) {
-  const r = window.devicePixelRatio || 1, w = cv.width, h = cv.height;
-  if (!cv.dataset.w) { cv.dataset.w = w; cv.dataset.h = h; }
+  const r = window.devicePixelRatio || 1;
+  if (!cv.dataset.w) { cv.dataset.w = cv.width; cv.dataset.h = cv.height; }
   const W = +cv.dataset.w, H = +cv.dataset.h;
   cv.width = W * r; cv.height = H * r;
   const ctx = cv.getContext("2d"); ctx.setTransform(r, 0, 0, r, 0, 0);
   return { ctx, W, H };
 }
 
-/* ---------- section 2: digit builder (base -1+i) ---------- */
+/* ---------- the question: digit builder (base -1+i) ---------- */
 let digits = [1, 1, 1, 0, 2];
 const pathCv = document.getElementById("path");
 function horner(ds, n) { let x = 0, y = 0; const pts = [[0, 0]];
@@ -250,38 +217,33 @@ function drawPath() {
   for (let i = -ny; i <= ny; i++) { ctx.beginPath(); ctx.moveTo(0, cy - i * s); ctx.lineTo(W, cy - i * s); ctx.stroke(); }
   ctx.strokeStyle = C("--axis");
   ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
-  ctx.strokeStyle = C("--series-1"); ctx.lineWidth = 2; ctx.beginPath();
+  ctx.strokeStyle = C("--series-1"); ctx.lineWidth = 2.5; ctx.beginPath();
   pts.forEach(([x, y], i) => { const X = cx + x * s, Y = cy - y * s; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
   ctx.stroke();
   pts.forEach(([x, y], i) => {
-    const X = cx + x * s, Y = cy - y * s;
-    ctx.beginPath(); ctx.arc(X, Y, i === pts.length - 1 ? 7 : 4, 0, 7);
-    ctx.fillStyle = i === pts.length - 1 ? C("--series-2") : C("--series-1");
+    const X = cx + x * s, Y = cy - y * s, last = i === pts.length - 1;
+    ctx.beginPath(); ctx.arc(X, Y, last ? 9 : 5, 0, 7);
+    ctx.fillStyle = last ? C("--series-2") : C("--series-1");
     ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C("--surface-1"); ctx.stroke();
   });
-  ctx.font = "600 12px system-ui, sans-serif"; ctx.fillStyle = C("--text-secondary"); ctx.textAlign = "left";
-  const seen = new Map();
-  pts.forEach(([px, py], i) => { if (i === 0) return; const key = px + "," + py, k = seen.get(key) || 0; seen.set(key, k + 1);
-    ctx.fillText(String(i), cx + px * s + 9, cy - py * s - 8 + 13 * k); });
   const [x, y] = pts[pts.length - 1];
   document.getElementById("wordOut").textContent = digits.length ? digits.join("") : " ";
-  document.getElementById("valueOut").textContent = digits.length
-    ? `This word lands on the point ${fmt(x, y)}` + (x === 0 && y === 0 ? ", back at the center." : ".")
-    : "Start typing digits. The path shows the point after each digit.";
-  if (digits.length) document.getElementById("valueOut").textContent += " The small numbers give the point after each digit.";
+  document.getElementById("valueOut").textContent = !digits.length ? "Type digits to start."
+    : (x === 0 && y === 0) ? "This word lands back on the center: it is one of the spellings of 0."
+    : `This word lands on the point ${fmt(x, y)}.`;
 }
 document.querySelectorAll(".digitpad button[data-d]").forEach(b =>
-  b.addEventListener("click", () => { if (digits.length < 14) { digits.push(+b.dataset.d); drawPath(); } }));
+  b.addEventListener("click", () => { if (digits.length < 12) { digits.push(+b.dataset.d); drawPath(); } }));
 document.getElementById("undo").onclick = () => { digits.pop(); drawPath(); };
 document.getElementById("clear").onclick = () => { digits = []; drawPath(); };
 document.getElementById("zeroword").onclick = () => { digits = [1, 1, 1, 0, 2]; drawPath(); };
 drawPath();
 
-/* ---------- section 3: heat map of the number of words per point ---------- */
+/* ---------- the answer: heat map ---------- */
 const KMAX = { 1: 11, 2: 6, 3: 5 };
 let heatN = 1;
 const cache = {};
-function counts(n, k) {   // Map "x,y" -> number of words of length k (digits 0..n^2+1) with that value
+function counts(n, k) {
   const key = n + ":" + k; if (cache[key]) return cache[key];
   let m = new Map([["0,0", 1]]); const N = n * n + 1;
   for (let j = 0; j < k; j++) {
@@ -305,15 +267,11 @@ function drawHeat() {
   for (const [p, c] of m) { const [x, y] = p.split(",").map(Number);
     xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); ymin = Math.min(ymin, y); ymax = Math.max(ymax, y); max = Math.max(max, c); }
   const { ctx, W, H } = setupCanvas(heatCv);
-  const pad = 14, s = Math.min((W - 2 * pad) / (xmax - xmin + 1), (H - 2 * pad) / (ymax - ymin + 1));
+  const pad = 16, s = Math.min((W - 2 * pad) / (xmax - xmin + 1), (H - 2 * pad) / (ymax - ymin + 1));
   const ox = (W - s * (xmax - xmin + 1)) / 2 - xmin * s, oy = (H - s * (ymax - ymin + 1)) / 2 + ymax * s;
   heatGeom = { s, ox, oy, m };
   ctx.fillStyle = C("--surface-1"); ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = C("--axis"); ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
-  ctx.beginPath(); ctx.moveTo(ox + s / 2, 0); ctx.lineTo(ox + s / 2, H); ctx.moveTo(0, oy - s / 2); ctx.lineTo(W, oy - s / 2); ctx.stroke();
-  ctx.setLineDash([]);
-  const cell = Math.max(s, 1.2);
-  const recs = [];
+  const cell = Math.max(s, 1.2), recs = [];
   for (const [p, c] of m) {
     const [x, y] = p.split(",").map(Number);
     const t = max > 1 ? Math.sqrt((c - 1) / (max - 1)) : 1;
@@ -321,22 +279,23 @@ function drawHeat() {
     ctx.fillRect(ox + x * s, oy - y * s - s, cell, cell);
     if (c === max) recs.push([x, y]);
   }
-  ctx.lineWidth = 2;
+  const ring = recs.length > 12 ? Math.max(5, s) : Math.max(9, s * 1.1);
   for (const [x, y] of recs) {
-    ctx.beginPath(); ctx.arc(ox + x * s + s / 2, oy - y * s - s / 2, recs.length > 12 ? Math.max(4, s) : Math.max(7, s * 0.9), 0, 7);
-    ctx.strokeStyle = (x === 0 && y === 0) ? C("--series-2") : C("--text-primary"); ctx.stroke();
+    const zero = x === 0 && y === 0;
+    ctx.beginPath(); ctx.arc(ox + x * s + s / 2, oy - y * s - s / 2, ring, 0, 7);
+    ctx.lineWidth = zero ? 3 : 2; ctx.strokeStyle = zero ? C("--series-2") : C("--text-primary"); ctx.stroke();
   }
-  ctx.fillStyle = C("--text-primary"); ctx.font = "600 13px system-ui, sans-serif";
-  ctx.fillText("0", ox + s / 2 + Math.max(9, s), oy - s / 2 - Math.max(9, s));
-  document.getElementById("maxOut").textContent = `${max} words (the record)`;
+  const zx = ox + s / 2, zy = oy - s / 2;
+  ctx.font = "700 14px system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.lineWidth = 4; ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.strokeText("center", zx + ring + 6, zy + 5);
+  ctx.fillStyle = C("--series-2"); ctx.fillText("center", zx + ring + 6, zy + 5);
   document.getElementById("heatNote").textContent =
-    `${[...m.keys()].length.toLocaleString("en")} points are reached by the ${Math.pow(heatN * heatN + 2, k).toLocaleString("en")} words of length ${k}. ` +
-    `The record ${max} is held by ${recs.length} points; 0 is circled in orange.`;
+    `${Math.pow(heatN * heatN + 2, k).toLocaleString("en")} words of length ${k}. The record is ${max} words, ` +
+    `held by ${recs.length} point${recs.length > 1 ? "s" : ""}, including the center. Hover to read a point.`;
 }
 heatCv.addEventListener("mousemove", e => {
   if (!heatGeom) return; const r = heatCv.getBoundingClientRect();
-  const W = +heatCv.dataset.w, sx = W / r.width;
-  const px = (e.clientX - r.left) * sx, py = (e.clientY - r.top) * sx;
+  const sx = +heatCv.dataset.w / r.width, px = (e.clientX - r.left) * sx, py = (e.clientY - r.top) * sx;
   const { s, ox, oy, m } = heatGeom;
   const x = Math.floor((px - ox) / s), y = Math.floor((oy - py) / s);
   let best = null;
@@ -354,11 +313,11 @@ document.querySelectorAll("#baseSeg button").forEach(b => b.addEventListener("cl
 }));
 drawHeat();
 
-/* ---------- section 4: words of value 0 as tilings ---------- */
+/* ---------- why: tilings ---------- */
 let tileN = 1;
 const BLOCKS = {
   1: [{ w: "0", c: "--series-1" }, { w: "122", c: "--series-2" }, { w: "11102", c: "--series-3" }],
-  2: [{ w: "0", c: "--series-1" }, { w: "1·2n·N", label: "1 2n N", c: "--series-2", len: 3 }]
+  2: [{ w: "0", c: "--series-1" }, { w: "145", c: "--series-2" }]
 };
 function compositions(k, parts) {
   if (k === 0) return [[]];
@@ -374,16 +333,17 @@ function drawTiles() {
   const comps = compositions(k, parts);
   const lg = document.getElementById("tileLegend"); lg.innerHTML = "";
   blocks.forEach(b => { const s = document.createElement("span"); s.style.setProperty("--c", C(b.c));
-    s.textContent = `block ${b.label || b.w} (length ${b.len || b.w.length})`; lg.appendChild(s); });
-  document.getElementById("tileCount").innerHTML =
-    `<b>${comps.length}</b> words of length ${k} land on 0` + (tileN === 2 ? " (for n = 2 the middle block is 145, for n = 3 it is 1&thinsp;6&thinsp;10, and so on)." : ".");
+    s.textContent = `${b.w} (length ${b.w.length})`; lg.appendChild(s); });
+  document.getElementById("tileCount").textContent =
+    `${comps.length} words of length ${k} land on the center: one per tiling.` +
+    (tileN === 2 ? " Shown for base −2+i; for −n+i the long block is 1, 2n, n²+1." : "");
   const box = document.getElementById("tiles"); box.innerHTML = "";
-  for (const comp of comps.slice(0, 80)) {
+  for (const comp of comps.slice(0, 60)) {
     const row = document.createElement("div"); row.className = "tilerow";
     for (const p of comp) {
       const b = byLen[p], t = document.createElement("div"); t.className = "tile";
-      t.style.background = C(b.c); t.style.flex = `0 0 calc(${p} * 34px + ${(p - 1) * 2}px)`;
-      t.textContent = b.label ? b.label : b.w; row.appendChild(t);
+      t.style.background = C(b.c); t.style.flex = `0 0 calc(${p} * 40px + ${(p - 1) * 3}px)`;
+      t.textContent = b.w; row.appendChild(t);
     }
     box.appendChild(row);
   }
@@ -395,16 +355,16 @@ document.querySelectorAll("#baseSeg2 button").forEach(b => b.addEventListener("c
 }));
 drawTiles();
 
-/* ---------- section 5: growth of the record ---------- */
+/* ---------- the exception: growth ---------- */
 function seq(parts, K) { const a = [1]; for (let k = 1; k <= K; k++) a.push(parts.reduce((s, p) => s + (k >= p ? a[k - p] : 0), 0)); return a; }
 const K = 20, A = seq([1, 3, 5], K), Bs = seq([1, 3], K);
 const growCv = document.getElementById("growth");
 let growGeom = null;
 function drawGrowth(hoverK) {
   const { ctx, W, H } = setupCanvas(growCv);
-  const L = 56, R = 170, T = 16, Bm = 36, ymax = 5000;
+  const L = 56, R = 190, T = 16, Bm = 38, ymax = 5000;
   const X = k => L + (W - L - R) * k / K, Y = v => H - Bm - (H - T - Bm) * v / ymax;
-  growGeom = { X, L, R, W };
+  growGeom = { L, R, W };
   ctx.fillStyle = C("--surface-1"); ctx.fillRect(0, 0, W, H);
   ctx.font = "12px system-ui, sans-serif"; ctx.fillStyle = C("--text-secondary"); ctx.textAlign = "right";
   for (let v = 0; v <= ymax; v += 1000) {
@@ -415,25 +375,28 @@ function drawGrowth(hoverK) {
   ctx.textAlign = "center";
   for (let k = 0; k <= K; k += 5) ctx.fillText(k, X(k), H - Bm + 18);
   ctx.fillText("word length", (L + W - R) / 2, H - 4);
-  const series = [[A, "--series-1", "base −1 + i"], [Bs, "--series-2", "bases −n + i, n ≥ 2"]];
+  const series = [[A, "--series-1", "base −1+i"], [Bs, "--series-2", "every other base"]];
   for (const [a, col, name] of series) {
-    ctx.strokeStyle = C(col); ctx.lineWidth = 2; ctx.beginPath();
+    ctx.strokeStyle = C(col); ctx.lineWidth = 2.5; ctx.beginPath();
     a.forEach((v, k) => k ? ctx.lineTo(X(k), Y(v)) : ctx.moveTo(X(k), Y(v))); ctx.stroke();
-    ctx.fillStyle = C("--text-primary"); ctx.textAlign = "left"; ctx.font = "13px system-ui, sans-serif";
-    ctx.fillText(name, X(K) + 10, Y(a[K]) + 4);
+    ctx.fillStyle = C("--text-primary"); ctx.textAlign = "left"; ctx.font = "14px system-ui, sans-serif";
+    ctx.fillText(name, X(K) + 10, Y(a[K]) + 5);
   }
+  ctx.fillStyle = C("--text-secondary"); ctx.font = "13px system-ui, sans-serif";
+  ctx.fillText("× 1.570 per step", X(K) + 10, Y(A[K]) + 22);
+  ctx.fillText("× 1.466 per step", X(K) + 10, Y(Bs[K]) + 22);
   if (hoverK != null) {
-    ctx.strokeStyle = C("--axis"); ctx.beginPath(); ctx.moveTo(X(hoverK), T); ctx.lineTo(X(hoverK), H - Bm); ctx.stroke();
+    ctx.strokeStyle = C("--axis"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(hoverK), T); ctx.lineTo(X(hoverK), H - Bm); ctx.stroke();
     for (const [a, col] of series) { ctx.beginPath(); ctx.arc(X(hoverK), Y(a[hoverK]), 5, 0, 7);
       ctx.fillStyle = C(col); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C("--surface-1"); ctx.stroke(); }
   }
 }
 growCv.addEventListener("mousemove", e => {
-  const r = growCv.getBoundingClientRect(), sx = +growCv.dataset.w / r.width, px = (e.clientX - r.left) * sx;
+  const r = growCv.getBoundingClientRect(), px = (e.clientX - r.left) * (+growCv.dataset.w / r.width);
   const { L, R, W } = growGeom; const k = Math.round((px - L) / (W - L - R) * K);
   if (k < 0 || k > K) { hideTip(); drawGrowth(); return; }
   drawGrowth(k);
-  showTip(e, `length ${k}<br>base −1 + i: <b>${A[k]}</b><br>bases −n + i: <b>${Bs[k]}</b>`);
+  showTip(e, `length ${k}<br>base −1+i: <b>${A[k]}</b><br>other bases: <b>${Bs[k]}</b>`);
 });
 growCv.addEventListener("mouseleave", () => { hideTip(); drawGrowth(); });
 drawGrowth();
