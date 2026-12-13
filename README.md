@@ -1,7 +1,7 @@
 # Zero has the most representations: fixed-length expansions with one extra digit in the bases $-n + i$
 
 **Author:** Yanis Bardes  
-**Paper:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Short page (FR/EN):** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Lean 4 proof:** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean) · **Version française :** [`README.fr.md`](README.fr.md)
+**Paper:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Short page (FR/EN):** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Lean 4 proofs:** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean), [`lean/QuadraticBases.lean`](lean/QuadraticBases.lean) · **Version française :** [`README.fr.md`](README.fr.md)
 
 ## The question
 
@@ -46,7 +46,8 @@ Every representation of $0$ splits in exactly one way into blocks: `0`, `221`, `
 
 ## Checked by machine
 
-- **Lean 4** ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)): Lean 4.36.0, core library only, no `sorry`, no `native_decide`. It proves Theorem 1.2, for the bases $-n + i$ only. In the Lean file $a_k$ and $b_k$ are defined by their recurrences; the splitting into blocks is not formalized, only the resulting count. Sections 4 and 5 of the paper are not formalized.
+- **Lean 4** ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)): Lean 4.36.0, core library only, no `sorry`, no `native_decide`. It proves Theorem 1.2, for the bases $-n + i$ only. In this file $a_k$ and $b_k$ are defined by their recurrences; the splitting into blocks is not formalized, only the resulting count. 
+- **Lean 4, all bases** ([`lean/QuadraticBases.lean`](lean/QuadraticBases.lean)): same rules. It proves Theorem 5.1 for all $2 \le t \le N$ (`quadratic_zero_count`, `quadratic_max_multiplicity`), the splitting into blocks and its uniqueness (`zero_words_are_block_words`, `block_splitting_unique`), Proposition 5.2 (`neg_quadratic_max`, `gaussian_four_bases`), the counterexample for $t = 1$ (`counterexample_t1`), and Theorem 1.2 again on true Gaussian integers (`gaussian_zero_count`, `gaussian_max_multiplicity`). The growth bounds of Corollary 4.1 are proved with any rational number in place of $B$ or $\psi$ (`aSeq_upper`, `aSeq_lower`, `bSeq_upper`, `bSeq_lower`). Proposition 4.2 is not formalized.
 
 | Statement | Lean theorem |
 | :--- | :--- |
@@ -58,7 +59,8 @@ Every representation of $0$ splits in exactly one way into blocks: `0`, `221`, `
 - **Python** ([`scripts/verify_tables.py`](scripts/verify_tables.py), requires `numpy`): checks the two tables of Section 3 cell by cell ($n = 1$ and $2 \le n \le 40$), and recomputes the maximum and all the numbers that tie with $0$ by exhaustive enumeration ($n = 1$: $k \le 18$; $n = 2$: $k \le 10$; $n = 3$: $k \le 7$).
 
 ```bash
-lean lean/RedundantPenney.lean
+lean lean/RedundantPenney.lean     # about 10 s, Lean 4.36.0
+lean lean/QuadraticBases.lean      # about 20 s
 python scripts/verify_tables.py   # requires numpy
 ```
 

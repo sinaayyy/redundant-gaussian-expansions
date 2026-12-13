@@ -1,7 +1,7 @@
 # Zéro a le plus d'écritures : écritures de longueur fixe avec un chiffre en plus dans les bases $-n + i$
 
 **Auteur :** Yanis Bardes  
-**Article :** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Page courte (FR/EN) :** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Preuve Lean 4 :** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean) · **English version:** [`README.md`](README.md)
+**Article :** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Page courte (FR/EN) :** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Preuves Lean 4 :** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean), [`lean/QuadraticBases.lean`](lean/QuadraticBases.lean) · **English version:** [`README.md`](README.md)
 
 ## La question
 
@@ -46,7 +46,8 @@ Toute écriture de $0$ se découpe d'une seule façon en blocs : `0`, `221`, `20
 
 ## Vérifié par machine
 
-- **Lean 4** ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)) : Lean 4.36.0, bibliothèque de base seule, aucun `sorry`, aucun `native_decide`. Il prouve le théorème 1.2, pour les bases $-n + i$ seulement. Dans le fichier Lean, $a_k$ et $b_k$ sont définis par leurs récurrences ; le découpage en blocs n'est pas formalisé, seulement le compte qui en résulte. Les sections 4 et 5 de l'article ne sont pas formalisées.
+- **Lean 4** ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)) : Lean 4.36.0, bibliothèque de base seule, aucun `sorry`, aucun `native_decide`. Il prouve le théorème 1.2, pour les bases $-n + i$ seulement. Dans ce fichier, $a_k$ et $b_k$ sont définis par leurs récurrences ; le découpage en blocs n'est pas formalisé, seulement le compte qui en résulte. 
+- **Lean 4, toutes les bases** ([`lean/QuadraticBases.lean`](lean/QuadraticBases.lean)) : mêmes règles. Il prouve le théorème 5.1 pour tous $2 \le t \le N$ (`quadratic_zero_count`, `quadratic_max_multiplicity`), le découpage en blocs et son unicité (`zero_words_are_block_words`, `block_splitting_unique`), la proposition 5.2 (`neg_quadratic_max`, `gaussian_four_bases`), le contre-exemple pour $t = 1$ (`counterexample_t1`), et de nouveau le théorème 1.2 sur les vrais entiers de Gauss (`gaussian_zero_count`, `gaussian_max_multiplicity`). Les bornes de croissance du corollaire 4.1 sont prouvées avec n'importe quel rationnel à la place de $B$ ou $\psi$ (`aSeq_upper`, `aSeq_lower`, `bSeq_upper`, `bSeq_lower`). La proposition 4.2 n'est pas formalisée.
 
 | Énoncé | Théorème Lean |
 | :--- | :--- |
@@ -58,7 +59,8 @@ Toute écriture de $0$ se découpe d'une seule façon en blocs : `0`, `221`, `20
 - **Python** ([`scripts/verify_tables.py`](scripts/verify_tables.py), nécessite `numpy`) : vérifie case par case les deux tables de la section 3 ($n = 1$ et $2 \le n \le 40$), et recalcule par énumération exhaustive le maximum et tous les nombres à égalité avec $0$ ($n = 1$ : $k \le 18$ ; $n = 2$ : $k \le 10$ ; $n = 3$ : $k \le 7$).
 
 ```bash
-lean lean/RedundantPenney.lean
+lean lean/RedundantPenney.lean     # environ 10 s, Lean 4.36.0
+lean lean/QuadraticBases.lean      # environ 20 s
 python scripts/verify_tables.py   # nécessite numpy
 ```
 

@@ -519,12 +519,20 @@ $M_n(k)$; and $n \mp i = -(-n \pm i)$.
 Theorem~\ref{thm:main} is also proved in Lean~4 (version 4.36.0), with the core library only, no
 \texttt{sorry} and no \texttt{native\_decide}. The formal proof follows Section~\ref{sec:proof}, with the
 same one-digit step, patterns and tables, and defines $g_k(z)$ directly as the number of digit strings of length
-$k$ with value $z$. In the Lean file $a_k$ and $b_k$ are defined by their recurrences; the description of
+$k$ with value $z$. In \texttt{RedundantPenney.lean}, $a_k$ and $b_k$ are defined by their recurrences; the description of
 the digit strings of value $0$ by blocks (Proposition~\ref{prop:zero}) is not formalized, only the resulting
 count. The four Lean statements are \texttt{penney\_zero\_eq\_comp} and
 \texttt{penney\_max\_multiplicity} ($n = 1$), and \texttt{general\_zero\_eq\_comp} and
-\texttt{general\_max\_multiplicity} ($n \ge 2$). Sections~\ref{sec:max} and~\ref{sec:general} are
-not formalized: the Lean file covers the bases $-n + i$ only. The script \texttt{verify\_tables.py}
+\texttt{general\_max\_multiplicity} ($n \ge 2$).
+
+A second Lean file, \texttt{QuadraticBases.lean}, under the same rules, proves
+Theorem~\ref{thm:general} for all integers $2 \le t \le N$: a number $u + v\beta$ is stored as the pair
+$(u, v)$, and multiplication by $\beta$ is $(u, v) \mapsto (-Nv,\, u - tv)$. It also proves the
+description by blocks and its uniqueness (Proposition~\ref{prop:zero}, in the general form of
+Section~\ref{sec:general}), Proposition~\ref{prop:signs}, the counterexample for $t = 1$, and, for the
+bases $-n \pm i$ with true Gaussian integers, Theorem~\ref{thm:main} again. The growth bounds of
+Corollary~\ref{cor:growth} are proved there with $B$ and $\psi$ replaced by any rational number above or
+below them; the rest of Section~\ref{sec:max} is not formalized. The script \texttt{verify\_tables.py}
 checks the tables of Section~\ref{sec:proof} cell by cell, for $n = 1$ and $2 \le n \le 40$. Both
 files are at
 \url{https://github.com/sinaayyy/redundant-gaussian-expansions}.
