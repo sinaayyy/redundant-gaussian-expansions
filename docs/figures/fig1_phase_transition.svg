@@ -33,9 +33,9 @@
 <text x="404.0" y="330" font-size="11" fill="#334155" text-anchor="middle">n=6</text>
 <text x="114.0" y="330" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">n=1</text>
 <text x="288.0" y="250.1" font-size="11.5" font-weight="700" fill="#0369a1" text-anchor="middle">All n &#x2265; 2: &#x3C8; &#x2248; 1.4656 (2n &lt; N)</text>
-<text x="288.0" y="286.1" font-size="10" fill="#0369a1" text-anchor="middle">x&#xB3; &#x2212; x&#xB2; &#x2212; 1 = 0 (supergolden)</text>
+<text x="288.0" y="286.1" font-size="10" fill="#0369a1" text-anchor="middle">x&#xB3; &#x2212; x&#xB2; &#x2212; 1 = 0</text>
 <rect x="460" y="92" width="430" height="250" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
-<text x="472" y="114" font-size="13" font-weight="700" fill="#1e293b">B. Exact Maximal Multiplicity M(k) (log&#x2081;&#x2080; scale, k = 0..14)</text>
+<text x="472" y="114" font-size="13" font-weight="700" fill="#1e293b">B. Largest number of words M(k) (log&#x2081;&#x2080; scale, k = 0..14)</text>
 <line x1="502" y1="310.0" x2="874" y2="310.0" stroke="#f1f5f9" stroke-width="1"/>
 <text x="496" y="314.0" font-size="10.5" fill="#64748b" text-anchor="end">1</text>
 <line x1="502" y1="249.3" x2="874" y2="249.3" stroke="#f1f5f9" stroke-width="1"/>
@@ -104,5 +104,5 @@
 <circle cx="838.4" cy="192.0" r="3.2" fill="#0284c7"/>
 <circle cx="864.0" cy="182.0" r="3.2" fill="#0284c7"/>
 <text x="858.0" y="198.0" font-size="10.5" font-weight="700" fill="#0284c7" text-anchor="end">n&#x2265;2: A000930 (129)</text>
-<text x="32" y="380" font-size="11" fill="#64748b">Exact values (Theorem 1.1): M&#x2081;(14) = 286 (A060961), M&#x2099;(14) = 129 for all n &#x2265; 2 (A000930), F&#x2081;&#x2085; = 610 (Stern).</text>
+<text x="32" y="380" font-size="11" fill="#64748b">Exact values (Theorem 1.2): M&#x2081;(14) = 286 (A060961), M&#x2099;(14) = 129 for all n &#x2265; 2 (A000930), F&#x2081;&#x2085; = 610 (Stern).</text>
 </svg>

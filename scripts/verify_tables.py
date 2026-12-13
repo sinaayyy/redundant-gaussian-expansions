@@ -1,5 +1,5 @@
-"""Companion check for the paper "Maximal multiplicity of fixed-length redundant expansions
-in the Gaussian bases -n+i".
+"""Companion check for the paper "Zero has the most representations: fixed-length expansions
+with one extra digit in the bases -n+i".
 
 Notation: beta = -n+i, gamma = n+i, N = n^2+1, digits {0,...,N}.
 A point x + p + q*gamma is encoded by its offset (p, q) relative to x.
@@ -9,7 +9,7 @@ A point x + p + q*gamma is encoded by its offset (p, q) relative to x.
    resulting inequality between bounds holds for all m >= 1  (n = 1, and 2 <= n <= 40).
 2. M_n(k) = g_k(0) = a_k (n = 1) or b_k (n >= 2): exact maximum over all of Z[i],
    by exhaustive enumeration (n = 1: k <= 18; n = 2: k <= 10; n = 3: k <= 7).
-3. The maximizer family of Proposition 4.1 versus the full set of maximizers.
+3. The family of points that tie with 0 (Proposition 4.2) versus the full set of maximizers.
 Exact integer arithmetic only.   Usage:  python verify_tables.py
 """
 from collections import Counter

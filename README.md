@@ -17,7 +17,7 @@ Example, $n = 1$ ($\beta = -1 + i$, digits $\lbrace 0, 1, 2 \rbrace$). Because $
 - At $k = 3$, $0$ has **$2$** words: `000` and `221`.
 - At $k = 5$, a second block `20111` appears, and $0$ has **$5$** words: `00000`, `22100`, `02210`, `00221`, `20111`.
 
-**Theorem 1.1.** For every $n \ge 1$, every $k \ge 0$ and every Gaussian integer $z$, no $z$ has more words than $0$: $g_k(z) \le g_k(0) = M_n(k)$. Moreover:
+**Theorem 1.2.** For every $n \ge 1$ and $k \ge 0$, no Gaussian integer has more words of length $k$ than $0$: $g_k(z) \le g_k(0) = M_n(k)$. Moreover:
 - **$n = 1$ (Penney's base $-1+i$):** $M_1(k) = a_k$, the number of ways to write $k$ as an ordered sum of 1s, 3s and 5s (OEIS A060961: `1, 1, 1, 2, 3, 5, 8, 12, 19, 30, ...`).
 - **Every $n \ge 2$:** $M_n(k) = b_k$, the number of ways to write $k$ as an ordered sum of 1s and 3s (OEIS A000930: `1, 1, 1, 2, 3, 4, 6, 9, 13, 19, ...`), the same for every $n \ge 2$. So $n = 1$ is the only exception.
 
@@ -53,14 +53,14 @@ The proof in [`paper/main.tex`](paper/main.tex) is elementary, self-contained an
 What follows is only observed by exhaustive computation with `scripts/verify_tables.py`. It is **not proved** and is not stated in the paper. The script lists all the points that tie with $0$ for $n = 1$ up to $k = 18$, for $n = 2$ up to $k = 10$ and for $n = 3$ up to $k = 7$:
 - for $n = 1$, the four points of Proposition 4.2 are exactly the points that tie with $0$ for every $9 \le k \le 18$; for $k \in \lbrace 2, 5, 6, 7, 8 \rbrace$ there are other points that tie with $0$;
 - for $n = 2$, the $20$ points of Proposition 4.2 are exactly the points that tie with $0$ for $8 \le k \le 10$;
-- for $n = 3$, there are other points that tie with $0$ for $k = 5, 6, 7$, where the computation stops.
+- for $n = 3$, there are other points that tie with $0$ for $k = 2, 5, 6, 7$, where the computation stops.
 
 We do not know whether, for large $k$, the points of Proposition 4.2 are all the points that tie with $0$.
 
 ## Explore and Verify
 
 - **Interactive visual explorer:** Open [Live Interactive Page](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) directly in a browser (FR/EN and Light/Dark toggles, no server required).
-- **Lean 4 formalization ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)):** Lean 4.36.0, core library only (`Init`), no `sorry`, no `native_decide`. It proves Theorem 1.1:
+- **Lean 4 formalization ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)):** Lean 4.36.0, core library only (`Init`), no `sorry`, no `native_decide`. It proves Theorem 1.2:
 
   | Statement | Lean theorem |
   | :--- | :--- |

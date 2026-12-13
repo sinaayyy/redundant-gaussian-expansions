@@ -17,7 +17,7 @@ Exemple, $n = 1$ ($\beta = -1 + i$, chiffres $\lbrace 0, 1, 2 \rbrace$). Comme $
 - pour $k = 3$, $0$ a **$2$** mots : `000` et `221` ;
 - pour $k = 5$, un second bloc `20111` apparaît, et $0$ a **$5$** mots : `00000`, `22100`, `02210`, `00221`, `20111`.
 
-**Théorème 1.1.** Pour tout $n \ge 1$, tout $k \ge 0$ et tout entier de Gauss $z$, aucun $z$ n'a plus de mots que $0$ : $g_k(z) \le g_k(0) = M_n(k)$. De plus :
+**Théorème 1.2.** Pour tout $n \ge 1$ et tout $k \ge 0$, aucun entier de Gauss n'a plus de mots de longueur $k$ que $0$ : $g_k(z) \le g_k(0) = M_n(k)$. De plus :
 - **$n = 1$ (base de Penney $-1+i$) :** $M_1(k) = a_k$, le nombre de façons d'écrire $k$ comme somme ordonnée de 1, de 3 et de 5 (OEIS A060961 : `1, 1, 1, 2, 3, 5, 8, 12, 19, 30, ...`).
 - **Tout $n \ge 2$ :** $M_n(k) = b_k$, le nombre de façons d'écrire $k$ comme somme ordonnée de 1 et de 3 (OEIS A000930 : `1, 1, 1, 2, 3, 4, 6, 9, 13, 19, ...`), le même pour tout $n \ge 2$. Ainsi $n = 1$ est la seule exception.
 
@@ -38,7 +38,7 @@ Exemple, $n = 1$ ($\beta = -1 + i$, chiffres $\lbrace 0, 1, 2 \rbrace$). Comme $
 
 ## Idées de la démonstration
 
-La preuve dans [`paper/main.tex`](paper/main.tex) est élémentaire, complète et n'utilise pas d'ordinateur.
+La preuve dans [`paper/main.tex`](paper/main.tex) est élémentaire, autonome et n'utilise pas d'ordinateur.
 
 1. **Mots de valeur $0$ (Proposition 2.2).** Tout mot de valeur $0$ se découpe d'une seule façon en **blocs** : `0` et `(N, 2n, 1)` pour tout $n$, plus `20111` pour $n = 1$. Après un premier chiffre $N$, la valeur restante est $\gamma = n + i$, dont le reste dans la division par $\beta$ vaut $2n$. Pour $n \ge 2$, on a $0 < 2n < N$, donc le chiffre suivant est forcément $2n$. Seul $n = 1$ donne $2n = N$, ce qui autorise un second choix, $0$, et produit le bloc `20111` de longueur $5$.
 
@@ -60,7 +60,7 @@ On ne sait pas si, pour $k$ grand, les points de la Proposition 4.2 sont tous le
 ## Explorer et vérifier
 
 - **Site interactif :** ouvrir la [Page interactive en ligne](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) directement dans un navigateur (bascules FR/EN et Clair/Sombre, sans serveur).
-- **Preuve formelle Lean 4 ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)) :** Lean 4.36.0, bibliothèque de base seule (`Init`), aucun `sorry`, aucun `native_decide`. Elle prouve le Théorème 1.1 :
+- **Preuve formelle Lean 4 ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)) :** Lean 4.36.0, bibliothèque de base seule (`Init`), aucun `sorry`, aucun `native_decide`. Elle prouve le Théorème 1.2 :
 
   | Énoncé | Théorème Lean |
   | :--- | :--- |

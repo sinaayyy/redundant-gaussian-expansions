@@ -495,14 +495,14 @@
   <section>
     <div class="eyebrow"><span class="fr">02 · Exploration interactive</span><span class="en">02 · Interactive Explorer</span></div>
     <h2>
-      <span class="fr">Le nuage des multiplicités dans &Zopf;[i]</span>
-      <span class="en">The Multiplicity Cloud in &Zopf;[i]</span>
+      <span class="fr">Nombre de mots de chaque point de &Zopf;[i]</span>
+      <span class="en">Number of words at each point of &Zopf;[i]</span>
     </h2>
     <p class="fr">
-      Survolez ou cliquez sur n’importe quel point du réseau &Zopf;[i] pour inspecter sa multiplicité exacte et ses écritures. Les points cerclés sont les <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points à égalité avec 0 de la Proposition 4.2 (pour les petits k, d’autres points peuvent aussi atteindre le maximum).
+      Survolez ou cliquez sur n’importe quel point du réseau &Zopf;[i] pour inspecter son nombre exact de mots et ses écritures. Les points cerclés sont les <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points à égalité avec 0 de la Proposition 4.2 (pour les petits k, d’autres points peuvent aussi atteindre le maximum).
     </p>
     <p class="en">
-      Hover or click any lattice point in &Zopf;[i] to inspect its exact multiplicity and digit words. Circled points are the <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points that tie with 0 from Proposition 4.2 (for small k, other points may also reach the maximum).
+      Hover or click any lattice point in &Zopf;[i] to inspect its exact number of words and digit words. Circled points are the <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points that tie with 0 from Proposition 4.2 (for small k, other points may also reach the maximum).
     </p>
 
     <div class="stage">
@@ -531,7 +531,7 @@
           <div class="kv"><span>g<sub>k</sub>(z)</span><strong id="hm-pt-mult">0</strong></div>
           <div class="kv"><span>M<sub>n</sub>(k) = g<sub>k</sub>(0)</span><strong id="hm-pt-max">0</strong></div>
           <div class="kv"><span><span class="fr">Point de la Prop. 4.2</span><span class="en">Point of Prop. 4.2</span></span><strong id="hm-pt-univ"></strong></div>
-          <div class="kv"><span><span class="fr">Support</span><span class="en">Support</span></span><strong id="hm-supp">0</strong></div>
+          <div class="kv"><span><span class="fr">Points avec au moins un mot</span><span class="en">Points with at least one word</span></span><strong id="hm-supp">0</strong></div>
           <div id="hm-words" class="word-box"></div>
         </div>
       </div>
@@ -593,10 +593,10 @@
       <div class="pillar">
         <h3><span class="fr">1. Récurrence sur 6 groupes de points</span><span class="en">1. Induction on 6 Groups of Points</span></h3>
         <p class="fr">
-          Retirer le premier chiffre (de poids faible) envoie un point <span class="math">z</span> sur 1 enfant ou sur une paire <code>{w, w + &gamma;}</code>. On majore en même temps les sommes de <span class="math">g<sub>m</sub></span> sur 6 petits groupes de points voisins. Pour <span class="math">n &ge; 2</span>, les restes de la division par &beta; se rangent en 6 plages qui ne dépendent pas de <span class="math">n</span> : une seule table de 36 cases sert pour tous les <span class="math">n &ge; 2</span> (12 cases pour <span class="math">n = 1</span>).
+          Retirer le premier chiffre (de poids faible) envoie un point <span class="math">z</span> sur 1 enfant ou sur une paire <code>{w, w + &gamma;}</code>. On majore en même temps les sommes de <span class="math">g<sub>m</sub></span> sur 6 petits groupes de points voisins. Pour <span class="math">n &ge; 2</span>, les restes de la division par &beta; se rangent en 6 plages, décrites de la même façon pour tout <span class="math">n</span> : une seule table de 36 cases sert pour tous les <span class="math">n &ge; 2</span> (12 cases pour <span class="math">n = 1</span>).
         </p>
         <p class="en">
-          Removing the first (least significant) digit maps a point <span class="math">z</span> to either 1 child or a pair <code>{w, w + &gamma;}</code>. Bounding sums of <span class="math">g<sub>m</sub></span> over 6 small groups of neighbouring points at once closes the induction. For <span class="math">n &ge; 2</span>, the remainders on division by &beta; fall into 6 ranges that do not depend on <span class="math">n</span>: a single table of 36 cases serves for every <span class="math">n &ge; 2</span> (12 cases for <span class="math">n = 1</span>).
+          Removing the first (least significant) digit maps a point <span class="math">z</span> to either 1 child or a pair <code>{w, w + &gamma;}</code>. Bounding sums of <span class="math">g<sub>m</sub></span> over 6 small groups of neighbouring points at once closes the induction. For <span class="math">n &ge; 2</span>, the remainders on division by &beta; fall into 6 ranges, described in the same way for every <span class="math">n</span>: a single table of 36 cases serves for every <span class="math">n &ge; 2</span> (12 cases for <span class="math">n = 1</span>).
         </p>
       </div>
       <div class="pillar">
@@ -614,8 +614,8 @@
       <div class="verify-item">
         <div class="desc">
           <strong>Lean 4 (<code>lean/RedundantPenney.lean</code>)</strong><br>
-          <span class="fr">Lean 4.36.0 (bibliothèque de base <code>Init</code> seule, aucun <code>sorry</code>, aucun <code>native_decide</code>). Formalise le Théorème 1.1 : <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) et <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (tout <span class="math">n &ge; 2</span>). La description des mots de valeur 0 par blocs (Proposition 2.2) n’est pas formalisée, seul le comptage qui en résulte l’est. Les taux de croissance (Corollaire 4.1) et le reste de la Section 4 sont démontrés sur papier dans <code>paper/main.tex</code>.</span>
-          <span class="en">Lean 4.36.0 (core library <code>Init</code> only, no <code>sorry</code>, no <code>native_decide</code>). Formalizes Theorem 1.1: <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) and <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (all <span class="math">n &ge; 2</span>). The description of the words of value 0 by blocks (Proposition 2.2) is not formalized, only the resulting count. The growth rates (Corollary 4.1) and the rest of Section 4 are proved on paper in <code>paper/main.tex</code>.</span>
+          <span class="fr">Lean 4.36.0 (bibliothèque de base <code>Init</code> seule, aucun <code>sorry</code>, aucun <code>native_decide</code>). Formalise le Théorème 1.2 : <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) et <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (tout <span class="math">n &ge; 2</span>). La description des mots de valeur 0 par blocs (Proposition 2.2) n’est pas formalisée, seul le comptage qui en résulte l’est. Les taux de croissance (Corollaire 4.1) et le reste de la Section 4 sont démontrés sur papier dans <code>paper/main.tex</code>.</span>
+          <span class="en">Lean 4.36.0 (core library <code>Init</code> only, no <code>sorry</code>, no <code>native_decide</code>). Formalizes Theorem 1.2: <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) and <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (all <span class="math">n &ge; 2</span>). The description of the words of value 0 by blocks (Proposition 2.2) is not formalized, only the resulting count. The growth rates (Corollary 4.1) and the rest of Section 4 are proved on paper in <code>paper/main.tex</code>.</span>
         </div>
         <code>lean lean/RedundantPenney.lean</code>
       </div>

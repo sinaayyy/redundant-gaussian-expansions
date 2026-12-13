@@ -133,7 +133,7 @@ happens when the first (least significant) digit of a word is removed. A bound f
 its own, so we bound the sum of $g_k$ over a few neighbouring points, for six small groups of points
 at once. The cases form two tables: $12$ cases for $n = 1$, and $36$ cases that serve for every
 $n \ge 2$ at once. Section~\ref{sec:max} gives three short consequences: the growth rate of $M_n(k)$
-(Corollary~\ref{cor:growth}); a family of $2N\bigl((n-1)^2 + 1\bigr)$ points that tie with $0$
+(Corollary~\ref{cor:growth}); a family of points that tie with $0$, $2N\bigl((n-1)^2 + 1\bigr)$ of them for $k \ge 4$
 (Proposition~\ref{prop:argmax}); and the fact that the bases $-n - i$, $n + i$ and $n - i$ have the
 same maximum $M_n(k)$ (Proposition~\ref{prop:signs}). Section~\ref{sec:final} describes the formal
 proof.
@@ -283,7 +283,7 @@ two points at level $m - 1$, which we call its \emph{children}. We then group th
 pattern into patterns again, apply the claims at level $m - 1$ to each group, and compare the sum of
 the bounds with the bound to be proved. We write $u = y + 1 - \gamma$.
 
-\subsection{The case $n = 1$}
+\subsection{The case \texorpdfstring{$n = 1$}{n = 1}}
 Here $N = 2$, $\gamma = 1 + i$ and $\rho \in \{0, 1\}$. Lemma~\ref{lem:step} gives:
 \begin{center}
 \small
@@ -321,7 +321,7 @@ columns A and B together) require respectively
 \end{gather*}
 They hold because $a_m - a_{m-1} = a_{m-3} + a_{m-5} \ge 0$ and $a_{m+1} - a_m - a_{m-2} = a_{m-4} \ge 0$.
 
-\subsection{The case $n \ge 2$}
+\subsection{The case \texorpdfstring{$n \ge 2$}{n >= 2}}
 Now $2n < N$, and the integers $1$, $2n - 1$, $2n$ are nonzero and pairwise distinct modulo $N$. The
 remainder $\rho$ falls into one of six ranges (the second is empty when $n = 2$), and
 Lemma~\ref{lem:step} gives:
@@ -398,7 +398,7 @@ $c_k \ge \lambda^{k-m+1}$ for all $k \ge 0$. Hence
 $\lambda^{(k-m+1)/k} \le c_k^{1/k} \le C^{1/k}\lambda$, and both bounds tend to $\lambda$.
 \end{proof}
 
-\subsection{Points that tie with $0$}
+\subsection{Points that tie with \texorpdfstring{$0$}{0}}
 Let $S_k = \sum_{j<k} \beta^j$. Replacing every digit $d$ of a word by $N - d$ maps the words of value
 $z$ one-to-one onto the words of value $N S_k - z$, so
 \begin{equation}\label{eq:complement}
@@ -461,14 +461,14 @@ the words of value $0$ by blocks (Proposition~\ref{prop:zero}) is not formalized
 count. The four Lean statements are \texttt{penney\_zero\_eq\_comp} and
 \texttt{penney\_max\_multiplicity} ($n = 1$), and \texttt{general\_zero\_eq\_comp} and
 \texttt{general\_max\_multiplicity} ($n \ge 2$). Section~\ref{sec:max} is not formalized. The script \texttt{verify\_tables.py} checks the tables of
-Section~\ref{sec:proof} cell by cell. Both files are at
+Section~\ref{sec:proof} cell by cell, for $n = 1$ and $2 \le n \le 40$. Both files are at
 \url{https://github.com/sinaayyy/redundant-gaussian-expansions}.
 
 \paragraph{Use of AI tools.}
 AI assistants (Claude, Antigravity, ChatGPT) were used for literature search, computer experiments, the
 search for the proof method of Section~\ref{sec:proof}, drafting, and the Lean formalization. All statements
-were checked by the author; the main theorem is verified in Lean and the tables of Section~\ref{sec:proof}
-by the companion script, and every reference was checked against the original source. The author takes
+were checked by the author; the main theorem is verified in Lean and the tables of Section~\ref{sec:proof},
+for $n = 1$ and $2 \le n \le 40$, by the companion script, and every reference was checked against the original source. The author takes
 full responsibility for the content.
 
 \begin{thebibliography}{99}
