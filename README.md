@@ -7,13 +7,13 @@
 
 A **Gaussian integer** is a number $a + bi$ with $a$ and $b$ integers. For every $n \ge 1$, each Gaussian integer is written in exactly one way in base $\beta = -n + i$ with the digits $0, \dots, n^2$ (Penney 1965 for $n = 1$, Kátai and Szabó 1975).
 
-We allow **one more digit**, $N = n^2 + 1$. A **word** of length $k$ is a string of $k$ digits $d_0 d_1 \cdots d_{k-1}$ (least significant digit first); its value is $d_0 + d_1\beta + \dots + d_{k-1}\beta^{k-1}$. Several words can now have the same value: for $n = 1$, the words `000` and `221` both have value $0$, because $2 + 2\beta + \beta^2 = 0$.
+We allow **one more digit**, $N = n^2 + 1$. A **representation** of length $k$ of a number $z$ is a string of $k$ digits $d_0 d_1 \cdots d_{k-1}$ (least significant digit first) with $d_0 + d_1\beta + \dots + d_{k-1}\beta^{k-1} = z$. A number can now have several representations of the same length: for $n = 1$, the digit strings `000` and `221` are both representations of $0$, because $2 + 2\beta + \beta^2 = 0$.
 
-**Which Gaussian integer has the most words of length $k$?**
+**Which Gaussian integer has the most representations of length $k$?**
 
 ## The answer
 
-**Theorem 1.2.** For every $n \ge 1$ and every $k \ge 0$, no Gaussian integer has more words of length $k$ than $0$. The number of words of $0$ is the number of ways to write $k$ as an ordered sum of
+**Theorem 1.2.** For every $n \ge 1$ and every $k \ge 0$, no Gaussian integer has more representations of length $k$ than $0$. The number of representations of length $k$ of $0$ is the number of ways to write $k$ as an ordered sum of
 
 - 1s, 3s and 5s if $n = 1$ (this number is called $a_k$, OEIS A060961);
 - 1s and 3s if $n \ge 2$ (this number is called $b_k$, OEIS A000930); it is the same for every $n \ge 2$.
@@ -23,25 +23,25 @@ We allow **one more digit**, $N = n^2 + 1$. A **word** of length $k$ is a string
 | $n = 1$ | 1 | 1 | 1 | 2 | 3 | 5 | 8 | 12 | 19 | 30 | 47 | 74 | 116 |
 | $n \ge 2$ | 1 | 1 | 1 | 2 | 3 | 4 | 6 | 9 | 13 | 19 | 28 | 41 | 60 |
 
-![Number of words of length 5 for each Gaussian integer, base -1+i](docs/figures/map_k5.svg)
+![Number of representations of length 5 of each Gaussian integer, base -1+i](docs/figures/map_k5.svg)
 
-Base $-1 + i$, digits $0, 1, 2$, length $5$. Each cell is a Gaussian integer and the number in it counts its words. The outlined cell is $0$: it has 5 words, and no cell has more (5 others have as many).
+Base $-1 + i$, digits $0, 1, 2$, length $5$. Each cell is a Gaussian integer and the number in it counts its representations of length 5. The outlined cell is $0$: it has 5 representations, and no cell has more (5 others have as many).
 
-![The words of length 5 and value 0, split into blocks](docs/figures/zero_words_k5.svg)
+![The representations of length 5 of 0, split into blocks](docs/figures/zero_representations_k5.svg)
 
-Every word of value $0$ splits in exactly one way into blocks: `0`, `221`, `20111` for $n = 1$; `0` and the three digits $N$, $2n$, $1$ for $n \ge 2$. This gives the count.
+Every representation of $0$ splits in exactly one way into blocks: `0`, `221`, `20111` for $n = 1$; `0` and the three digits $N$, $2n$, $1$ for $n \ge 2$. This gives the count.
 
 ## The proof in three lines
 
-1. Removing the first digit of a word goes from length $k$ to length $k - 1$: the count of a number becomes the count of another number, or the sum of two counts when the number is a multiple of $\beta$ (Lemma 2.1).
+1. Removing the first digit of a digit string goes from length $k$ to length $k - 1$: the count of a number becomes the count of another number, or the sum of two counts when the number is a multiple of $\beta$ (Lemma 2.1).
 2. So a bound for a single number cannot be proved by induction. Instead we bound the sum of the counts over six small groups of neighbouring numbers, which reduce to one another: 12 cases for $n = 1$, and 36 cases that serve for every $n \ge 2$ (Section 3).
 3. The proof uses no computer. Theorem 1.2 is also checked in Lean 4, and a script rechecks the tables.
 
 ## Also in the paper
 
 - **Corollary 4.1.** $B^{k-4} \le a_k \le B^k$ and $\psi^{k-2} \le b_k \le \psi^k$, where $B \approx 1.5701$ is the positive root of $x^5 = x^4 + x^2 + 1$ and $\psi \approx 1.4656$ the positive root of $x^3 = x^2 + 1$.
-- **Proposition 4.2.** Other numbers have as many words as $0$, for instance $\beta^{k-1}$.
-- **Theorem 5.1 (other quadratic bases).** The same proof works for every base $\beta$ that is a non-integer root of $x^2 + tx + N$, with integers $2 \le t \le N$ and the digits $0, \dots, N$: no number $u + v\beta$ ($u$, $v$ integers) has more words of length $k$ than $0$, which has $b_k$ words if $t < N$ and $a_k$ words if $t = N$. The bases $-n + i$ are the case $t = 2n$, $N = n^2 + 1$, and $n = 1$ is the only case with $t = N$.
+- **Proposition 4.2.** Other numbers have as many representations as $0$, for instance $\beta^{k-1}$.
+- **Theorem 5.1 (other quadratic bases).** The same proof works for every base $\beta$ that is a non-integer root of $x^2 + tx + N$, with integers $2 \le t \le N$ and the digits $0, \dots, N$: no number $u + v\beta$ ($u$, $v$ integers) has more representations of length $k$ than $0$, which has $b_k$ of them if $t < N$ and $a_k$ if $t = N$. The bases $-n + i$ are the case $t = 2n$, $N = n^2 + 1$, and $n = 1$ is the only case with $t = N$.
 - **Proposition 5.2.** The bases $-n - i$, $n + i$ and $n - i$ have the same maximum as $-n + i$.
 
 ## Checked by machine
@@ -50,10 +50,10 @@ Every word of value $0$ splits in exactly one way into blocks: `0`, `221`, `2011
 
 | Statement | Lean theorem |
 | :--- | :--- |
-| $0$ has $a_k$ words, $n = 1$ | `penney_zero_eq_comp` |
-| no number has more words than $0$, $n = 1$ | `penney_max_multiplicity` |
-| $0$ has $b_k$ words, $n \ge 2$ | `general_zero_eq_comp` |
-| no number has more words than $0$, $n \ge 2$ | `general_max_multiplicity` |
+| $0$ has $a_k$ representations of length $k$, $n = 1$ | `penney_zero_eq_comp` |
+| no number has more representations than $0$, $n = 1$ | `penney_max_multiplicity` |
+| $0$ has $b_k$ representations of length $k$, $n \ge 2$ | `general_zero_eq_comp` |
+| no number has more representations than $0$, $n \ge 2$ | `general_max_multiplicity` |
 
 - **Python** ([`scripts/verify_tables.py`](scripts/verify_tables.py), requires `numpy`): checks the two tables of Section 3 cell by cell ($n = 1$ and $2 \le n \le 40$), and recomputes the maximum and all the numbers that tie with $0$ by exhaustive enumeration ($n = 1$: $k \le 18$; $n = 2$: $k \le 10$; $n = 3$: $k \le 7$).
 

@@ -8,6 +8,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
 \providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\emergencystretch=2em
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -64,30 +65,31 @@ has exactly one binary expansion. We allow one more digit, $N$:
 \[
   \cD = \{0, 1, \dots, N\}.
 \]
-A \emph{word} of length $k$ is a string $d_0 d_1 \cdots d_{k-1}$ of $k$ digits from $\cD$, written with
-the least significant digit first; its \emph{value} is $\sum_{j<k} d_j \beta^j$. The length is fixed, so
-a word may end with zeros. We set
+A \emph{digit string} of length $k$ is a string $d_0 d_1 \cdots d_{k-1}$ of $k$ digits from $\cD$, written
+with the least significant digit first; its \emph{value} is $d_0 + d_1\beta + \cdots + d_{k-1}\beta^{k-1}$.
+A \emph{representation of length $k$} of $z \in \Zi$ is a digit string of length $k$ with value $z$. The
+length is fixed, so a representation may end with zeros. We set
 \[
   g_k(z) = \#\Bigl\{ (d_0, \dots, d_{k-1}) \in \cD^k : \sum_{j<k} d_j \beta^j = z \Bigr\}
   \quad\text{and}\quad M_n(k) = \max_{z \in \Zi} g_k(z).
 \]
 The function $g_k$ depends on $n$; when needed we write $g^{(n)}_k$. Since $N = \beta \cdot (-n - i)$,
 the digits $0$ and $N$ leave the same remainder on division by $\beta$. This is why a Gaussian integer
-can have several words of the same length, so that $g_k(z)$ can exceed $1$. (Digit sets with this
+can have several representations of the same length, so that $g_k(z)$ can exceed $1$. (Digit sets with this
 property are called \emph{redundant}.)
 
 \begin{example}\label{ex:small}
 Take $n = 1$: $\beta = -1 + i$ and the digits are $0, 1, 2$. As $\beta^2 = -2i$, we have
-$2 + 2\beta + \beta^2 = 0$, so the word $221$ has value $0$, like $000$; thus $g_3(0) = 2$. As
-$\beta^3 = 2 + 2i$ and $\beta^4 = -4$, the word $20111$ also has value $2 + \beta^2 + \beta^3 + \beta^4 = 0$.
-By Proposition~\ref{prop:zero} below, the words of length $5$ and value $0$ are exactly
+$2 + 2\beta + \beta^2 = 0$, so the digit string $221$ has value $0$, like $000$; thus $g_3(0) = 2$. As
+$\beta^3 = 2 + 2i$ and $\beta^4 = -4$, the digit string $20111$ also has value $2 + \beta^2 + \beta^3 + \beta^4 = 0$.
+By Proposition~\ref{prop:zero} below, the representations of length $5$ of $0$ are exactly
 \[
   00000,\quad 22100,\quad 02210,\quad 00221,\quad 20111,
 \]
 so $g_5(0) = 5$.
 \end{example}
 
-The question of this paper is: which Gaussian integer has the most words of length $k$, and how many
+The question of this paper is: which Gaussian integer has the most representations of length $k$, and how many
 does it have?
 
 \subsection{Results}
@@ -118,10 +120,10 @@ $M_n(k) = b_k$, $n \ge 2$ & 1 & 1 & 1 & 2 & 3 & 4 & 6 & 9 & 13 & 19 & 28 & 41 & 
 \end{tabular}
 \end{center}
 
-The value $g_k(0)$ is easy to compute: every word of value $0$ splits in exactly one way into a few
+The value $g_k(0)$ is easy to compute: every representation of $0$ splits in exactly one way into a few
 explicit blocks (Proposition~\ref{prop:zero}). The content of the theorem is that no other Gaussian
-integer has more words. For $n \ge 2$ the answer does not depend on $n$; $n = 1$ is the only exception,
-because of one extra block of value $0$, the word $20111$ of length $5$.
+integer has more representations. For $n \ge 2$ the answer does not depend on $n$; $n = 1$ is the only exception,
+because of one extra block of value $0$, the digit string $20111$ of length $5$.
 
 \emph{Comparison with base $2$.} In base $2$ with the digits $0, 1, 2$ (one digit more than usual),
 the number of ways to write an integer is given by Stern's diatomic
@@ -131,7 +133,7 @@ the opposite happens: no number is written in more ways than $0$.
 
 \subsection{Method and further results}
 Section~\ref{sec:proof} proves Theorem~\ref{thm:main} by removing the first (least significant)
-digit of a word (Lemma~\ref{lem:step}), with two tables: $12$ cases for $n = 1$, and $36$ cases that
+digit of a digit string (Lemma~\ref{lem:step}), with two tables: $12$ cases for $n = 1$, and $36$ cases that
 serve for every $n \ge 2$ at once. Section~\ref{sec:max} gives explicit bounds for $M_n(k)$ and other
 points that tie with $0$. Section~\ref{sec:general} extends the theorem, with the same proof, to
 every base that is a non-integer root of $x^2 + tx + N$, where $t$ and $N$ are now any integers with
@@ -198,31 +200,31 @@ $s = \rho + p + 2nq$. Then
 \end{lemma}
 
 \begin{proof}
-By (F1), $x + p + q\gamma = \beta(y + q) + s$. The first (least significant) digit $d$ of a word with
+By (F1), $x + p + q\gamma = \beta(y + q) + s$. The first (least significant) digit $d$ of a digit string with
 this value satisfies $d \equiv s \pmod{\beta}$, that is, $d \equiv s \pmod N$ by (F2). If $N \nmid s$
 there is one such digit in $\cD$, namely $d = s - N\lfloor s/N \rfloor$; if $N \mid s$ there are two,
-$d = 0$ and $d = N$. Removing $d$ leaves a word of length $k - 1$ with value
+$d = 0$ and $d = N$. Removing $d$ leaves a digit string of length $k - 1$ with value
 $(x + p + q\gamma - d)/\beta = y + q + \frac{s - d}{N}\cdot\frac{N}{\beta} = y + q - \frac{s-d}{N}\gamma$,
 again by (F1).
 \end{proof}
 
-\begin{proposition}[Words of value zero]\label{prop:zero}
-The words of value $0$ are exactly the words obtained by writing the following blocks one after the
+\begin{proposition}[Representations of zero]\label{prop:zero}
+The digit strings of value $0$ are exactly those obtained by writing the following blocks one after the
 other:
 \[
   0,\quad 221,\quad 20111 \quad (n = 1); \qquad\qquad 0,\quad (N)(2n)(1) \quad (n \ge 2).
 \]
-Each word of value $0$ splits into blocks in exactly one way. Hence $g^{(1)}_k(0) = a_k$ and
+Each digit string of value $0$ splits into blocks in exactly one way. Hence $g^{(1)}_k(0) = a_k$ and
 $g^{(n)}_k(0) = b_k$ for $n \ge 2$.
 \end{proposition}
 
 \begin{proof}
 The listed blocks have value $0$, since $N + 2n\beta + \beta^2 = 0$ and, for $n = 1$,
-$2 + \beta^2 + \beta^3 + \beta^4 = 0$. If a word $u$ of length $l$ has value $0$, then $u$ followed by a
-word $v$ has value $\beta^l$ times the value of $v$; so words made of blocks have value $0$. No block is
+$2 + \beta^2 + \beta^3 + \beta^4 = 0$. If a digit string $u$ of length $l$ has value $0$, then $u$ followed by a
+digit string $v$ has value $\beta^l$ times the value of $v$; so digit strings made of blocks have value $0$. No block is
 the beginning of another, so the splitting into blocks is unique.
 
-Conversely, let $w$ be a nonempty word of value $0$. Its first digit is $0$ or $N$. If it is $0$, the
+Conversely, let $w$ be a nonempty digit string of value $0$. Its first digit is $0$ or $N$. If it is $0$, the
 rest has value $0$. If it is $N$, the rest has value $-N/\beta = \gamma$, and the digits are then forced
 one by one (each time the value is not divisible by $\beta$, the digit is unique). For $n \ge 2$ we have
 $0 < 2n < N$, so the next digit is $2n$, leaving $(\gamma - 2n)/\beta = 1$; the next digit is $1$,
@@ -232,7 +234,7 @@ $221$. With $0$ the values $(1+i)/\beta = -i$, then $i$, then $1$ force the digi
 this gives $20111$. Induction on the length concludes.
 
 Finally, there is exactly one block of each length ($1, 3, 5$ for $n = 1$; $1, 3$ for $n \ge 2$), so
-reading the lengths of the blocks in order gives a bijection between the words of length $k$ and value
+reading the lengths of the blocks in order gives a bijection between the representations of length $k$ of
 $0$ and the compositions of $k$ into these parts.
 \end{proof}
 
@@ -397,23 +399,23 @@ $c_k = \sum_{p} c_{k-p} \le \sum_p \lambda^{k-p} = \lambda^k f(\lambda) = \lambd
 way $c_k \ge \lambda^{k-r+1} f(\lambda) = \lambda^{k-r+1}$.
 \end{proof}
 
-\emph{Points that tie with $0$.} Let $S_k = \sum_{j<k} \beta^j$. Replacing every digit $d$ of a word
-by $N - d$ maps the words of value $z$ one-to-one onto the words of value $N S_k - z$, so
+\emph{Points that tie with $0$.} Let $S_k = \sum_{j<k} \beta^j$. Replacing every digit $d$ of a representation
+of length $k$ by $N - d$ maps the representations of $z$ one-to-one onto those of $N S_k - z$, so
 \begin{equation}\label{eq:complement}
   g_k(z) = g_k(N S_k - z) \qquad (z \in \Zi).
 \end{equation}
 
 \begin{proposition}\label{prop:argmax}
 Let $k \ge 2$, $0 \le c_1 \le N - 1$ and $0 \le c_2 \le (n-1)^2$. The points
-$z = c_1\beta^{k-1} + c_2\beta^{k-2}$ and $N S_k - z$ have as many words of length $k$ as $0$. So the
+$z = c_1\beta^{k-1} + c_2\beta^{k-2}$ and $N S_k - z$ have as many representations of length $k$ as $0$. So the
 maximum is also reached outside $0$, for instance at $\beta^{k-1}$.
 \end{proposition}
 
 \begin{proof}
-By Proposition~\ref{prop:zero}, every word of value $0$ and length $k \ge 2$ has last (most
+By Proposition~\ref{prop:zero}, every representation of $0$ of length $k \ge 2$ has last (most
 significant) digit $d_{k-1}$ at most $1$ and second-to-last digit $d_{k-2}$ at most $2n$. Adding $c_1$
 to $d_{k-1}$ and $c_2$ to $d_{k-2}$ keeps all digits in $\cD$, since $1 + c_1 \le N$ and
-$2n + c_2 \le N$. This maps the words of value $0$ one-to-one to words of value $z$, so
+$2n + c_2 \le N$. This maps the representations of $0$ one-to-one to representations of $z$, so
 $g_k(z) \ge g_k(0)$, with equality by Theorem~\ref{thm:main}. For $N S_k - z$
 use~\eqref{eq:complement}.
 \end{proof}
@@ -424,13 +426,13 @@ We do not know whether, for large $k$, other points tie with $0$.
 
 The proof uses little about $-n + i$. In this section $N$ no longer stands for $n^2 + 1$: let $t$ and
 $N$ be integers with $2 \le t \le N$, and let $\beta$ be a root of $x^2 + tx + N$ that is not an
-integer. Then $\beta$ is irrational, because a rational root of such a polynomial is an integer. We
+integer (for instance $t = N = 4$ is excluded, as then $\beta = -2$). Then $\beta$ is irrational, because a rational root of such a polynomial is an integer. We
 consider the numbers $u + v\beta$ with $u, v \in \Z$. Here $u$ and $v$ are determined by the number,
 and the product of two such numbers is again such a number, because $\beta^2 = -t\beta - N$. The
-digits are $0, 1, \dots, N$; words, their values and $g_k$ are defined as in the introduction.
+digits are $0, 1, \dots, N$; digit strings, their values, representations and $g_k$ are defined as in the introduction.
 
 \begin{theorem}\label{thm:general}
-For every $k \ge 0$, no number $u + v\beta$ has more words of length $k$ than $0$, which has $b_k$
+For every $k \ge 0$, no number $u + v\beta$ has more representations of length $k$ than $0$, which has $b_k$
 of them if $t < N$, and $a_k$ if $t = N$.
 \end{theorem}
 
@@ -445,7 +447,7 @@ the multiples of $\beta$ are the numbers $u + v\beta$ with $N \mid u$. This give
 of $u + v\beta$ being the remainder of $u$ on division by $N$. Lemma~\ref{lem:step} and its proof
 then hold as written, with $s = \rho + p + tq$.
 
-\emph{Words of value $0$.} As in the proof of Proposition~\ref{prop:zero}, a word of value $0$ begins
+\emph{Representations of $0$.} As in the proof of Proposition~\ref{prop:zero}, a digit string of value $0$ begins
 with $0$ or $N$, and after $N$ the remaining value is $\gamma = \beta + t$. If $t < N$, the digits $t$
 and $1$ are then forced: the blocks are $0$ and $(N)(t)(1)$, and $g_k(0) = b_k$. If $t = N$, the
 second digit is $N$ or $0$. After $N$ the remaining value is $(\gamma - N)/\beta = 1$: this gives the
@@ -490,19 +492,20 @@ $a_{m+2} = a_{m+1} + a_{m-1} + a_{m-3}$, from the three inequalities of Section~
 from $a_{m-1} + a_{m-3} \le a_m + a_{m-2}$, which holds because the sequence is non-decreasing.
 \end{proof}
 
-The condition $t \ge 2$ cannot be dropped: for $t = 1$ and $N = 2$ the words $20000$, $01010$,
-$01221$, $20211$, $22110$ all have value $2$ (use $\beta^2 = -\beta - 2$), while $0$ has only
-$b_5 = 4$ words of length $5$ (as above, its blocks are $0$ and $211$).
+The condition $t \ge 2$ cannot be dropped: for $t = 1$ and $N = 2$ the five digit strings $20000$, $01010$,
+$01221$, $20211$, $22110$ all have value $2$ (use $\beta^2 = -\beta - 2$), and they are \emph{all} the
+representations of length $5$ of $2$, so $g_5(2) = 5$, while $0$ has only $g_5(0) = b_5 = 4$
+representations of length $5$ (as above, its blocks are $0$ and $211$).
 
 \begin{proposition}\label{prop:signs}
-With the digits $0, \dots, N$, the largest number of words of length $k$ with the same value is the
+With the digits $0, \dots, N$, the largest number of representations of length $k$ that a number can have is the
 same in the bases $\beta$ and $-\beta$. In particular the bases $-n - i$, $n + i$ and $n - i$, with
 the digits $0, \dots, n^2 + 1$, have the same maximum $M_n(k)$ as $-n + i$.
 \end{proposition}
 
 \begin{proof}
 Write $g^{(\beta)}_k$ and $g^{(-\beta)}_k$ for the two bases. Replace each digit $d_j$ with $j$ odd by
-$d'_j = N - d_j$ and keep the others. This is a bijection of the set of words of length $k$. Since
+$d'_j = N - d_j$ and keep the others. This is a bijection of the set of digit strings of length $k$. Since
 $(-\beta)^j = -\beta^j$ for odd $j$, we get $\sum_{j<k} d_j(-\beta)^j = \sum_{j<k} d'_j\beta^j - N C_k$,
 where $C_k$ is the sum of the $\beta^j$ over the odd $j < k$. Hence
 $g^{(-\beta)}_k(z) = g^{(\beta)}_k(z + N C_k)$ for every $z$, and the two maxima are equal. Now let
@@ -515,9 +518,9 @@ $M_n(k)$; and $n \mp i = -(-n \pm i)$.
 
 Theorem~\ref{thm:main} is also proved in Lean~4 (version 4.36.0), with the core library only, no
 \texttt{sorry} and no \texttt{native\_decide}. The formal proof follows Section~\ref{sec:proof}, with the
-same one-digit step, patterns and tables, and defines $g_k(z)$ directly as the number of words of length
+same one-digit step, patterns and tables, and defines $g_k(z)$ directly as the number of digit strings of length
 $k$ with value $z$. In the Lean file $a_k$ and $b_k$ are defined by their recurrences; the description of
-the words of value $0$ by blocks (Proposition~\ref{prop:zero}) is not formalized, only the resulting
+the digit strings of value $0$ by blocks (Proposition~\ref{prop:zero}) is not formalized, only the resulting
 count. The four Lean statements are \texttt{penney\_zero\_eq\_comp} and
 \texttt{penney\_max\_multiplicity} ($n = 1$), and \texttt{general\_zero\_eq\_comp} and
 \texttt{general\_max\_multiplicity} ($n \ge 2$). Sections~\ref{sec:max} and~\ref{sec:general} are
