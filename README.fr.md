@@ -1,60 +1,78 @@
-# Multiplicité maximale des écritures redondantes en bases gaussiennes $-n + i$
+# Zéro a le plus d'écritures : écritures de longueur fixe avec un chiffre en plus dans les bases $-n + i$
 
 **Auteur :** Yanis Bardes  
 **Article :** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Site interactif (FR/EN) :** [Page interactive en ligne](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Preuve Lean 4 :** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean) · **English version:** [`README.md`](README.md)
 
 ## Le problème en 30 secondes
 
-En base $2$, tout entier naturel possède une unique écriture avec les chiffres $\lbrace 0, 1 \rbrace$. Avec un chiffre redondant $\lbrace 0, 1, 2 \rbrace$ (Stern, 1858), les écritures se multiplient : sur les mots de longueur $k$, le maximum vaut le nombre de Fibonacci $F_{k+1} \sim \varphi^k$, tandis que $0$ n'a qu'une seule écriture (`00...0`).
+Un **entier de Gauss** est un nombre complexe $a + bi$ avec $a$ et $b$ entiers. Penney (1965) puis Kátai et Szabó (1975) ont montré que, pour tout $n \ge 1$, chaque entier de Gauss s'écrit d'une seule façon comme somme finie $\sum_j d_j \beta^j$ de puissances de $\beta = -n + i$, avec des chiffres $d_j \in \lbrace 0, \dots, N - 1 \rbrace$, où $N = n^2 + 1$.
 
-Dans les entiers de Gauss $\mathbb{Z}[i]$, Penney (1965) puis Kátai et Szabó (1975) ont montré que tout élément admet une unique écriture en base $\beta_n = -n + i$ ($n \ge 1$, $N = n^2 + 1$) avec les chiffres canoniques $\lbrace 0, \dots, N - 1 \rbrace$.
-
-Que se passe-t-il si l'on ajoute **un seul** chiffre redondant, avec $\mathcal{D} = \lbrace 0, \dots, N \rbrace$ ? Pour chaque longueur $k \ge 0$ et chaque $z \in \mathbb{Z}[i]$, posons
+On autorise **un chiffre de plus**, $N$ : les chiffres sont $\mathcal{D} = \lbrace 0, \dots, N \rbrace$. Un **mot** de longueur $k$ est une suite de $k$ chiffres $d_0 d_1 \cdots d_{k-1}$ (chiffre de poids faible en premier), et sa valeur est $\sum_j d_j \beta^j$. Pour chaque $z$, on compte les mots de longueur $k$ de valeur $z$ :
 
 $$
 g_k(z) := \left\lvert \lbrace (d_0, \dots, d_{k-1}) \in \mathcal{D}^k : \sum_{j=0}^{k-1} d_j (-n + i)^j = z \rbrace \right\rvert, \qquad M_n(k) := \max_{z \in \mathbb{Z}[i]} g_k(z).
 $$
 
-Prenons la base de Penney $n = 1$ ($\beta = -1 + i$, chiffres $\lbrace 0, 1, 2 \rbrace$). Comme $2 + 2\beta + \beta^2 = 0$, l'origine $z = 0$ possède aussitôt des écritures non triviales :
-- Pour $k = 3$, $0$ a **$2$** écritures : `(0,0,0)` et `(2,2,1)`.
-- Pour $k = 5$, une seconde boucle primitive `(2,0,1,1,1)` apparaît, donnant **$5$** écritures de $0$ : `(0,0,0,0,0)`, `(2,2,1,0,0)`, `(0,2,2,1,0)`, `(0,0,2,2,1)`, `(2,0,1,1,1)`.
+Exemple, $n = 1$ ($\beta = -1 + i$, chiffres $\lbrace 0, 1, 2 \rbrace$). Comme $2 + 2\beta + \beta^2 = 0$, le nombre $0$ a plusieurs mots :
+- pour $k = 3$, $0$ a **$2$** mots : `000` et `221` ;
+- pour $k = 5$, un second bloc `20111` apparaît, et $0$ a **$5$** mots : `00000`, `22100`, `02210`, `00221`, `20111`.
 
-**Théorème 1.1.** Pour tout $n \ge 1$, tout $k \ge 0$ et tout $z \in \mathbb{Z}[i]$, l'origine $z = 0$ est un maximiseur global ($g_k(z) \le g_k(0) = M_n(k)$), avec une transition de phase nette en $n = 1$ :
-- **$n = 1$ (Penney $-1+i$) :** $M_1(k) = a_k$ compte les compositions de $k$ en parts $\lbrace 1, 3, 5 \rbrace$ (OEIS A060961 : `1, 1, 1, 2, 3, 5, 8, 12, 19, 30, ...`), de croissance $B^k$ où $B \approx 1{,}5701473$ est la racine réelle de $x^5 - x^4 - x^2 - 1 = 0$.
-- **Tout $n \ge 2$ ($\beta_n = -n+i$) :** $M_n(k) = b_k$ compte les compositions de $k$ en parts $\lbrace 1, 3 \rbrace$ (OEIS A000930 : `1, 1, 1, 2, 3, 4, 6, 9, 13, 19, ...`), indépendamment de $n$, de croissance $\psi^k$ où $\psi \approx 1{,}4655712$ est le nombre super d'or ($x^3 - x^2 - 1 = 0$).
+**Théorème 1.1.** Pour tout $n \ge 1$, tout $k \ge 0$ et tout entier de Gauss $z$, aucun $z$ n'a plus de mots que $0$ : $g_k(z) \le g_k(0) = M_n(k)$. De plus :
+- **$n = 1$ (base de Penney $-1+i$) :** $M_1(k) = a_k$, le nombre de façons d'écrire $k$ comme somme ordonnée de 1, de 3 et de 5 (OEIS A060961 : `1, 1, 1, 2, 3, 5, 8, 12, 19, 30, ...`).
+- **Tout $n \ge 2$ :** $M_n(k) = b_k$, le nombre de façons d'écrire $k$ comme somme ordonnée de 1 et de 3 (OEIS A000930 : `1, 1, 1, 2, 3, 4, 6, 9, 13, 19, ...`), le même pour tout $n \ge 2$. Ainsi $n = 1$ est la seule exception.
 
-![Transition de phase entre base 2 réelle, Penney n=1 et tout n>=2](docs/figures/fig1_phase_transition.svg)
+**Corollaire 4.1 (croissance).** $M_1(k)^{1/k} \to B \approx 1{,}5701$, la racine réelle de $x^5 - x^4 - x^2 - 1$, et $M_n(k)^{1/k} \to \psi \approx 1{,}4656$, la racine réelle de $x^3 - x^2 - 1$, pour tout $n \ge 2$.
+
+![Maximum en base 2, pour n = 1 et pour n >= 2](docs/figures/fig1_phase_transition.svg)
 
 ## Comparaison
 
-| Système | Chiffres | Maximiseur global | Formule exacte $M(k)$ | Taux de croissance |
+| Système | Chiffres | Où est le maximum | Maximum exact $M(k)$ | Croissance |
 | :--- | :--- | :--- | :--- | :--- |
-| Base $2$ réelle (Stern 1858) | $\lbrace 0, 1, 2 \rbrace$ | Bits alternés ($g_k(0)=1$) | Fibonacci $F_{k+1}$ | $\varphi \approx 1{,}61803$ |
-| Penney $n = 1$ ($\beta = -1 + i$) | $\lbrace 0, 1, 2 \rbrace$ | $z = 0$ ($4$ maximiseurs universels) | Compositions en $\lbrace 1, 3, 5 \rbrace$ (A060961) | $B \approx 1{,}57015$ |
-| Cas général $n \ge 2$ ($\beta_n = -n + i$) | $\lbrace 0, \dots, n^2+1 \rbrace$ | $z = 0$ ($2N((n-1)^2+1)$ maximiseurs) | Compositions en $\lbrace 1, 3 \rbrace$ (A000930) | $\psi \approx 1{,}46557$ |
-| Les quatre bases $\pm n \pm i$ | $\lbrace 0, \dots, n^2+1 \rbrace$ | Décalé pour $+n \pm i$ | Même $M_n(k)$ | $B$ ou $\psi$ |
+| Base $2$ (Stern 1858) | $\lbrace 0, 1, 2 \rbrace$ | pas en $0$ ($g_k(0) = 1$) | nombre de Fibonacci | $\varphi \approx 1{,}6180$ |
+| $n = 1$ ($\beta = -1 + i$) | $\lbrace 0, 1, 2 \rbrace$ | en $0$, et en des points à égalité avec $0$ | sommes ordonnées de 1, 3 et 5 (A060961) | $B \approx 1{,}5701$ |
+| Tout $n \ge 2$ ($\beta = -n + i$) | $\lbrace 0, \dots, n^2+1 \rbrace$ | en $0$, et en des points à égalité avec $0$ | sommes ordonnées de 1 et 3 (A000930) | $\psi \approx 1{,}4656$ |
+| Les quatre bases $\pm n \pm i$ | $\lbrace 0, \dots, n^2+1 \rbrace$ | | même $M_n(k)$ (Proposition 4.3) | $B$ ou $\psi$ |
 
-![Carte de chaleur des multiplicités sur le réseau gaussien pour n=1](docs/figures/fig2_gaussian_heatmap.svg)
+![Nombre de mots de chaque valeur pour n = 1](docs/figures/fig2_gaussian_heatmap.svg)
 
 ## Idées de la démonstration
 
-La preuve dans [`paper/main.tex`](paper/main.tex) est élémentaire, autonome et sans ordinateur.
+La preuve dans [`paper/main.tex`](paper/main.tex) est élémentaire, complète et n'utilise pas d'ordinateur.
 
-1. **Monoïde libre des zéros et seuil $2n < N$ (Proposition 2.2).** Tout mot de somme $0$ se factorise de façon unique en blocs primitifs : `(0)` et `(N, 2n, 1)` pour tout $n \ge 1$. Après $d_0 = N$, le quotient $\gamma = n + i$ vérifie $\gamma \equiv 2n \pmod{\beta}$. Pour tout $n \ge 2$, on a $0 < 2n < N$, ce qui force $d_1 = 2n$. Seul $n = 1$ vérifie $2n = N$, ce qui ouvre la branche $d_1 = 0$ et produit le bloc supplémentaire `(2, 0, 1, 1, 1)` de longueur $5$.
+1. **Mots de valeur $0$ (Proposition 2.2).** Tout mot de valeur $0$ se découpe d'une seule façon en **blocs** : `0` et `(N, 2n, 1)` pour tout $n$, plus `20111` pour $n = 1$. Après un premier chiffre $N$, la valeur restante est $\gamma = n + i$, dont le reste dans la division par $\beta$ vaut $2n$. Pour $n \ge 2$, on a $0 < 2n < N$, donc le chiffre suivant est forcément $2n$. Seul $n = 1$ donne $2n = N$, ce qui autorise un second choix, $0$, et produit le bloc `20111` de longueur $5$.
 
-![Trajectoires complexes des blocs primitifs de somme nulle](docs/figures/fig3_zero_blocks_paths.svg)
+![Les blocs de valeur 0 dessinés comme chemins fermés dans le plan](docs/figures/fig3_zero_blocks_paths.svg)
 
-2. **Récurrence simultanée sur 6 motifs (Section 3).** Retirer le premier chiffre envoie un point vers un enfant ou une paire $\lbrace y, y + \gamma \rbrace$. Majorer $g_m(x)$ seul ne suffit pas à refermer la récurrence ; on majore donc simultanément des sommes de $g_m$ sur six constellations voisines (`{S, P, Q, A, B, F}` pour $n = 1$, `{S, P, Q, I, A, B}` uniformément pour tout $n \ge 2$). Chaque constellation se décompose en translatées de ces mêmes six motifs au rang $m - 1$.
+2. **Récurrence sur six petits groupes de points voisins (Section 3).** Retirer le premier chiffre (de poids faible) envoie un point sur un ou deux points de longueur $m - 1$ (Lemme 2.1). Majorer $g_m(x)$ seul ne permet pas de conclure ; on majore donc en même temps la somme de $g_m$ sur six petits groupes de points voisins (`S, P, Q, A, B, F` pour $n = 1$ ; `S, P, Q, I, A, B` pour tout $n \ge 2$). Les cas forment une table de 12 cases pour $n = 1$ et une seule table de 36 cases pour tous les $n \ge 2$.
 
-3. **Maximiseurs universels et symétries de signes (Section 4).** Modifier les deux derniers chiffres et appliquer le complément $d_j \mapsto N - d_j$ fournit $2N((n-1)^2 + 1)$ maximiseurs universels ($4$ pour $n=1$, $20$ pour $n=2$, $100$ pour $n=3$), deux à deux distincts pour $k \ge 4$. La conjugaison complexe et le complément alterné sur les indices impairs montrent que les quatre bases $\pm n \pm i$ ont le même $M_n(k)$.
+3. **Points à égalité avec $0$, et les autres bases (Section 4).** Augmenter les deux chiffres de poids fort, et remplacer chaque chiffre $d$ par $N - d$, donne $2N((n-1)^2 + 1)$ points à égalité avec $0$ ($4$ pour $n = 1$, $20$ pour $n = 2$, $100$ pour $n = 3$), tous distincts pour $k \ge 4$ (Proposition 4.2). La conjugaison complexe, et le remplacement de $d$ par $N - d$ aux positions impaires, montrent que les quatre bases $\pm n \pm i$ ont le même $M_n(k)$ (Proposition 4.3).
+
+## Observation par calcul (pas un théorème)
+
+Ce qui suit est seulement observé par calcul exhaustif avec `scripts/verify_tables.py`. Ce n'est **pas démontré** et ce n'est pas énoncé dans l'article. Le script liste tous les points à égalité avec $0$ pour $n = 1$ jusqu'à $k = 18$, pour $n = 2$ jusqu'à $k = 10$ et pour $n = 3$ jusqu'à $k = 7$ :
+- pour $n = 1$, les quatre points de la Proposition 4.2 sont exactement les points à égalité avec $0$ pour tout $9 \le k \le 18$ ; pour $k \in \lbrace 2, 5, 6, 7, 8 \rbrace$ il y a d'autres points à égalité avec $0$ ;
+- pour $n = 2$, les $20$ points de la Proposition 4.2 sont exactement les points à égalité avec $0$ pour $8 \le k \le 10$ ;
+- pour $n = 3$, il y a d'autres points à égalité avec $0$ pour $k = 5, 6, 7$, où le calcul s'arrête.
+
+On ne sait pas si, pour $k$ grand, les points de la Proposition 4.2 sont tous les points à égalité avec $0$.
 
 ## Explorer et vérifier
 
-- **Site interactif :** Ouvrir [Page interactive en ligne](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) directement dans un navigateur (bascules FR/EN et Clair/Sombre, sans serveur).
-- **Preuve formelle Lean 4 ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)) :** Pur Lean 4.36.0 (`Init` seul, zéro `sorry`, zéro `native_decide`). Prouve formellement le Théorème 1.1 (`penney_zero_eq_comp`, `penney_max_multiplicity`, `general_zero_eq_comp`, `general_max_multiplicity`) ainsi que les témoins algébriques finis d'irréductibilité et de Routh-Hurwitz. Les limites de croissance (Fekete) et la Section 4 (maximiseurs et symétries $\pm n \pm i$) sont démontrées sur papier.
-- **Scripts Python :** Vérifient indépendamment toutes les tables de récurrence ($n=1$ et $2 \le n \le 40$) et les comptages exhaustifs pour petits $k$.
+- **Site interactif :** ouvrir la [Page interactive en ligne](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) directement dans un navigateur (bascules FR/EN et Clair/Sombre, sans serveur).
+- **Preuve formelle Lean 4 ([`lean/RedundantPenney.lean`](lean/RedundantPenney.lean)) :** Lean 4.36.0, bibliothèque de base seule (`Init`), aucun `sorry`, aucun `native_decide`. Elle prouve le Théorème 1.1 :
+
+  | Énoncé | Théorème Lean |
+  | :--- | :--- |
+  | $g_k(0) = a_k$ pour $n = 1$ | `penney_zero_eq_comp` |
+  | $g_k(z) \le g_k(0)$ pour $n = 1$ | `penney_max_multiplicity` |
+  | $g_k(0) = b_k$ pour $n \ge 2$ | `general_zero_eq_comp` |
+  | $g_k(z) \le g_k(0)$ pour $n \ge 2$ | `general_max_multiplicity` |
+
+  Dans le fichier Lean, $a_k$ et $b_k$ sont définis par leurs récurrences ; la description des mots de valeur $0$ par blocs (Proposition 2.2) n'est pas formalisée, seul le comptage qui en résulte l'est. Les taux de croissance (Corollaire 4.1) et le reste de la Section 4 sont démontrés sur papier seulement.
+- **Script Python ([`scripts/verify_tables.py`](scripts/verify_tables.py), nécessite `numpy`) :** vérifie case par case les deux tables de récurrence de la Section 3 ($n = 1$ et tout $2 \le n \le 40$), et recalcule $M_n(k)$ et tous les points à égalité avec $0$ par énumération exhaustive pour les longueurs indiquées ci-dessus.
 
 ```bash
 lean lean/RedundantPenney.lean
-python scripts/verify_tables.py
+python scripts/verify_tables.py   # nécessite numpy
 ```

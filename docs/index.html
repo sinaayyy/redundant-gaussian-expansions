@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Redundant Gaussian Expansions in Bases −n + i (Yanis Bardes)</title>
+<title>Zero Has the Most Representations: Bases −n + i (Yanis Bardes)</title>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -416,12 +416,12 @@
     </div>
 
     <h1>
-      <span class="fr">Écritures redondantes dans les bases gaussiennes &minus;n + i</span>
-      <span class="en">Redundant Expansions in the Gaussian Bases &minus;n + i</span>
+      <span class="fr">Zéro a le plus d’écritures dans les bases &minus;n + i</span>
+      <span class="en">Zero Has the Most Representations in the Bases &minus;n + i</span>
     </h1>
     <p class="lead">
-      <span class="fr">Ajouter <strong>un seul chiffre redondant</strong> aux bases complexes canoniques de &Zopf;[i] révèle une transition de phase nette : la base de Penney (&minus;1 + i) est l’unique exception parmi toutes les bases &minus;n + i.</span>
-      <span class="en">Adding <strong>one redundant digit</strong> to the canonical Gaussian bases of &Zopf;[i] reveals a sharp phase transition: Penney’s base (&minus;1 + i) is the unique exception among all bases &minus;n + i.</span>
+      <span class="fr">Avec <strong>un chiffre de plus</strong> dans les bases &minus;n + i, aucun entier de Gauss n’a plus d’écritures de longueur donnée que 0. Le nombre d’écritures de 0 est le même pour tout n &ge; 2 ; la base de Penney (&minus;1 + i) est la seule exception.</span>
+      <span class="en">With <strong>one extra digit</strong> in the bases &minus;n + i, no Gaussian integer has more writings of a given length than 0. The count for 0 is the same for every n &ge; 2; Penney’s base (&minus;1 + i) is the only exception.</span>
     </p>
     <div class="hero-actions">
       <a class="primary" href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf" target="_blank" rel="noopener">
@@ -437,26 +437,26 @@
 
 <main class="wrap">
 
-  <!-- SECTION 1: PROBLEM & PHASE TRANSITION -->
+  <!-- SECTION 1: PROBLEM AND RESULT -->
   <section>
     <div class="eyebrow"><span class="fr">01 · Le résultat</span><span class="en">01 · The Result</span></div>
     <h2>
-      <span class="fr">Une transition de phase entre n = 1 et tout n &ge; 2</span>
-      <span class="en">A Phase Transition Between n = 1 and All n &ge; 2</span>
+      <span class="fr">n = 1 est la seule exception</span>
+      <span class="en">n = 1 Is the Only Exception</span>
     </h2>
     <p class="fr">
-      Dans &Zopf;[i], les seuls systèmes de numération canoniques (Kátai et Szabó, 1975) sont les bases <strong>&beta; = &minus;n + i</strong> (<span class="math">n &ge; 1</span>) munies des chiffres <code>{0, &hellip;, N&minus;1}</code>, où <strong>N = n<sup>2</sup> + 1</strong>.
-      On autorise un unique chiffre supplémentaire <code>N</code>, et l’on compte pour chaque <span class="math">z &in; &Zopf;[i]</span> le nombre <strong>g<sub>k</sub>(z)</strong> de mots de longueur <span class="math">k</span> valant <span class="math">z</span>.
+      Un entier de Gauss est un nombre complexe a + bi avec a et b entiers ; ils forment &Zopf;[i]. Penney (1965) puis Kátai et Szabó (1975) ont montré que chacun s’écrit d’une seule façon en base <strong>&beta; = &minus;n + i</strong> (<span class="math">n &ge; 1</span>) avec les chiffres <code>{0, &hellip;, N&minus;1}</code>, où <strong>N = n<sup>2</sup> + 1</strong>.
+      On autorise un chiffre de plus, <code>N</code>, et l’on compte pour chaque <span class="math">z &in; &Zopf;[i]</span> le nombre <strong>g<sub>k</sub>(z)</strong> de mots de longueur <span class="math">k</span> valant <span class="math">z</span>.
     </p>
     <p class="en">
-      In &Zopf;[i], the only canonical number systems (Kátai and Szabó, 1975) are the bases <strong>&beta; = &minus;n + i</strong> (<span class="math">n &ge; 1</span>) with digits <code>{0, &hellip;, N&minus;1}</code>, where <strong>N = n<sup>2</sup> + 1</strong>.
-      Allow one extra digit <code>N</code>, and let <strong>g<sub>k</sub>(z)</strong> count the length-<span class="math">k</span> words evaluating to <span class="math">z &in; &Zopf;[i]</span>.
+      A Gaussian integer is a complex number a + bi with a and b integers; they form &Zopf;[i]. Penney (1965) and Kátai and Szabó (1975) showed that each one is written in exactly one way in base <strong>&beta; = &minus;n + i</strong> (<span class="math">n &ge; 1</span>) with digits <code>{0, &hellip;, N&minus;1}</code>, where <strong>N = n<sup>2</sup> + 1</strong>.
+      Allow one more digit, <code>N</code>, and let <strong>g<sub>k</sub>(z)</strong> count the length-<span class="math">k</span> words evaluating to <span class="math">z &in; &Zopf;[i]</span>.
     </p>
     <p class="fr">
-      <strong>Théorème principal :</strong> pour tout <span class="math">n &ge; 1</span> et toute longueur <span class="math">k &ge; 0</span>, le maximum <strong>M<sub>n</sub>(k) = max<sub>z</sub> g<sub>k</sub>(z)</strong> est toujours atteint en <strong>z = 0</strong>. Son taux de croissance chute brusquement dès <span class="math">n = 2</span>, puis reste identique pour tout <span class="math">n &ge; 2</span>.
+      <strong>Théorème principal :</strong> pour tout <span class="math">n &ge; 1</span> et toute longueur <span class="math">k &ge; 0</span>, le maximum <strong>M<sub>n</sub>(k) = max<sub>z</sub> g<sub>k</sub>(z)</strong> est atteint en <strong>z = 0</strong> : aucun point n’a plus de mots que 0. Ce maximum est le même pour tout <span class="math">n &ge; 2</span> ; seul <span class="math">n = 1</span> fait exception.
     </p>
     <p class="en">
-      <strong>Main Theorem:</strong> for every <span class="math">n &ge; 1</span> and every length <span class="math">k &ge; 0</span>, the maximum <strong>M<sub>n</sub>(k) = max<sub>z</sub> g<sub>k</sub>(z)</strong> is always attained at <strong>z = 0</strong>. Its growth rate drops sharply at <span class="math">n = 2</span> and stays constant for every <span class="math">n &ge; 2</span>.
+      <strong>Main Theorem:</strong> for every <span class="math">n &ge; 1</span> and every length <span class="math">k &ge; 0</span>, the maximum <strong>M<sub>n</sub>(k) = max<sub>z</sub> g<sub>k</sub>(z)</strong> is attained at <strong>z = 0</strong>: no point has more words than 0. This maximum is the same for every <span class="math">n &ge; 2</span>; only <span class="math">n = 1</span> is different.
     </p>
 
     <div class="metrics">
@@ -469,25 +469,25 @@
         </div>
       </div>
       <div class="metric red">
-        <div class="tag"><span class="fr">Penney n = 1 (unique exception)</span><span class="en">Penney n = 1 (unique exception)</span></div>
+        <div class="tag"><span class="fr">Penney n = 1 (seule exception)</span><span class="en">Penney n = 1 (only exception)</span></div>
         <div class="val">B &approx; 1.5701</div>
         <div class="sub">
-          <span class="fr">g<sub>k</sub>(0) = A060961(k), compositions en {1, 3, 5}. Racine de x<sup>5</sup>&minus;x<sup>4</sup>&minus;x<sup>2</sup>&minus;1.</span>
-          <span class="en">g<sub>k</sub>(0) = A060961(k), {1, 3, 5}-compositions. Root of x<sup>5</sup>&minus;x<sup>4</sup>&minus;x<sup>2</sup>&minus;1.</span>
+          <span class="fr">g<sub>k</sub>(0) = A060961(k), sommes ordonnées de 1, 3 et 5. Racine de x<sup>5</sup>&minus;x<sup>4</sup>&minus;x<sup>2</sup>&minus;1.</span>
+          <span class="en">g<sub>k</sub>(0) = A060961(k), ordered sums of 1s, 3s and 5s. Root of x<sup>5</sup>&minus;x<sup>4</sup>&minus;x<sup>2</sup>&minus;1.</span>
         </div>
       </div>
       <div class="metric blue">
-        <div class="tag"><span class="fr">Tout n &ge; 2 (régime universel)</span><span class="en">All n &ge; 2 (universal regime)</span></div>
+        <div class="tag"><span class="fr">Tout n &ge; 2 (même valeur pour tout n)</span><span class="en">All n &ge; 2 (same for every n)</span></div>
         <div class="val">&psi; &approx; 1.4656</div>
         <div class="sub">
-          <span class="fr">g<sub>k</sub>(0) = A000930(k), compositions en {1, 3}. Racine de x<sup>3</sup>&minus;x<sup>2</sup>&minus;1.</span>
-          <span class="en">g<sub>k</sub>(0) = A000930(k), {1, 3}-compositions. Root of x<sup>3</sup>&minus;x<sup>2</sup>&minus;1.</span>
+          <span class="fr">g<sub>k</sub>(0) = A000930(k), sommes ordonnées de 1 et 3. Racine de x<sup>3</sup>&minus;x<sup>2</sup>&minus;1.</span>
+          <span class="en">g<sub>k</sub>(0) = A000930(k), ordered sums of 1s and 3s. Root of x<sup>3</sup>&minus;x<sup>2</sup>&minus;1.</span>
         </div>
       </div>
     </div>
 
     <div class="fig">
-      <img src="figures/fig1_phase_transition.svg" alt="Phase transition across Gaussian CNS bases">
+      <img src="figures/fig1_phase_transition.svg" alt="Maximum count in base 2, for n = 1 and for n &ge; 2">
     </div>
   </section>
 
@@ -499,10 +499,10 @@
       <span class="en">The Multiplicity Cloud in &Zopf;[i]</span>
     </h2>
     <p class="fr">
-      Survolez ou cliquez sur n’importe quel point du réseau &Zopf;[i] pour inspecter sa multiplicité exacte et ses écritures. Les points cerclés sont les <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> maximisateurs universels (Proposition 4.1).
+      Survolez ou cliquez sur n’importe quel point du réseau &Zopf;[i] pour inspecter sa multiplicité exacte et ses écritures. Les points cerclés sont les <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points à égalité avec 0 de la Proposition 4.2 (pour les petits k, d’autres points peuvent aussi atteindre le maximum).
     </p>
     <p class="en">
-      Hover or click any lattice point in &Zopf;[i] to inspect its exact multiplicity and digit words. Circled points are the <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> universal maximizers (Proposition 4.1).
+      Hover or click any lattice point in &Zopf;[i] to inspect its exact multiplicity and digit words. Circled points are the <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points that tie with 0 from Proposition 4.2 (for small k, other points may also reach the maximum).
     </p>
 
     <div class="stage">
@@ -530,7 +530,7 @@
           <h4 id="hm-pt-title">z = 0</h4>
           <div class="kv"><span>g<sub>k</sub>(z)</span><strong id="hm-pt-mult">0</strong></div>
           <div class="kv"><span>M<sub>n</sub>(k) = g<sub>k</sub>(0)</span><strong id="hm-pt-max">0</strong></div>
-          <div class="kv"><span><span class="fr">Maximisateur</span><span class="en">Maximizer</span></span><strong id="hm-pt-univ"></strong></div>
+          <div class="kv"><span><span class="fr">Point de la Prop. 4.2</span><span class="en">Point of Prop. 4.2</span></span><strong id="hm-pt-univ"></strong></div>
           <div class="kv"><span><span class="fr">Support</span><span class="en">Support</span></span><strong id="hm-supp">0</strong></div>
           <div id="hm-words" class="word-box"></div>
         </div>
@@ -538,18 +538,18 @@
     </div>
   </section>
 
-  <!-- SECTION 3: INTERACTIVE FREE MONOID -->
+  <!-- SECTION 3: WORDS OF VALUE ZERO -->
   <section>
     <div class="eyebrow"><span class="fr">03 · L’idée clé</span><span class="en">03 · The Key Idea</span></div>
     <h2>
-      <span class="fr">Pourquoi n = 1 possède une boucle de longueur 5</span>
-      <span class="en">Why n = 1 Has an Extra Length-5 Loop</span>
+      <span class="fr">Pourquoi n = 1 a un bloc de plus, de longueur 5</span>
+      <span class="en">Why n = 1 Has an Extra Block of Length 5</span>
     </h2>
     <p class="fr">
-      Tout mot de somme nulle se factorise de manière unique en blocs primitifs. Posons <strong>&gamma; = n + i = &beta; + 2n</strong> (avec &beta;&gamma; = &minus;N). Pour <span class="math">n &ge; 2</span>, on a <strong>0 &lt; 2n &lt; N</strong>, ce qui force l’unique boucle non triviale <code>(N, 2n, 1)</code> de longueur 3. À <span class="math">n = 1</span>, l’égalité <strong>2n = 2 = N</strong> rend &gamma; divisible par &beta; et ouvre une seconde boucle <code>(2, 0, 1, 1, 1)</code> de longueur 5.
+      Tout mot de valeur 0 se découpe d’une seule façon en blocs, eux aussi de valeur 0. Posons <strong>&gamma; = n + i = &beta; + 2n</strong> (avec &beta;&gamma; = &minus;N). Pour <span class="math">n &ge; 2</span>, on a <strong>0 &lt; 2n &lt; N</strong>, ce qui force le seul bloc autre que <code>(0)</code> : <code>(N, 2n, 1)</code>, de longueur 3. À <span class="math">n = 1</span>, l’égalité <strong>2n = 2 = N</strong> rend &gamma; divisible par &beta; et donne un second bloc <code>(2, 0, 1, 1, 1)</code> de longueur 5.
     </p>
     <p class="en">
-      Every zero-sum word factors uniquely into primitive blocks. Set <strong>&gamma; = n + i = &beta; + 2n</strong> (so &beta;&gamma; = &minus;N). For <span class="math">n &ge; 2</span>, the strict inequality <strong>0 &lt; 2n &lt; N</strong> forces the single nontrivial loop <code>(N, 2n, 1)</code> of length 3. At <span class="math">n = 1</span>, exact equality <strong>2n = 2 = N</strong> makes &gamma; divisible by &beta; and opens a second loop <code>(2, 0, 1, 1, 1)</code> of length 5.
+      Every word of value 0 splits in exactly one way into blocks, each of value 0. Set <strong>&gamma; = n + i = &beta; + 2n</strong> (so &beta;&gamma; = &minus;N). For <span class="math">n &ge; 2</span>, the strict inequality <strong>0 &lt; 2n &lt; N</strong> forces the only block other than <code>(0)</code>: <code>(N, 2n, 1)</code>, of length 3. At <span class="math">n = 1</span>, the equality <strong>2n = 2 = N</strong> makes &gamma; divisible by &beta; and gives a second block <code>(2, 0, 1, 1, 1)</code> of length 5.
     </p>
 
     <div class="stage">
@@ -571,7 +571,7 @@
           <svg id="fm-svg" viewBox="0 0 600 380" width="100%" style="display:block;"></svg>
         </div>
         <div class="inspector">
-          <h4 id="fm-blocks-head"><span class="fr">Chemin fermé en 0</span><span class="en">Closed Loop at 0</span></h4>
+          <h4 id="fm-blocks-head"><span class="fr">Chemin fermé en 0</span><span class="en">Closed Path at 0</span></h4>
           <div class="kv"><span><span class="fr">Longueur k</span><span class="en">Length k</span></span><strong id="fm-len">0</strong></div>
           <div class="kv"><span><span class="fr">Blocs</span><span class="en">Blocks</span></span><strong id="fm-blocks">0</strong></div>
           <div class="kv"><span><span class="fr">Somme</span><span class="en">Sum</span></span><strong id="fm-sum" style="color:var(--red);">0</strong></div>
@@ -585,27 +585,27 @@
   <section>
     <div class="eyebrow"><span class="fr">04 · Preuve &amp; Vérification</span><span class="en">04 · Proof &amp; Verification</span></div>
     <h2>
-      <span class="fr">Deux idées élémentaires, vérifiées en Lean 4</span>
-      <span class="en">Two Elementary Ideas, Verified in Lean 4</span>
+      <span class="fr">Une preuve élémentaire, vérifiée en Lean 4</span>
+      <span class="en">An Elementary Proof, Checked in Lean 4</span>
     </h2>
 
     <div class="pillars">
       <div class="pillar">
-        <h3><span class="fr">1. Induction sur 6 motifs</span><span class="en">1. Six-Pattern Induction</span></h3>
+        <h3><span class="fr">1. Récurrence sur 6 groupes de points</span><span class="en">1. Induction on 6 Groups of Points</span></h3>
         <p class="fr">
-          Retirer le premier chiffre envoie un point <span class="math">z</span> sur 1 enfant ou sur une paire <code>{w, w + &gamma;}</code>. On majore simultanément les sommes de <span class="math">g<sub>m</sub></span> sur 6 petites constellations de voisins. Pour <span class="math">n &ge; 2</span>, les résidus modulo <span class="math">N</span> se regroupent en 6 plages indépendantes de <span class="math">n</span>, ce qui ferme la récurrence uniformément.
+          Retirer le premier chiffre (de poids faible) envoie un point <span class="math">z</span> sur 1 enfant ou sur une paire <code>{w, w + &gamma;}</code>. On majore en même temps les sommes de <span class="math">g<sub>m</sub></span> sur 6 petits groupes de points voisins. Pour <span class="math">n &ge; 2</span>, les restes de la division par &beta; se rangent en 6 plages qui ne dépendent pas de <span class="math">n</span> : une seule table de 36 cases sert pour tous les <span class="math">n &ge; 2</span> (12 cases pour <span class="math">n = 1</span>).
         </p>
         <p class="en">
-          Stripping the first digit maps a point <span class="math">z</span> to either 1 child or a pair <code>{w, w + &gamma;}</code>. Bounding sums of <span class="math">g<sub>m</sub></span> over 6 small neighbor constellations simultaneously closes the induction. For <span class="math">n &ge; 2</span>, residues mod <span class="math">N</span> split into 6 ranges independent of <span class="math">n</span>, closing all cases at once.
+          Removing the first (least significant) digit maps a point <span class="math">z</span> to either 1 child or a pair <code>{w, w + &gamma;}</code>. Bounding sums of <span class="math">g<sub>m</sub></span> over 6 small groups of neighbouring points at once closes the induction. For <span class="math">n &ge; 2</span>, the remainders on division by &beta; fall into 6 ranges that do not depend on <span class="math">n</span>: a single table of 36 cases serves for every <span class="math">n &ge; 2</span> (12 cases for <span class="math">n = 1</span>).
         </p>
       </div>
       <div class="pillar">
-        <h3><span class="fr">2. Maximisateurs &amp; Symétries</span><span class="en">2. Maximizers &amp; Symmetries</span></h3>
+        <h3><span class="fr">2. Points à égalité avec 0 &amp; autres bases</span><span class="en">2. Points That Tie with 0 &amp; Other Bases</span></h3>
         <p class="fr">
-          La Proposition 4.1 exhibe <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> maximisateurs universels (4 pour <span class="math">n=1</span>, 20 pour <span class="math">n=2</span>, 100 pour <span class="math">n=3</span>), et la Proposition 4.2 montre que les quatre bases <strong>&plusmn;n &plusmn; i</strong> partagent exactement la même suite <strong>M<sub>n</sub>(k)</strong>.
+          La Proposition 4.2 donne <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points à égalité avec 0 (4 pour <span class="math">n=1</span>, 20 pour <span class="math">n=2</span>, 100 pour <span class="math">n=3</span>), et la Proposition 4.3 montre que les quatre bases <strong>&plusmn;n &plusmn; i</strong> partagent exactement la même suite <strong>M<sub>n</sub>(k)</strong>.
         </p>
         <p class="en">
-          Proposition 4.1 exhibits <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> universal maximizers (4 for <span class="math">n=1</span>, 20 for <span class="math">n=2</span>, 100 for <span class="math">n=3</span>), and Proposition 4.2 shows that all four bases <strong>&plusmn;n &plusmn; i</strong> share the exact same sequence <strong>M<sub>n</sub>(k)</strong>.
+          Proposition 4.2 gives <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points that tie with 0 (4 for <span class="math">n=1</span>, 20 for <span class="math">n=2</span>, 100 for <span class="math">n=3</span>), and Proposition 4.3 shows that all four bases <strong>&plusmn;n &plusmn; i</strong> share the exact same sequence <strong>M<sub>n</sub>(k)</strong>.
         </p>
       </div>
     </div>
@@ -614,16 +614,16 @@
       <div class="verify-item">
         <div class="desc">
           <strong>Lean 4 (<code>lean/RedundantPenney.lean</code>)</strong><br>
-          <span class="fr">Lean 4.36.0 (<code>Init</code> pur, zéro <code>sorry</code>). Formalise <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) et <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (tout <span class="math">n &ge; 2</span>). Les taux asymptotiques et la Section 4 sont prouvés sur papier dans <code>paper/main.tex</code>.</span>
-          <span class="en">Lean 4.36.0 (core <code>Init</code> only, zero <code>sorry</code>). Formalizes <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) and <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (all <span class="math">n &ge; 2</span>). Asymptotic growth rates and Section 4 are proved on paper in <code>paper/main.tex</code>.</span>
+          <span class="fr">Lean 4.36.0 (bibliothèque de base <code>Init</code> seule, aucun <code>sorry</code>, aucun <code>native_decide</code>). Formalise le Théorème 1.1 : <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) et <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (tout <span class="math">n &ge; 2</span>). La description des mots de valeur 0 par blocs (Proposition 2.2) n’est pas formalisée, seul le comptage qui en résulte l’est. Les taux de croissance (Corollaire 4.1) et le reste de la Section 4 sont démontrés sur papier dans <code>paper/main.tex</code>.</span>
+          <span class="en">Lean 4.36.0 (core library <code>Init</code> only, no <code>sorry</code>, no <code>native_decide</code>). Formalizes Theorem 1.1: <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) and <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (all <span class="math">n &ge; 2</span>). The description of the words of value 0 by blocks (Proposition 2.2) is not formalized, only the resulting count. The growth rates (Corollary 4.1) and the rest of Section 4 are proved on paper in <code>paper/main.tex</code>.</span>
         </div>
         <code>lean lean/RedundantPenney.lean</code>
       </div>
       <div class="verify-item">
         <div class="desc">
-          <strong>Python (<code>scripts/verify_tables.py</code>, <code>verify_general.py</code>)</strong><br>
-          <span class="fr">Vérifie les tables de la Section 3 (<span class="math">n=1</span> et <span class="math">2 &le; n &le; 40</span>) ainsi que les distributions exactes et l’ensemble complet des maximisateurs sur petites longueurs.</span>
-          <span class="en">Checks all Section 3 tables (<span class="math">n=1</span> and <span class="math">2 &le; n &le; 40</span>) together with exact distributions and full maximizer sets for small lengths.</span>
+          <strong>Python (<code>scripts/verify_tables.py</code>, nécessite / requires <code>numpy</code>)</strong><br>
+          <span class="fr">Vérifie les tables de la Section 3 (<span class="math">n=1</span> et <span class="math">2 &le; n &le; 40</span>) case par case, et recalcule par énumération exhaustive, pour de petites longueurs, le maximum et tous les points à égalité avec 0 (une observation par calcul, pas un théorème).</span>
+          <span class="en">Checks all Section 3 tables (<span class="math">n=1</span> and <span class="math">2 &le; n &le; 40</span>) cell by cell, and recomputes by exhaustive enumeration, for small lengths, the maximum and all the points that tie with 0 (an observation by computation, not a theorem).</span>
         </div>
         <code>python scripts/verify_tables.py</code>
       </div>
@@ -633,7 +633,7 @@
 </main>
 
 <footer>
-  Yanis Bardes · <em>Maximal multiplicity of fixed-length redundant expansions in the Gaussian bases &minus;n + i</em>
+  Yanis Bardes · <em>Zero has the most representations: fixed-length expansions with one extra digit in the bases &minus;n + i</em>
 </footer>
 
 <script>
