@@ -1,987 +1,173 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zero Has the Most Representations: Bases −n + i (Yanis Bardes)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zéro a le plus d’écritures</title>
+<meta name="description" content="With one extra digit in the bases -n+i, no Gaussian integer has more fixed-length expansions than 0.">
 <style>
+  /* layout: one left-aligned reading column; figures on their own surface; numbers in tabular figures */
   :root {
-    --bg: #fbfaf7;
-    --surface: #ffffff;
-    --surface-2: #f4f2ec;
-    --ink: #111827;
-    --muted: #525968;
-    --border: #e5e2d9;
-    --axis: #cbd5e1;
-    --red: #d91b42;
-    --red-tint: rgba(217, 27, 66, 0.08);
-    --blue: #0369a1;
-    --blue-tint: rgba(3, 105, 161, 0.08);
-    --amber: #b45309;
-    --hero-bg: #121826;
-    --hero-ink: #f8fafc;
-    --hero-muted: #b6c2d3;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --bg: #f6f7f9; --surface: #ffffff; --ink: #191919; --muted: #5b6066; --line: #dcdfe4; --accent: #1b64be;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  [data-theme="dark"] {
-    --bg: #0b1120;
-    --surface: #111a2e;
-    --surface-2: #17233b;
-    --ink: #f1f5f9;
-    --muted: #94a3b8;
-    --border: #23314d;
-    --axis: #334155;
-    --red: #fb7185;
-    --red-tint: rgba(251, 113, 133, 0.12);
-    --blue: #38bdf8;
-    --blue-tint: rgba(56, 189, 248, 0.12);
-    --amber: #fbbf24;
-    --hero-bg: #070c17;
-    --hero-ink: #f8fafc;
-    --hero-muted: #94a3b8;
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #101214; --surface: #191919; --ink: #efefef; --muted: #a3a8ae; --line: #33373c; --accent: #84b9f3; color-scheme: dark; }
   }
-
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.7;
-    transition: background 0.2s ease, color 0.2s ease;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
-
-  /* Hero with subtle Gaussian lattice motif */
-  header {
-    position: relative;
-    overflow: hidden;
-    background: var(--hero-bg);
-    color: var(--hero-ink);
-    padding: 3.5rem 0 3.8rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .hero-lattice {
-    position: absolute;
-    inset: 0;
-    opacity: 0.22;
-    pointer-events: none;
-  }
-  .hero-inner { position: relative; z-index: 1; }
-  .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-bottom: 2.2rem;
-  }
-  .kicker {
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--hero-muted);
-  }
-  .toggles { display: flex; gap: 0.5rem; align-items: center; }
-  .pill-group {
-    display: inline-flex;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 999px;
-    padding: 2px;
-  }
-  .pill-group button {
-    background: transparent;
-    border: none;
-    color: #cbd5e1;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 0.3rem 0.72rem;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-  }
-  .pill-group button.active { background: #ffffff; color: #0f172a; }
-
-  h1 {
-    font-family: var(--serif);
-    font-size: clamp(1.9rem, 4vw, 2.85rem);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.015em;
-    margin: 0 0 1rem;
-    max-width: 760px;
-  }
-  .lead {
-    font-size: 1.08rem;
-    color: var(--hero-muted);
-    max-width: 660px;
-    margin: 0 0 1.8rem;
-    line-height: 1.65;
-  }
-  .lead strong { color: #ffffff; font-weight: 600; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-  .hero-actions a {
-    text-decoration: none;
-    font-size: 0.86rem;
-    font-weight: 600;
-    padding: 0.52rem 1rem;
-    border-radius: 8px;
-    color: #f8fafc;
-    background: rgba(255,255,255,0.09);
-    border: 1px solid rgba(255,255,255,0.16);
-    transition: background 0.15s, transform 0.15s;
-  }
-  .hero-actions a.primary { background: #e11d48; border-color: #e11d48; }
-  .hero-actions a:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
-  .hero-actions a.primary:hover { background: #be123c; }
-
-  /* Editorial sections with generous breathing room */
-  main { padding: 1.5rem 0 5rem; }
-  section {
-    padding: 3.4rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-  section:last-child { border-bottom: none; }
-  .eyebrow {
-    font-size: 0.74rem;
-    font-weight: 800;
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 0.45rem;
-  }
-  h2 {
-    font-family: var(--serif);
-    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-    font-weight: 700;
-    line-height: 1.25;
-    margin: 0 0 1rem;
-  }
-  p {
-    margin: 0 0 1.05rem;
-    color: var(--muted);
-    max-width: 68ch;
-    font-size: 1.02rem;
-  }
-  p strong { color: var(--ink); }
-  code {
-    font-family: var(--mono);
-    font-size: 0.88em;
-    background: var(--surface-2);
-    color: var(--ink);
-    padding: 0.12rem 0.38rem;
-    border-radius: 5px;
-  }
-
-  /* Minimal 3-stat strip */
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    margin: 2rem 0 2.2rem;
-  }
-  @media (max-width: 700px) { .metrics { grid-template-columns: 1fr; } }
-  .metric {
-    padding: 1.25rem 1.35rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-  }
-  .metric .tag {
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .metric .val {
-    font-family: var(--serif);
-    font-size: 1.85rem;
-    font-weight: 700;
-    margin: 0.35rem 0 0.25rem;
-  }
-  .metric.red .val { color: var(--red); }
-  .metric.blue .val { color: var(--blue); }
-  .metric .sub { font-size: 0.86rem; color: var(--muted); line-height: 1.45; }
-
-  /* Subtle callout */
-  .note {
-    margin: 1.4rem 0;
-    padding: 1rem 1.25rem;
-    border-left: 3px solid var(--blue);
-    background: var(--blue-tint);
-    border-radius: 0 10px 10px 0;
-    font-size: 0.96rem;
-    color: var(--ink);
-    max-width: 72ch;
-  }
-  .note.red { border-left-color: var(--red); background: var(--red-tint); }
-
-  /* Figure container */
-  .fig {
-    margin: 2rem 0 0.5rem;
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.75rem;
-    text-align: center;
-  }
-  .fig img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-
-  /* Interactive stages */
-  .stage {
-    margin-top: 1.6rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.25rem;
-  }
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-    align-items: center;
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .toolbar label {
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .toolbar select {
-    background: var(--surface-2);
-    color: var(--ink);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 0.36rem 0.6rem;
-    font-size: 0.86rem;
-    font-weight: 600;
-  }
-  .toolbar input[type="range"] { accent-color: var(--red); }
-  .btn {
-    border: none;
-    border-radius: 7px;
-    padding: 0.4rem 0.8rem;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.15s, transform 0.1s;
-  }
-  .btn:hover { opacity: 0.88; transform: translateY(-1px); }
-  .btn.red { background: #e11d48; color: #fff; }
-  .btn.amber { background: #d97706; color: #fff; }
-  .btn.blue { background: #0284c7; color: #fff; }
-  .btn.ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); }
-
-  .viz-split {
-    display: grid;
-    grid-template-columns: 1fr 265px;
-    gap: 1.25rem;
-    align-items: start;
-  }
-  @media (max-width: 760px) { .viz-split { grid-template-columns: 1fr; } }
-
-  .canvas-frame {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .inspector {
-    background: var(--surface-2);
-    border-radius: 10px;
-    padding: 1rem;
-    font-size: 0.86rem;
-  }
-  .inspector h4 {
-    margin: 0 0 0.65rem;
-    font-size: 0.94rem;
-    font-family: var(--mono);
-    color: var(--ink);
-  }
-  .kv {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.3rem 0;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-  }
-  .kv strong { color: var(--ink); font-family: var(--mono); }
-  .kv:last-of-type { border-bottom: none; }
-  .word-box {
-    margin-top: 0.7rem;
-    max-height: 205px;
-    overflow-y: auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 0.55rem 0.7rem;
-    font-family: var(--mono);
-    font-size: 0.79rem;
-    line-height: 1.55;
-    color: var(--ink);
-    white-space: pre-wrap;
-  }
-
-  /* Proof & Verification minimal list */
-  .pillars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin: 1.5rem 0 2rem;
-  }
-  @media (max-width: 680px) { .pillars { grid-template-columns: 1fr; } }
-  .pillar {
-    padding: 1.25rem 1.35rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-  }
-  .pillar h3 {
-    font-family: var(--serif);
-    font-size: 1.12rem;
-    margin: 0 0 0.5rem;
-  }
-  .pillar p { font-size: 0.93rem; margin: 0; }
-
-  .verify-list {
-    display: grid;
-    gap: 0.75rem;
-    margin-top: 1.2rem;
-  }
-  .verify-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    padding: 0.95rem 1.15rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-size: 0.9rem;
-  }
-  .verify-item .desc { color: var(--muted); max-width: 520px; }
-  .verify-item .desc strong { color: var(--ink); }
-
-  footer {
-    text-align: center;
-    padding: 2rem 1.5rem 3rem;
-    font-size: 0.84rem;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-  }
-
-  body[data-lang="fr"] .en { display: none !important; }
-  body[data-lang="en"] .fr { display: none !important; }
+  html[data-lang="fr"] [lang="en"], html[data-lang="en"] [lang="fr"] { display: none; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1.05rem; line-height: 1.6; }
+  .page { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
+  .lang button { font: inherit; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.6rem; cursor: pointer; }
+  .lang button[aria-pressed="true"] { color: var(--surface); background: var(--ink); border-color: var(--ink); }
+  .lang button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 1.6rem 0 0.4rem; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0 0 1.2rem; }
+  h2 { font-size: 1.25rem; margin: 2.4rem 0 0.5rem; text-wrap: balance; }
+  p { margin: 0 0 0.8rem; max-width: 65ch; }
+  a { color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; padding: 0; list-style: none; }
+  .answer { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1rem; font-size: 1.25rem; line-height: 1.4; margin: 0.8rem 0 1rem; max-width: 34ch; }
+  code, .w { font-family: var(--mono); font-size: 0.95em; }
+  figure { margin: 1.2rem 0; }
+  figure img { display: block; max-width: 100%; min-width: 30rem; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; max-width: 65ch; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95rem; background: var(--surface); }
+  th, td { border: 1px solid var(--line); padding: 0.25rem 0.55rem; text-align: right; white-space: nowrap; }
+  th { font-weight: 600; color: var(--muted); }
+  ol { padding-left: 1.3rem; max-width: 65ch; margin: 0 0 0.8rem; }
+  li { margin-bottom: 0.45rem; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 </style>
 </head>
-<body data-lang="fr" data-theme="light">
+<body>
+<div class="page">
+
+<div class="top">
+  <span>Yanis Bardes</span>
+  <span class="lang" role="group" aria-label="Langue / Language">
+    <button type="button" id="lang-fr" data-set-lang="fr" aria-pressed="true">FR</button>
+    <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
+  </span>
+</div>
 
 <header>
-  <svg class="hero-lattice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <pattern id="glat" width="36" height="36" patternUnits="userSpaceOnUse">
-        <circle cx="18" cy="18" r="1.4" fill="#94a3b8"/>
-        <circle cx="0" cy="0" r="1" fill="#475569"/>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#glat)"/>
-  </svg>
-  <div class="wrap hero-inner">
-    <div class="topbar">
-      <span class="kicker">Yanis Bardes · MSC 11A63 · Lean 4</span>
-      <div class="toggles">
-        <div class="pill-group" role="group" aria-label="Language">
-          <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
-          <button id="btn-en" onclick="setLang('en')">EN</button>
-        </div>
-        <div class="pill-group" role="group" aria-label="Theme">
-          <button id="btn-light" class="active" onclick="setTheme('light')">☀</button>
-          <button id="btn-dark" onclick="setTheme('dark')">☾</button>
-        </div>
-      </div>
-    </div>
-
-    <h1>
-      <span class="fr">Zéro a le plus d’écritures dans les bases &minus;n + i</span>
-      <span class="en">Zero Has the Most Representations in the Bases &minus;n + i</span>
-    </h1>
-    <p class="lead">
-      <span class="fr">Avec <strong>un chiffre de plus</strong> dans les bases &minus;n + i, aucun entier de Gauss n’a plus d’écritures de longueur donnée que 0. Le nombre d’écritures de 0 est le même pour tout n &ge; 2 ; la base de Penney (&minus;1 + i) est la seule exception.</span>
-      <span class="en">With <strong>one extra digit</strong> in the bases &minus;n + i, no Gaussian integer has more writings of a given length than 0. The count for 0 is the same for every n &ge; 2; Penney’s base (&minus;1 + i) is the only exception.</span>
-    </p>
-    <div class="hero-actions">
-      <a class="primary" href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf" target="_blank" rel="noopener">
-        <span class="fr">Article (paper/main.pdf)</span>
-        <span class="en">Paper (paper/main.pdf)</span>
-      </a>
-      <a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/lean/RedundantPenney.lean" target="_blank" rel="noopener">Lean 4</a>
-      <a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/scripts/verify_tables.py" target="_blank" rel="noopener">verify_tables.py</a>
-      <a href="https://github.com/sinaayyy/redundant-gaussian-expansions" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
+<h1 lang="fr">Zéro a le plus d’écritures</h1>
+<h1 lang="en">Zero has the most representations</h1>
+<p class="sub" lang="fr">Écritures de longueur fixe, avec un chiffre en plus, dans les bases &minus;<var>n</var> + <var>i</var>.</p>
+<p class="sub" lang="en">Fixed-length expansions with one extra digit in the bases &minus;<var>n</var> + <var>i</var>.</p>
+<ul class="links">
+  <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf"><span lang="fr">Article (PDF)</span><span lang="en">Paper (PDF)</span></a></li>
+  <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/lean/RedundantPenney.lean"><span lang="fr">Preuve Lean 4</span><span lang="en">Lean 4 proof</span></a></li>
+  <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/scripts/verify_tables.py"><span lang="fr">Script de vérification</span><span lang="en">Verification script</span></a></li>
+  <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions">GitHub</a></li>
+</ul>
 </header>
 
-<main class="wrap">
+<main>
+<section>
+<h2 lang="fr">La question</h2>
+<h2 lang="en">The question</h2>
+<p lang="fr">Un entier de Gauss est un nombre <var>a</var> + <var>bi</var> avec <var>a</var> et <var>b</var> entiers. En base &beta; = &minus;1 + <var>i</var>, avec les chiffres 0 et 1, chaque entier de Gauss s’écrit d’une seule façon (Penney, 1965).</p>
+<p lang="en">A Gaussian integer is a number <var>a</var> + <var>bi</var> with <var>a</var> and <var>b</var> integers. In base &beta; = &minus;1 + <var>i</var>, with the digits 0 and 1, every Gaussian integer is written in exactly one way (Penney, 1965).</p>
+<p lang="fr">Ajoutons le chiffre 2. Un mot de longueur <var>k</var> est une suite de <var>k</var> chiffres <var>d</var><sub>0</sub><var>d</var><sub>1</sub>&hellip;<var>d</var><sub><var>k</var>&minus;1</sub> ; sa valeur est <var>d</var><sub>0</sub> + <var>d</var><sub>1</sub>&beta; + &hellip; + <var>d</var><sub><var>k</var>&minus;1</sub>&beta;<sup><var>k</var>&minus;1</sup>. Plusieurs mots peuvent alors avoir la même valeur : <span class='w'>000</span> et <span class='w'>221</span> valent tous les deux 0, car 2 + 2&beta; + &beta;<sup>2</sup> = 0.</p>
+<p lang="en">Now allow the digit 2. A word of length <var>k</var> is a string of <var>k</var> digits <var>d</var><sub>0</sub><var>d</var><sub>1</sub>&hellip;<var>d</var><sub><var>k</var>&minus;1</sub>; its value is <var>d</var><sub>0</sub> + <var>d</var><sub>1</sub>&beta; + &hellip; + <var>d</var><sub><var>k</var>&minus;1</sub>&beta;<sup><var>k</var>&minus;1</sup>. Several words can then have the same value: <span class='w'>000</span> and <span class='w'>221</span> both have value 0, because 2 + 2&beta; + &beta;<sup>2</sup> = 0.</p>
+<p lang="fr"><strong>Quel nombre a le plus de mots de longueur <var>k</var> ?</strong> On pose la même question en base &minus;<var>n</var> + <var>i</var> avec les chiffres 0, 1, &hellip;, <var>n</var><sup>2</sup> + 1, soit un chiffre de plus que nécessaire.</p>
+<p lang="en"><strong>Which number has the most words of length <var>k</var>?</strong> We ask the same question in base &minus;<var>n</var> + <var>i</var> with the digits 0, 1, &hellip;, <var>n</var><sup>2</sup> + 1, one digit more than needed.</p>
+</section>
 
-  <!-- SECTION 1: PROBLEM AND RESULT -->
-  <section>
-    <div class="eyebrow"><span class="fr">01 · Le résultat</span><span class="en">01 · The Result</span></div>
-    <h2>
-      <span class="fr">n = 1 est la seule exception</span>
-      <span class="en">n = 1 Is the Only Exception</span>
-    </h2>
-    <p class="fr">
-      Un entier de Gauss est un nombre complexe a + bi avec a et b entiers ; ils forment &Zopf;[i]. Penney (1965) puis Kátai et Szabó (1975) ont montré que chacun s’écrit d’une seule façon en base <strong>&beta; = &minus;n + i</strong> (<span class="math">n &ge; 1</span>) avec les chiffres <code>{0, &hellip;, N&minus;1}</code>, où <strong>N = n<sup>2</sup> + 1</strong>.
-      On autorise un chiffre de plus, <code>N</code>, et l’on compte pour chaque <span class="math">z &in; &Zopf;[i]</span> le nombre <strong>g<sub>k</sub>(z)</strong> de mots de longueur <span class="math">k</span> valant <span class="math">z</span>.
-    </p>
-    <p class="en">
-      A Gaussian integer is a complex number a + bi with a and b integers; they form &Zopf;[i]. Penney (1965) and Kátai and Szabó (1975) showed that each one is written in exactly one way in base <strong>&beta; = &minus;n + i</strong> (<span class="math">n &ge; 1</span>) with digits <code>{0, &hellip;, N&minus;1}</code>, where <strong>N = n<sup>2</sup> + 1</strong>.
-      Allow one more digit, <code>N</code>, and let <strong>g<sub>k</sub>(z)</strong> count the length-<span class="math">k</span> words evaluating to <span class="math">z &in; &Zopf;[i]</span>.
-    </p>
-    <p class="fr">
-      <strong>Théorème principal :</strong> pour tout <span class="math">n &ge; 1</span> et toute longueur <span class="math">k &ge; 0</span>, le maximum <strong>M<sub>n</sub>(k) = max<sub>z</sub> g<sub>k</sub>(z)</strong> est atteint en <strong>z = 0</strong> : aucun point n’a plus de mots que 0. Ce maximum est le même pour tout <span class="math">n &ge; 2</span> ; seul <span class="math">n = 1</span> fait exception.
-    </p>
-    <p class="en">
-      <strong>Main Theorem:</strong> for every <span class="math">n &ge; 1</span> and every length <span class="math">k &ge; 0</span>, the maximum <strong>M<sub>n</sub>(k) = max<sub>z</sub> g<sub>k</sub>(z)</strong> is attained at <strong>z = 0</strong>: no point has more words than 0. This maximum is the same for every <span class="math">n &ge; 2</span>; only <span class="math">n = 1</span> is different.
-    </p>
+<section>
+<h2 lang="fr">La réponse</h2>
+<h2 lang="en">The answer</h2>
+<p class="answer" lang="fr">Pour tout <var>n</var> &ge; 1 et toute longueur <var>k</var>, aucun entier de Gauss n’a plus de mots que 0.</p>
+<p class="answer" lang="en">For every <var>n</var> &ge; 1 and every length <var>k</var>, no Gaussian integer has more words than 0.</p>
+<figure>
+  <div class="scroll"><img src="figures/map_k5.svg" width="676" height="446" alt=""></div>
+  <figcaption lang="fr">Base &minus;1 + <var>i</var>, chiffres 0, 1, 2, longueur 5. Chaque case est un entier de Gauss (partie réelle en abscisse, partie imaginaire en ordonnée). Le nombre dans la case compte les mots de longueur 5 qui ont cette valeur. La case encadrée est 0 : elle a 5 mots, et aucune case n’en a plus (5 autres en ont autant). Les 141 entiers de Gauss qui ont au moins un mot sont tous dessinés.</figcaption>
+<figcaption lang="en">Base &minus;1 + <var>i</var>, digits 0, 1, 2, length 5. Each cell is a Gaussian integer (real part across, imaginary part up). The number in the cell counts the words of length 5 with that value. The outlined cell is 0: it has 5 words, and no cell has more (5 others have as many). All 141 Gaussian integers with at least one word are drawn.</figcaption>
+</figure>
+<p lang="fr">En base 2 avec les chiffres 0, 1, 2, c’est le contraire : 0 n’a qu’une seule écriture.</p>
+<p lang="en">In base 2 with the digits 0, 1, 2 the opposite happens: 0 has a single writing.</p>
+</section>
 
-    <div class="metrics">
-      <div class="metric">
-        <div class="tag"><span class="fr">Base réelle 2 (Stern)</span><span class="en">Real base 2 (Stern)</span></div>
-        <div class="val">&phi; &approx; 1.6180</div>
-        <div class="sub">
-          <span class="fr">Fibonacci F<sub>k+1</sub>. Maximum loin de 0 (g<sub>k</sub>(0) = 1).</span>
-          <span class="en">Fibonacci F<sub>k+1</sub>. Maximum away from 0 (g<sub>k</sub>(0) = 1).</span>
-        </div>
-      </div>
-      <div class="metric red">
-        <div class="tag"><span class="fr">Penney n = 1 (seule exception)</span><span class="en">Penney n = 1 (only exception)</span></div>
-        <div class="val">B &approx; 1.5701</div>
-        <div class="sub">
-          <span class="fr">g<sub>k</sub>(0) = A060961(k), sommes ordonnées de 1, 3 et 5. Racine de x<sup>5</sup>&minus;x<sup>4</sup>&minus;x<sup>2</sup>&minus;1.</span>
-          <span class="en">g<sub>k</sub>(0) = A060961(k), ordered sums of 1s, 3s and 5s. Root of x<sup>5</sup>&minus;x<sup>4</sup>&minus;x<sup>2</sup>&minus;1.</span>
-        </div>
-      </div>
-      <div class="metric blue">
-        <div class="tag"><span class="fr">Tout n &ge; 2 (même valeur pour tout n)</span><span class="en">All n &ge; 2 (same for every n)</span></div>
-        <div class="val">&psi; &approx; 1.4656</div>
-        <div class="sub">
-          <span class="fr">g<sub>k</sub>(0) = A000930(k), sommes ordonnées de 1 et 3. Racine de x<sup>3</sup>&minus;x<sup>2</sup>&minus;1.</span>
-          <span class="en">g<sub>k</sub>(0) = A000930(k), ordered sums of 1s and 3s. Root of x<sup>3</sup>&minus;x<sup>2</sup>&minus;1.</span>
-        </div>
-      </div>
-    </div>
+<section>
+<h2 lang="fr">Combien de mots pour 0</h2>
+<h2 lang="en">How many words for 0</h2>
+<p lang="fr">Un mot de valeur 0 se découpe d’une seule façon en blocs : <span class='w'>0</span>, <span class='w'>221</span> et <span class='w'>20111</span> pour <var>n</var> = 1 ; <span class='w'>0</span> et le bloc de trois chiffres <var>N</var>, 2<var>n</var>, 1, avec <var>N</var> = <var>n</var><sup>2</sup> + 1, pour <var>n</var> &ge; 2. Le nombre de mots de longueur <var>k</var> est donc le nombre de façons d’écrire <var>k</var> comme somme ordonnée de 1, de 3 et de 5 (<var>n</var> = 1), ou de 1 et de 3 (<var>n</var> &ge; 2). Il ne dépend pas de <var>n</var> dès que <var>n</var> &ge; 2.</p>
+<p lang="en">A word of value 0 splits in exactly one way into blocks: <span class='w'>0</span>, <span class='w'>221</span> and <span class='w'>20111</span> for <var>n</var> = 1; <span class='w'>0</span> and the three-digit block <var>N</var>, 2<var>n</var>, 1, with <var>N</var> = <var>n</var><sup>2</sup> + 1, for <var>n</var> &ge; 2. So the number of words of length <var>k</var> is the number of ways to write <var>k</var> as an ordered sum of 1s, 3s and 5s (<var>n</var> = 1), or of 1s and 3s (<var>n</var> &ge; 2). It does not depend on <var>n</var> once <var>n</var> &ge; 2.</p>
+<figure>
+  <div class="scroll"><img src="figures/zero_words_k5.svg" width="730" height="300" alt=""></div>
+  <figcaption lang="fr">Tous les mots de longueur 5 et de valeur 0, chiffre de poids faible à gauche : 5 en base &minus;1 + <var>i</var>, 4 en base &minus;2 + <var>i</var>. À droite de chaque mot, la somme ordonnée correspondante.</figcaption>
+<figcaption lang="en">All words of length 5 and value 0, least significant digit on the left: 5 in base &minus;1 + <var>i</var>, 4 in base &minus;2 + <var>i</var>. To the right of each word, the matching ordered sum.</figcaption>
+</figure>
+<p lang="fr">Nombre de mots de longueur <var>k</var> et de valeur 0, donc aussi le plus grand nombre de mots d’un entier de Gauss :</p>
+<p lang="en">Number of words of length <var>k</var> and value 0, hence also the largest number of words of any Gaussian integer:</p>
+<div class="scroll">
+<table>
+<thead><tr><th scope="row"><var>k</var></th><th scope='col'>0</th><th scope='col'>1</th><th scope='col'>2</th><th scope='col'>3</th><th scope='col'>4</th><th scope='col'>5</th><th scope='col'>6</th><th scope='col'>7</th><th scope='col'>8</th><th scope='col'>9</th><th scope='col'>10</th><th scope='col'>11</th><th scope='col'>12</th></tr></thead>
+<tbody>
+<tr><th scope="row"><var>n</var> = 1</th><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>5</td><td>8</td><td>12</td><td>19</td><td>30</td><td>47</td><td>74</td><td>116</td></tr>
+<tr><th scope="row"><var>n</var> &ge; 2</th><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>4</td><td>6</td><td>9</td><td>13</td><td>19</td><td>28</td><td>41</td><td>60</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
-    <div class="fig">
-      <img src="figures/fig1_phase_transition.svg" alt="Maximum count in base 2, for n = 1 and for n &ge; 2">
-    </div>
-  </section>
+<section>
+<h2 lang="fr">La preuve en trois lignes</h2>
+<h2 lang="en">The proof in three lines</h2>
+<ol lang="fr">
+  <li>Retirer le premier chiffre d’un mot fait passer de la longueur <var>k</var> à la longueur <var>k</var> &minus; 1 : le compte d’un nombre devient le compte d’un autre nombre, ou la somme de deux comptes quand le nombre est un multiple de &beta;.</li>
+  <li>Une borne sur un seul nombre ne se prouve donc pas par récurrence. On borne à la place la somme des comptes sur six petits groupes de nombres voisins, qui se ramènent les uns aux autres : 12 cas pour <var>n</var> = 1, et 36 cas qui servent pour tous les <var>n</var> &ge; 2.</li>
+  <li>Le théorème est vérifié dans l’assistant de preuve Lean 4, et un script Python revérifie les tables case par case.</li>
+</ol>
+<ol lang="en">
+  <li>Removing the first digit of a word goes from length <var>k</var> to length <var>k</var> &minus; 1: the count of a number becomes the count of another number, or the sum of two counts when the number is a multiple of &beta;.</li>
+  <li>So a bound for a single number cannot be proved by induction. Instead we bound the sum of the counts over six small groups of neighbouring numbers, which reduce to one another: 12 cases for <var>n</var> = 1, and 36 cases that serve for every <var>n</var> &ge; 2.</li>
+  <li>The theorem is checked in the proof assistant Lean 4, and a Python script rechecks the tables cell by cell.</li>
+</ol>
+</section>
 
-  <!-- SECTION 2: INTERACTIVE HEATMAP -->
-  <section>
-    <div class="eyebrow"><span class="fr">02 · Exploration interactive</span><span class="en">02 · Interactive Explorer</span></div>
-    <h2>
-      <span class="fr">Nombre de mots de chaque point de &Zopf;[i]</span>
-      <span class="en">Number of words at each point of &Zopf;[i]</span>
-    </h2>
-    <p class="fr">
-      Survolez ou cliquez sur n’importe quel point du réseau &Zopf;[i] pour inspecter son nombre exact de mots et ses écritures. Les points cerclés sont les <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points à égalité avec 0 de la Proposition 4.2 (pour les petits k, d’autres points peuvent aussi atteindre le maximum).
-    </p>
-    <p class="en">
-      Hover or click any lattice point in &Zopf;[i] to inspect its exact number of words and digit words. Circled points are the <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points that tie with 0 from Proposition 4.2 (for small k, other points may also reach the maximum).
-    </p>
-
-    <div class="stage">
-      <div class="toolbar">
-        <label>
-          <span class="fr">Base</span><span class="en">Base</span>
-          <select id="hm-n">
-            <option value="1" selected>n = 1 (&minus;1+i)</option>
-            <option value="2">n = 2 (&minus;2+i)</option>
-            <option value="3">n = 3 (&minus;3+i)</option>
-          </select>
-        </label>
-        <label>
-          k = <span id="hm-k-val" style="font-family:var(--mono);min-width:1.4em;">6</span>
-          <input id="hm-k" type="range" min="1" max="9" value="6">
-        </label>
-        <span id="hm-summary" style="font-size:0.84rem;color:var(--muted);margin-left:auto;font-family:var(--mono);"></span>
-      </div>
-
-      <div class="viz-split">
-        <div class="canvas-frame">
-          <svg id="hm-svg" viewBox="0 0 600 420" width="100%" style="display:block;cursor:crosshair;"></svg>
-        </div>
-        <div class="inspector">
-          <h4 id="hm-pt-title">z = 0</h4>
-          <div class="kv"><span>g<sub>k</sub>(z)</span><strong id="hm-pt-mult">0</strong></div>
-          <div class="kv"><span>M<sub>n</sub>(k) = g<sub>k</sub>(0)</span><strong id="hm-pt-max">0</strong></div>
-          <div class="kv"><span><span class="fr">Point de la Prop. 4.2</span><span class="en">Point of Prop. 4.2</span></span><strong id="hm-pt-univ"></strong></div>
-          <div class="kv"><span><span class="fr">Points avec au moins un mot</span><span class="en">Points with at least one word</span></span><strong id="hm-supp">0</strong></div>
-          <div id="hm-words" class="word-box"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 3: WORDS OF VALUE ZERO -->
-  <section>
-    <div class="eyebrow"><span class="fr">03 · L’idée clé</span><span class="en">03 · The Key Idea</span></div>
-    <h2>
-      <span class="fr">Pourquoi n = 1 a un bloc de plus, de longueur 5</span>
-      <span class="en">Why n = 1 Has an Extra Block of Length 5</span>
-    </h2>
-    <p class="fr">
-      Tout mot de valeur 0 se découpe d’une seule façon en blocs, eux aussi de valeur 0. Posons <strong>&gamma; = n + i = &beta; + 2n</strong> (avec &beta;&gamma; = &minus;N). Pour <span class="math">n &ge; 2</span>, on a <strong>0 &lt; 2n &lt; N</strong>, ce qui force le seul bloc autre que <code>(0)</code> : <code>(N, 2n, 1)</code>, de longueur 3. À <span class="math">n = 1</span>, l’égalité <strong>2n = 2 = N</strong> rend &gamma; divisible par &beta; et donne un second bloc <code>(2, 0, 1, 1, 1)</code> de longueur 5.
-    </p>
-    <p class="en">
-      Every word of value 0 splits in exactly one way into blocks, each of value 0. Set <strong>&gamma; = n + i = &beta; + 2n</strong> (so &beta;&gamma; = &minus;N). For <span class="math">n &ge; 2</span>, the strict inequality <strong>0 &lt; 2n &lt; N</strong> forces the only block other than <code>(0)</code>: <code>(N, 2n, 1)</code>, of length 3. At <span class="math">n = 1</span>, the equality <strong>2n = 2 = N</strong> makes &gamma; divisible by &beta; and gives a second block <code>(2, 0, 1, 1, 1)</code> of length 5.
-    </p>
-
-    <div class="stage">
-      <div class="toolbar">
-        <label>
-          <span class="fr">Base</span><span class="en">Base</span>
-          <select id="fm-n">
-            <option value="1" selected>n = 1 (N = 2 = 2n)</option>
-            <option value="2">n = 2 (N = 5 &gt; 4)</option>
-            <option value="3">n = 3 (N = 10 &gt; 6)</option>
-          </select>
-        </label>
-        <div id="fm-block-btns" style="display:flex;gap:0.45rem;flex-wrap:wrap;"></div>
-        <button class="btn ghost" style="margin-left:auto;" onclick="fmClear()"><span class="fr">Effacer</span><span class="en">Clear</span></button>
-      </div>
-
-      <div class="viz-split">
-        <div class="canvas-frame">
-          <svg id="fm-svg" viewBox="0 0 600 380" width="100%" style="display:block;"></svg>
-        </div>
-        <div class="inspector">
-          <h4 id="fm-blocks-head"><span class="fr">Chemin fermé en 0</span><span class="en">Closed Path at 0</span></h4>
-          <div class="kv"><span><span class="fr">Longueur k</span><span class="en">Length k</span></span><strong id="fm-len">0</strong></div>
-          <div class="kv"><span><span class="fr">Blocs</span><span class="en">Blocks</span></span><strong id="fm-blocks">0</strong></div>
-          <div class="kv"><span><span class="fr">Somme</span><span class="en">Sum</span></span><strong id="fm-sum" style="color:var(--red);">0</strong></div>
-          <div id="fm-steps" class="word-box"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: PROOF & VERIFICATION -->
-  <section>
-    <div class="eyebrow"><span class="fr">04 · Preuve &amp; Vérification</span><span class="en">04 · Proof &amp; Verification</span></div>
-    <h2>
-      <span class="fr">Une preuve élémentaire, vérifiée en Lean 4</span>
-      <span class="en">An Elementary Proof, Checked in Lean 4</span>
-    </h2>
-
-    <div class="pillars">
-      <div class="pillar">
-        <h3><span class="fr">1. Récurrence sur 6 groupes de points</span><span class="en">1. Induction on 6 Groups of Points</span></h3>
-        <p class="fr">
-          Retirer le premier chiffre (de poids faible) envoie un point <span class="math">z</span> sur 1 enfant ou sur une paire <code>{w, w + &gamma;}</code>. On majore en même temps les sommes de <span class="math">g<sub>m</sub></span> sur 6 petits groupes de points voisins. Pour <span class="math">n &ge; 2</span>, les restes de la division par &beta; se rangent en 6 plages, décrites de la même façon pour tout <span class="math">n</span> : une seule table de 36 cases sert pour tous les <span class="math">n &ge; 2</span> (12 cases pour <span class="math">n = 1</span>).
-        </p>
-        <p class="en">
-          Removing the first (least significant) digit maps a point <span class="math">z</span> to either 1 child or a pair <code>{w, w + &gamma;}</code>. Bounding sums of <span class="math">g<sub>m</sub></span> over 6 small groups of neighbouring points at once closes the induction. For <span class="math">n &ge; 2</span>, the remainders on division by &beta; fall into 6 ranges, described in the same way for every <span class="math">n</span>: a single table of 36 cases serves for every <span class="math">n &ge; 2</span> (12 cases for <span class="math">n = 1</span>).
-        </p>
-      </div>
-      <div class="pillar">
-        <h3><span class="fr">2. Points à égalité avec 0 &amp; autres bases</span><span class="en">2. Points That Tie with 0 &amp; Other Bases</span></h3>
-        <p class="fr">
-          La Proposition 4.2 donne <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points à égalité avec 0 (4 pour <span class="math">n=1</span>, 20 pour <span class="math">n=2</span>, 100 pour <span class="math">n=3</span>), et la Proposition 4.3 montre que les quatre bases <strong>&plusmn;n &plusmn; i</strong> partagent exactement la même suite <strong>M<sub>n</sub>(k)</strong>.
-        </p>
-        <p class="en">
-          Proposition 4.2 gives <strong>2N((n&minus;1)<sup>2</sup> + 1)</strong> points that tie with 0 (4 for <span class="math">n=1</span>, 20 for <span class="math">n=2</span>, 100 for <span class="math">n=3</span>), and Proposition 4.3 shows that all four bases <strong>&plusmn;n &plusmn; i</strong> share the exact same sequence <strong>M<sub>n</sub>(k)</strong>.
-        </p>
-      </div>
-    </div>
-
-    <div class="verify-list">
-      <div class="verify-item">
-        <div class="desc">
-          <strong>Lean 4 (<code>lean/RedundantPenney.lean</code>)</strong><br>
-          <span class="fr">Lean 4.36.0 (bibliothèque de base <code>Init</code> seule, aucun <code>sorry</code>, aucun <code>native_decide</code>). Formalise le Théorème 1.2 : <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) et <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (tout <span class="math">n &ge; 2</span>). La description des mots de valeur 0 par blocs (Proposition 2.2) n’est pas formalisée, seul le comptage qui en résulte l’est. Les taux de croissance (Corollaire 4.1) et le reste de la Section 4 sont démontrés sur papier dans <code>paper/main.tex</code>.</span>
-          <span class="en">Lean 4.36.0 (core library <code>Init</code> only, no <code>sorry</code>, no <code>native_decide</code>). Formalizes Theorem 1.2: <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = a<sub>k</sub></span> (<span class="math">n=1</span>) and <span class="math">g<sub>k</sub>(z) &le; g<sub>k</sub>(0) = b<sub>k</sub></span> (all <span class="math">n &ge; 2</span>). The description of the words of value 0 by blocks (Proposition 2.2) is not formalized, only the resulting count. The growth rates (Corollary 4.1) and the rest of Section 4 are proved on paper in <code>paper/main.tex</code>.</span>
-        </div>
-        <code>lean lean/RedundantPenney.lean</code>
-      </div>
-      <div class="verify-item">
-        <div class="desc">
-          <strong>Python (<code>scripts/verify_tables.py</code>, nécessite / requires <code>numpy</code>)</strong><br>
-          <span class="fr">Vérifie les tables de la Section 3 (<span class="math">n=1</span> et <span class="math">2 &le; n &le; 40</span>) case par case, et recalcule par énumération exhaustive, pour de petites longueurs, le maximum et tous les points à égalité avec 0 (une observation par calcul, pas un théorème).</span>
-          <span class="en">Checks all Section 3 tables (<span class="math">n=1</span> and <span class="math">2 &le; n &le; 40</span>) cell by cell, and recomputes by exhaustive enumeration, for small lengths, the maximum and all the points that tie with 0 (an observation by computation, not a theorem).</span>
-        </div>
-        <code>python scripts/verify_tables.py</code>
-      </div>
-    </div>
-  </section>
-
+<section>
+<h2 lang="fr">Plus général</h2>
+<h2 lang="en">More general</h2>
+<p lang="fr">La même preuve vaut pour toute base &beta; qui est une racine non entière de <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var>, avec <var>t</var> et <var>N</var> entiers, 2 &le; <var>t</var> &le; <var>N</var>, et les chiffres 0, &hellip;, <var>N</var> : aucun nombre <var>u</var> + <var>v</var>&beta; (<var>u</var>, <var>v</var> entiers) n’a plus de mots que 0. Les sommes utilisent 1 et 3 si <var>t</var> &lt; <var>N</var>, et 1, 3 et 5 si <var>t</var> = <var>N</var>. Les bases &minus;<var>n</var> + <var>i</var> sont le cas <var>t</var> = 2<var>n</var>, <var>N</var> = <var>n</var><sup>2</sup> + 1, et <var>n</var> = 1 est le seul cas où <var>t</var> = <var>N</var>. Cette extension est prouvée dans l’article (section 5), mais pas en Lean.</p>
+<p lang="en">The same proof works for every base &beta; that is a non-integer root of <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var>, with integers 2 &le; <var>t</var> &le; <var>N</var>, and the digits 0, &hellip;, <var>N</var>: no number <var>u</var> + <var>v</var>&beta; (<var>u</var>, <var>v</var> integers) has more words than 0. The sums use 1s and 3s if <var>t</var> &lt; <var>N</var>, and 1s, 3s and 5s if <var>t</var> = <var>N</var>. The bases &minus;<var>n</var> + <var>i</var> are the case <var>t</var> = 2<var>n</var>, <var>N</var> = <var>n</var><sup>2</sup> + 1, and <var>n</var> = 1 is the only case with <var>t</var> = <var>N</var>. This extension is proved in the paper (Section 5), but not in Lean.</p>
+</section>
 </main>
 
 <footer>
-  Yanis Bardes · <em>Zero has the most representations: fixed-length expansions with one extra digit in the bases &minus;n + i</em>
+<span lang="fr">Yanis Bardes, <em>Zero has the most representations: fixed-length expansions with one extra digit in the bases &minus;n + i</em>, 2026. Les nombres de cette page sont recalculés par énumération exhaustive.</span>
+<span lang="en">Yanis Bardes, <em>Zero has the most representations: fixed-length expansions with one extra digit in the bases &minus;n + i</em>, 2026. The numbers on this page are recomputed by exhaustive enumeration.</span>
 </footer>
 
+</div>
 <script>
-function setLang(lang) {
-  document.body.setAttribute('data-lang', lang);
-  document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-  renderHeatmap();
-  renderFreeMonoid();
-}
-function setTheme(theme) {
-  document.body.setAttribute('data-theme', theme);
-  document.getElementById('btn-light').classList.toggle('active', theme === 'light');
-  document.getElementById('btn-dark').classList.toggle('active', theme === 'dark');
-  renderHeatmap();
-  renderFreeMonoid();
-}
-
-function gmul(a, b) { return [a[0]*b[0] - a[1]*b[1], a[0]*b[1] + a[1]*b[0]]; }
-function gadd(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
-function gsub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
-function gscale(c, a) { return [c*a[0], c*a[1]]; }
-function gkey(a) { return a[0] + ',' + a[1]; }
-function gfmt(a) {
-  const [x, y] = a;
-  if (y === 0) return String(x);
-  if (x === 0) return y === 1 ? 'i' : (y === -1 ? '−i' : y + 'i');
-  const sign = y > 0 ? ' + ' : ' − ';
-  const ay = Math.abs(y);
-  return x + sign + (ay === 1 ? 'i' : ay + 'i');
-}
-
-const hmN = document.getElementById('hm-n');
-const hmK = document.getElementById('hm-k');
-const hmKVal = document.getElementById('hm-k-val');
-const hmSvg = document.getElementById('hm-svg');
-
-let hmState = { n: 1, k: 6, dist: new Map(), maxVal: 1, univSet: new Set(), selected: [0, 0] };
-const MAX_K_BY_N = { 1: 9, 2: 5, 3: 3 };
-const DEFAULT_K_BY_N = { 1: 6, 2: 4, 3: 3 };
-
-function computeDist(n, k) {
-  const beta = [-n, 1];
-  const N = n*n + 1;
-  let dist = new Map();
-  dist.set('0,0', { z: [0, 0], cnt: 1 });
-  let p = [1, 0];
-  for (let step = 0; step < k; step++) {
-    const ndist = new Map();
-    for (const { z, cnt } of dist.values()) {
-      for (let d = 0; d <= N; d++) {
-        const nx = z[0] + d*p[0];
-        const ny = z[1] + d*p[1];
-        const key = nx + ',' + ny;
-        const cur = ndist.get(key);
-        if (cur) cur.cnt += cnt;
-        else ndist.set(key, { z: [nx, ny], cnt });
-      }
+(function () {
+  var root = document.documentElement;
+  var titles = { fr: "Zéro a le plus d’écritures", en: "Zero has the most representations" };
+  var buttons = document.querySelectorAll("[data-set-lang]");
+  function setLang(lang, save) {
+    if (!titles[lang]) { lang = "fr"; }
+    root.lang = lang;
+    root.setAttribute("data-lang", lang);
+    document.title = titles[lang];
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === lang ? "true" : "false");
     }
-    dist = ndist;
-    p = gmul(p, beta);
+    if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
   }
-  return dist;
-}
-
-function computeUniversalMaximizers(n, k) {
-  const beta = [-n, 1];
-  const N = n*n + 1;
-  const pows = [[1, 0]];
-  for (let j = 1; j < k; j++) pows.push(gmul(pows[j-1], beta));
-  let S = [0, 0];
-  for (let j = 0; j < k; j++) S = gadd(S, pows[j]);
-  const NS = gscale(N, S);
-  const set = new Set();
-  if (k === 0) { set.add('0,0'); return set; }
-  if (k === 1) {
-    for (let c1 = 0; c1 <= N; c1++) set.add(gkey([c1, 0]));
-    return set;
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  var nav = (navigator.language || "fr").toLowerCase();
+  setLang(saved || (nav.indexOf("fr") === 0 ? "fr" : "en"), false);
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function () { setLang(this.getAttribute("data-set-lang"), true); });
   }
-  const b1 = pows[k-1], b2 = pows[k-2];
-  const c2Max = (n - 1)*(n - 1);
-  for (let c1 = 0; c1 <= N - 1; c1++) {
-    for (let c2 = 0; c2 <= c2Max; c2++) {
-      const z = gadd(gscale(c1, b1), gscale(c2, b2));
-      set.add(gkey(z));
-      set.add(gkey(gsub(NS, z)));
-    }
-  }
-  return set;
-}
-
-function findWordsForTarget(n, k, target, limit = 50) {
-  const N = n*n + 1;
-  const words = [];
-  function dfs(remK, z, acc) {
-    if (words.length >= limit) return;
-    if (remK === 0) {
-      if (z[0] === 0 && z[1] === 0) words.push(acc.slice());
-      return;
-    }
-    for (let d = 0; d <= N; d++) {
-      const a = z[0] - d, b = z[1];
-      const re = -n*a + b, im = -a - n*b;
-      if (re % N === 0 && im % N === 0) {
-        acc.push(d);
-        dfs(remK - 1, [re / N, im / N], acc);
-        acc.pop();
-        if (words.length >= limit) return;
-      }
-    }
-  }
-  dfs(k, target, []);
-  return words;
-}
-
-function heatColor(val, maxVal, dark) {
-  const t = maxVal > 1 ? val / maxVal : 1;
-  let r, g, b;
-  if (t < 0.25) {
-    const u = t / 0.25;
-    if (dark) {
-      r = 51 + u*(56-51); g = 65 + u*(189-65); b = 85 + u*(248-85);
-    } else {
-      r = 218 + u*(56-218); g = 224 + u*(189-224); b = 234 + u*(248-234);
-    }
-  } else if (t < 0.6) {
-    const u = (t - 0.25) / 0.35;
-    r = 56 + u*(245-56); g = 189 + u*(158-189); b = 248 + u*(11-248);
-  } else {
-    const u = (t - 0.6) / 0.4;
-    r = 245 + u*(225-245); g = 158 + u*(29-158); b = 11 + u*(72-11);
-  }
-  return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
-}
-
-function updateInspector(z) {
-  hmState.selected = z;
-  const lang = document.body.getAttribute('data-lang');
-  const key = gkey(z);
-  const item = hmState.dist.get(key);
-  const cnt = item ? item.cnt : 0;
-  const isUniv = hmState.univSet.has(key);
-  document.getElementById('hm-pt-title').textContent = 'z = ' + gfmt(z);
-  document.getElementById('hm-pt-mult').textContent = cnt;
-  document.getElementById('hm-pt-max').textContent = hmState.maxVal;
-  document.getElementById('hm-pt-univ').textContent = isUniv
-    ? (lang === 'fr' ? 'Oui' : 'Yes')
-    : (lang === 'fr' ? 'Non' : 'No');
-  document.getElementById('hm-supp').textContent = hmState.dist.size;
-
-  const words = findWordsForTarget(hmState.n, hmState.k, z, 50);
-  const box = document.getElementById('hm-words');
-  if (words.length === 0) {
-    box.textContent = lang === 'fr' ? '(aucun mot)' : '(no words)';
-  } else {
-    const sep = hmState.n >= 3 ? ',' : '';
-    let txt = words.map(w => '(' + w.join(sep) + ')').join('\n');
-    if (cnt > words.length) txt += '\n... (+' + (cnt - words.length) + ')';
-    box.textContent = txt;
-  }
-}
-
-function renderHeatmap() {
-  const n = parseInt(hmN.value, 10);
-  const k = parseInt(hmK.value, 10);
-  const dark = document.body.getAttribute('data-theme') === 'dark';
-  hmKVal.textContent = k;
-  const dist = computeDist(n, k);
-  let maxVal = 0;
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const { z, cnt } of dist.values()) {
-    if (cnt > maxVal) maxVal = cnt;
-    if (z[0] < minX) minX = z[0];
-    if (z[0] > maxX) maxX = z[0];
-    if (z[1] < minY) minY = z[1];
-    if (z[1] > maxY) maxY = z[1];
-  }
-  const univSet = computeUniversalMaximizers(n, k);
-  hmState = { n, k, dist, maxVal, univSet, selected: [0, 0] };
-
-  const lang = document.body.getAttribute('data-lang');
-  const totalWords = Math.pow(n*n + 2, k);
-  document.getElementById('hm-summary').textContent = lang === 'fr'
-    ? `${totalWords.toLocaleString('fr-FR')} mots · max g_${k}(0) = ${maxVal}`
-    : `${totalWords.toLocaleString('en-US')} words · max g_${k}(0) = ${maxVal}`;
-
-  const W = 600, H = 420, pad = 34;
-  const spanX = Math.max(2, maxX - minX + 2);
-  const spanY = Math.max(2, maxY - minY + 2);
-  const cell = Math.min((W - 2*pad) / spanX, (H - 2*pad) / spanY);
-  const ox = pad + ((W - 2*pad) - cell * spanX) / 2;
-  const oy = pad + ((H - 2*pad) - cell * spanY) / 2;
-  const sx = x => ox + (x - minX + 1) * cell;
-  const sy = y => oy + (maxY - y + 1) * cell;
-
-  const axisCol = dark ? '#334155' : '#cbd5e1';
-  const ringCol = dark ? '#f8fafc' : '#0f172a';
-  const parts = [];
-  const x0 = sx(0), y0 = sy(0);
-  parts.push(`<line x1="${pad}" y1="${y0.toFixed(1)}" x2="${W-pad}" y2="${y0.toFixed(1)}" stroke="${axisCol}" stroke-dasharray="3,3"/>`);
-  parts.push(`<line x1="${x0.toFixed(1)}" y1="${pad}" x2="${x0.toFixed(1)}" y2="${H-pad}" stroke="${axisCol}" stroke-dasharray="3,3"/>`);
-
-  const sorted = Array.from(dist.values()).sort((a, b) => a.cnt - b.cnt);
-  const rad = Math.max(2.6, Math.min(11, cell * 0.42));
-  for (const { z, cnt } of sorted) {
-    const cx = sx(z[0]), cy = sy(z[1]);
-    const col = heatColor(cnt, maxVal, dark);
-    const isU = univSet.has(gkey(z));
-    const r = isU ? rad + 2 : rad;
-    const stroke = isU ? ` stroke="${ringCol}" stroke-width="2"` : '';
-    parts.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}"${stroke} data-x="${z[0]}" data-y="${z[1]}"/>`);
-  }
-  parts.push(`<text x="${(x0+8).toFixed(1)}" y="${(y0-8).toFixed(1)}" font-size="11.5" font-weight="700" fill="${ringCol}">0</text>`);
-  hmSvg.innerHTML = parts.join('');
-
-  hmSvg.querySelectorAll('circle').forEach(el => {
-    const handler = () => updateInspector([parseInt(el.getAttribute('data-x'), 10), parseInt(el.getAttribute('data-y'), 10)]);
-    el.addEventListener('mouseenter', handler);
-    el.addEventListener('click', handler);
-  });
-  updateInspector([0, 0]);
-}
-
-hmN.addEventListener('change', () => {
-  const n = parseInt(hmN.value, 10);
-  hmK.max = MAX_K_BY_N[n];
-  hmK.value = DEFAULT_K_BY_N[n];
-  renderHeatmap();
-});
-hmK.addEventListener('input', renderHeatmap);
-
-// Free Monoid Visualizer
-const fmN = document.getElementById('fm-n');
-const fmBtns = document.getElementById('fm-block-btns');
-const fmSvg = document.getElementById('fm-svg');
-let fmSeq = [];
-
-function getBlocksForN(n) {
-  const N = n*n + 1;
-  if (n === 1) {
-    return [
-      { label: '(0)', digits: [0], color: '#64748b', cls: 'ghost' },
-      { label: '(2,2,1)', digits: [2, 2, 1], color: '#e11d48', cls: 'red' },
-      { label: '(2,0,1,1,1)', digits: [2, 0, 1, 1, 1], color: '#d97706', cls: 'amber' }
-    ];
-  }
-  return [
-    { label: '(0)', digits: [0], color: '#64748b', cls: 'ghost' },
-    { label: `(${N},${2*n},1)`, digits: [N, 2*n, 1], color: '#0284c7', cls: 'blue' }
-  ];
-}
-
-function fmClear() { fmSeq = []; renderFreeMonoid(); }
-
-function rebuildFmButtons() {
-  const n = parseInt(fmN.value, 10);
-  const blocks = getBlocksForN(n);
-  fmBtns.innerHTML = '';
-  for (const b of blocks) {
-    const btn = document.createElement('button');
-    btn.className = 'btn ' + b.cls;
-    btn.textContent = '+ ' + b.label;
-    btn.onclick = () => {
-      if (fmSeq.reduce((s, x) => s + x.digits.length, 0) + b.digits.length <= 12) {
-        fmSeq.push(b);
-        renderFreeMonoid();
-      }
-    };
-    fmBtns.appendChild(btn);
-  }
-  fmSeq = n === 1 ? [blocks[2]] : [blocks[1]];
-  renderFreeMonoid();
-}
-
-function renderFreeMonoid() {
-  const n = parseInt(fmN.value, 10);
-  const dark = document.body.getAttribute('data-theme') === 'dark';
-  const beta = [-n, 1];
-  const digits = [], segColors = [];
-  for (const b of fmSeq) {
-    for (const d of b.digits) { digits.push(d); segColors.push(b.color); }
-  }
-  const pts = [[0, 0]];
-  let p = [1, 0], cur = [0, 0];
-  const stepLines = [];
-  for (let j = 0; j < digits.length; j++) {
-    const d = digits[j];
-    const term = gscale(d, p);
-    cur = gadd(cur, term);
-    pts.push(cur);
-    stepLines.push(`j=${j}: +${d}·β^${j} = ${gfmt(term)} ⇒ ${gfmt(cur)}`);
-    p = gmul(p, beta);
-  }
-
-  document.getElementById('fm-len').textContent = digits.length;
-  document.getElementById('fm-blocks').textContent = fmSeq.length ? fmSeq.map(b => b.label).join(' · ') : '0';
-  document.getElementById('fm-sum').textContent = gfmt(cur);
-  document.getElementById('fm-steps').textContent = stepLines.length ? stepLines.join('\n') : '(0)';
-
-  const W = 600, H = 380, pad = 42;
-  let minX = -1, maxX = 1, minY = -1, maxY = 1;
-  for (const pt of pts) {
-    if (pt[0] < minX) minX = pt[0];
-    if (pt[0] > maxX) maxX = pt[0];
-    if (pt[1] < minY) minY = pt[1];
-    if (pt[1] > maxY) maxY = pt[1];
-  }
-  const spanX = Math.max(2, (maxX - minX) * 1.25);
-  const spanY = Math.max(2, (maxY - minY) * 1.25);
-  const cxMid = (minX + maxX) / 2, cyMid = (minY + maxY) / 2;
-  const scale = Math.min((W - 2*pad) / spanX, (H - 2*pad) / spanY);
-  const sx = x => W/2 + (x - cxMid) * scale;
-  const sy = y => H/2 - (y - cyMid) * scale;
-
-  const axisCol = dark ? '#334155' : '#cbd5e1';
-  const inkCol = dark ? '#f8fafc' : '#0f172a';
-  const out = [];
-  out.push(`<defs><marker id="fm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="${inkCol}"/></marker></defs>`);
-  const x0 = sx(0), y0 = sy(0);
-  out.push(`<line x1="${pad/2}" y1="${y0.toFixed(1)}" x2="${W-pad/2}" y2="${y0.toFixed(1)}" stroke="${axisCol}" stroke-width="1.2"/>`);
-  out.push(`<line x1="${x0.toFixed(1)}" y1="${pad/2}" x2="${x0.toFixed(1)}" y2="${H-pad/2}" stroke="${axisCol}" stroke-width="1.2"/>`);
-
-  for (let j = 0; j < pts.length - 1; j++) {
-    const x1 = sx(pts[j][0]), y1 = sy(pts[j][1]);
-    const x2 = sx(pts[j+1][0]), y2 = sy(pts[j+1][1]);
-    const dist = Math.hypot(x2 - x1, y2 - y1);
-    if (dist > 1) {
-      const ex = x2 - (x2 - x1) * Math.min(0.4, 8 / dist);
-      const ey = y2 - (y2 - y1) * Math.min(0.4, 8 / dist);
-      out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${segColors[j]}" stroke-width="2.6" marker-end="url(#fm-arr)"/>`);
-    }
-  }
-  for (let j = 0; j < pts.length; j++) {
-    const cx = sx(pts[j][0]), cy = sy(pts[j][1]);
-    const isZero = pts[j][0] === 0 && pts[j][1] === 0;
-    const col = isZero ? inkCol : segColors[Math.max(0, j-1)];
-    out.push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isZero ? 6 : 4.2}" fill="${col}" stroke="${dark ? '#0b1120' : '#fff'}" stroke-width="1.6"/>`);
-    if (!isZero && pts.length <= 10) {
-      out.push(`<text x="${cx.toFixed(1)}" y="${(cy-9).toFixed(1)}" font-size="10.5" font-weight="600" fill="${col}" text-anchor="middle">${gfmt(pts[j])}</text>`);
-    }
-  }
-  out.push(`<text x="${(x0-9).toFixed(1)}" y="${(y0+16).toFixed(1)}" font-size="12" font-weight="800" fill="${inkCol}" text-anchor="end">0</text>`);
-  fmSvg.innerHTML = out.join('');
-}
-
-fmN.addEventListener('change', rebuildFmButtons);
-renderHeatmap();
-rebuildFmButtons();
+})();
 </script>
 </body>
 </html>

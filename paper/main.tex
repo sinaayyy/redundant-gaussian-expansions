@@ -41,7 +41,9 @@ than $0$. The count for $0$ is explicit: it is the number of ways to write $k$ a
 1s, 3s and 5s when $n=1$, and of 1s and 3s for every $n \ge 2$, so it does not depend on $n$. The
 proof is an induction on $k$ that only looks at what happens when the lowest digit is removed, with
 a table of 12 cases for $n=1$ and 36 cases for all $n \ge 2$; the main theorem is also checked in
-the proof assistant Lean~4.
+the proof assistant Lean~4. The same proof works for every base that is a non-integer root of
+$x^2 + tx + N$ with integers $2 \le t \le N$ and the digits $0, \dots, N$; the count uses 1s and 3s
+if $t < N$, and 1s, 3s and 5s if $t = N$.
 \end{abstract}
 
 \maketitle
@@ -127,16 +129,15 @@ sequence~\cite{Stern1858, Reznick1990}; on the integers below $2^k$ its maximum 
 There $0$ has a single writing, $00\cdots0$, since all powers of $2$ are positive. In the bases $-n+i$
 the opposite happens: no number is written in more ways than $0$.
 
-\subsection{Method and consequences}
-The proof is given in Section~\ref{sec:proof}. It rests on Lemma~\ref{lem:step}, which says what
-happens when the first (least significant) digit of a word is removed. A bound for a single point cannot be proved by induction on
-its own, so we bound the sum of $g_k$ over a few neighbouring points, for six small groups of points
-at once. The cases form two tables: $12$ cases for $n = 1$, and $36$ cases that serve for every
-$n \ge 2$ at once. Section~\ref{sec:max} gives three short consequences: the growth rate of $M_n(k)$
-(Corollary~\ref{cor:growth}); a family of points that tie with $0$, $2N\bigl((n-1)^2 + 1\bigr)$ of them for $k \ge 4$
-(Proposition~\ref{prop:argmax}); and the fact that the bases $-n - i$, $n + i$ and $n - i$ have the
-same maximum $M_n(k)$ (Proposition~\ref{prop:signs}). Section~\ref{sec:final} describes the formal
-proof.
+\subsection{Method and further results}
+Section~\ref{sec:proof} proves Theorem~\ref{thm:main} by removing the first (least significant)
+digit of a word (Lemma~\ref{lem:step}), with two tables: $12$ cases for $n = 1$, and $36$ cases that
+serve for every $n \ge 2$ at once. Section~\ref{sec:max} gives explicit bounds for $M_n(k)$ and other
+points that tie with $0$. Section~\ref{sec:general} extends the theorem, with the same proof, to
+every base that is a non-integer root of $x^2 + tx + N$, where $t$ and $N$ are now any integers with
+$2 \le t \le N$, with the digits $0, \dots, N$ (Theorem~\ref{thm:general}); it also shows that the
+bases $-n - i$, $n + i$ and $n - i$ have the same maximum $M_n(k)$. Section~\ref{sec:final}
+describes the formal proof.
 
 \subsection{Related work}
 Earlier work on extra digits mostly studies, or counts, the most economical writings, those with the
@@ -238,10 +239,9 @@ $0$ and the compositions of $k$ into these parts.
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
 
 By Proposition~\ref{prop:zero} it remains to show $g_k(z) \le a_k$ (for $n = 1$) and
-$g_k(z) \le b_k$ (for $n \ge 2$). Removing the first (least significant) digit expresses $g_k$ at one
-point through $g_{k-1}$ at one or two points (Lemma~\ref{lem:step}). A bound for a single point
-therefore cannot be proved by induction on its own: we need bounds for sums over a few points, and these
-sums must reproduce themselves.
+$g_k(z) \le b_k$ (for $n \ge 2$). Removing the first digit expresses $g_k$ at one point through
+$g_{k-1}$ at one or two points (Lemma~\ref{lem:step}), so the induction needs bounds for sums of
+$g_k$ over a few neighbouring points.
 
 \subsection{Six groups of points}
 For $x \in \Zi$ consider the following small groups of neighbouring points, which we call
@@ -263,8 +263,7 @@ $\st{F}$ & $x,\ x + 1,\ x + \gamma,\ x + 1 - \gamma$ & $a_{m+2}$ & --- \\
 \bottomrule
 \end{tabular}
 \end{center}
-So for $n = 1$ we use the six patterns S, P, Q, A, B, F, and for $n \ge 2$ the six patterns
-S, P, Q, I, A, B. For example, $\st{P}$ at level $m$ claims
+For example, $\st{P}$ at level $m$ claims
 $g_m(x) + g_m(x + \gamma) \le b_{m+1}$ for all $x$ when $n \ge 2$. The claim $\st{S}$ is the inequality
 of Theorem~\ref{thm:main}.
 
@@ -278,12 +277,12 @@ each pattern the points are distinct, so every sum is at most $1$; every bound e
 (for instance $a_0 + a_{-2} = 1$ and $b_0 + b_{-1} = 1$).
 
 \emph{Induction step.} Let $m \ge 1$ and assume all claims at level $m - 1$. Write $x = \beta y + \rho$
-as in (F2) and let $h = g_{m-1}$. Lemma~\ref{lem:step} replaces each point of a pattern by one or
+as in (F2). Lemma~\ref{lem:step} replaces each point of a pattern by one or
 two points at level $m - 1$, which we call its \emph{children}. We then group the children of a
 pattern into patterns again, apply the claims at level $m - 1$ to each group, and compare the sum of
 the bounds with the bound to be proved. We write $u = y + 1 - \gamma$.
 
-\subsection{The case \texorpdfstring{$n = 1$}{n = 1}}
+\subsection{The case \texorpdfstring{$n = 1$}{n = 1}}\label{sec:n1}
 Here $N = 2$, $\gamma = 1 + i$ and $\rho \in \{0, 1\}$. Lemma~\ref{lem:step} gives:
 \begin{center}
 \small
@@ -321,7 +320,7 @@ columns A and B together) require respectively
 \end{gather*}
 They hold because $a_m - a_{m-1} = a_{m-3} + a_{m-5} \ge 0$ and $a_{m+1} - a_m - a_{m-2} = a_{m-4} \ge 0$.
 
-\subsection{The case \texorpdfstring{$n \ge 2$}{n >= 2}}
+\subsection{The case \texorpdfstring{$n \ge 2$}{n >= 2}}\label{sec:n2}
 Now $2n < N$, and the integers $1$, $2n - 1$, $2n$ are nonzero and pairwise distinct modulo $N$. The
 remainder $\rho$ falls into one of six ranges (the second is empty when $n = 2$), and
 Lemma~\ref{lem:step} gives:
@@ -373,82 +372,143 @@ This completes the proof of Proposition~\ref{prop:induction}, and hence of Theor
 
 \section{Consequences}\label{sec:max}
 
-\subsection{Growth rate}
-
 \begin{corollary}\label{cor:growth}
-As $k \to \infty$, $M_1(k)^{1/k} \to B \approx 1.5701$, the real root of $x^5 - x^4 - x^2 - 1$, and
-$M_n(k)^{1/k} \to \psi \approx 1.4656$, the real root of $x^3 - x^2 - 1$, for every $n \ge 2$.
+Let $B \approx 1.5701$ be the positive root of $x^5 = x^4 + x^2 + 1$ and $\psi \approx 1.4656$ the
+positive root of $x^3 = x^2 + 1$. For all $k \ge 0$,
+\[
+  B^{k-4} \le M_1(k) \le B^k, \qquad \psi^{k-2} \le M_n(k) \le \psi^k \quad (n \ge 2).
+\]
+In particular $M_1(k)^{1/k} \to B$ and $M_n(k)^{1/k} \to \psi$ as $k \to \infty$.
 \end{corollary}
 
 \begin{proof}
-By Theorem~\ref{thm:main} we may take $c_k = a_k$ and $P = \{1, 3, 5\}$ (for $n = 1$), or $c_k = b_k$
-and $P = \{1, 3\}$ (for $n \ge 2$). Let $m = \max P$, so that $c_k = \sum_{p \in P} c_{k-p}$ for
-$k \ge m$, and $c_k \ge 1$ for all $k \ge 0$ (as $k = 1 + \dots + 1$). The function
-$f(x) = 1 - \sum_{p \in P} x^{-p}$ is strictly increasing on $(0, \infty)$, tends to $-\infty$ at $0$ and to $1$ at
-$\infty$, so it has exactly one positive zero $\lambda$; as $f(1) < 0$, $\lambda > 1$. Since
-$x^m f(x) = x^5 - x^4 - x^2 - 1$ (respectively $x^3 - x^2 - 1$), $\lambda$ is the only positive root of
-this polynomial. Both polynomials are negative for $x \le 0$, so this is their only real root.
+By Theorem~\ref{thm:main}, $M_n(k) = c_k$ with $c_k = a_k$ and $P = \{1, 3, 5\}$ (for $n = 1$), or
+$c_k = b_k$ and $P = \{1, 3\}$ (for $n \ge 2$). Let $r = \max P$, so that
+$c_k = \sum_{p \in P} c_{k-p}$ for $k \ge r$. The function $f(x) = \sum_{p \in P} x^{-p}$ is strictly
+decreasing on $(0, \infty)$, tends to $\infty$ at $0$ and to $0$ at $\infty$, and $f(1) > 1$. So
+$f(\lambda) = 1$ for exactly one $\lambda > 0$, and $\lambda > 1$. Multiplying $f(x) = 1$ by $x^r$
+gives the equation of the statement, so $\lambda$ is its positive root $B$ (respectively $\psi$).
 
-We now check the standard fact that a linear recurrence with nonnegative coefficients grows like the
-positive root of its characteristic polynomial. Let $C = \max_{0 \le j < m} c_j \lambda^{-j}$, so that
-$c_j \le C\lambda^j$ for $j < m$. For $k \ge m$, if $c_j \le C\lambda^j$ for all $j < k$, then
-$c_k = \sum_{p} c_{k-p} \le C\lambda^k \sum_p \lambda^{-p} = C\lambda^k$, because $f(\lambda) = 0$. In the
-same way, $c_j \ge 1 \ge \lambda^{j-m+1}$ for $0 \le j < m$, and the same induction gives
-$c_k \ge \lambda^{k-m+1}$ for all $k \ge 0$. Hence
-$\lambda^{(k-m+1)/k} \le c_k^{1/k} \le C^{1/k}\lambda$, and both bounds tend to $\lambda$.
+We show $\lambda^{k-r+1} \le c_k \le \lambda^k$ by induction on $k$. For $k < r$ we have
+$c_k \ge 1 \ge \lambda^{k-r+1}$. Also $c_k \le \lambda^k$ for $k < r$: indeed $c_k = 1$, except
+$a_3 = 2$ and $a_4 = 3$, and $B > 3/2$ because $f(3/2) = 266/243 > 1$ for $P = \{1, 3, 5\}$, so
+$B^3 > 2$ and $B^4 > 3$. For $k \ge r$, the induction hypothesis gives
+$c_k = \sum_{p} c_{k-p} \le \sum_p \lambda^{k-p} = \lambda^k f(\lambda) = \lambda^k$, and in the same
+way $c_k \ge \lambda^{k-r+1} f(\lambda) = \lambda^{k-r+1}$.
 \end{proof}
 
-\subsection{Points that tie with \texorpdfstring{$0$}{0}}
-Let $S_k = \sum_{j<k} \beta^j$. Replacing every digit $d$ of a word by $N - d$ maps the words of value
-$z$ one-to-one onto the words of value $N S_k - z$, so
+\emph{Points that tie with $0$.} Let $S_k = \sum_{j<k} \beta^j$. Replacing every digit $d$ of a word
+by $N - d$ maps the words of value $z$ one-to-one onto the words of value $N S_k - z$, so
 \begin{equation}\label{eq:complement}
   g_k(z) = g_k(N S_k - z) \qquad (z \in \Zi).
 \end{equation}
 
 \begin{proposition}\label{prop:argmax}
-Let $k \ge 2$. Every point $z$ of $\mathcal{M}_{n,k} = \mathcal{M}^0 \cup (N S_k - \mathcal{M}^0)$, where
-\[
-  \mathcal{M}^0 = \bigl\{ c_1\beta^{k-1} + c_2\beta^{k-2} : 0 \le c_1 \le N - 1,\ 0 \le c_2 \le (n-1)^2 \bigr\},
-\]
-satisfies $g_k(z) = g_k(0) = M_n(k)$; so $0$ is not the only point where the maximum is reached. For
-$k \ge 4$ these $2N\bigl((n-1)^2 + 1\bigr)$ points are distinct. For $n = 1$ this gives the four points
-$0$, $\beta^{k-1}$, $2S_k$ and $2S_k - \beta^{k-1}$.
+Let $k \ge 2$, $0 \le c_1 \le N - 1$ and $0 \le c_2 \le (n-1)^2$. The points
+$z = c_1\beta^{k-1} + c_2\beta^{k-2}$ and $N S_k - z$ have as many words of length $k$ as $0$. So the
+maximum is also reached outside $0$, for instance at $\beta^{k-1}$.
 \end{proposition}
 
 \begin{proof}
 By Proposition~\ref{prop:zero}, every word of value $0$ and length $k \ge 2$ has last (most
 significant) digit $d_{k-1}$ at most $1$ and second-to-last digit $d_{k-2}$ at most $2n$. Adding $c_1$
 to $d_{k-1}$ and $c_2$ to $d_{k-2}$ keeps all digits in $\cD$, since $1 + c_1 \le N$ and
-$2n + c_2 \le N$. This maps the words of value $0$ one-to-one to words of value
-$c_1\beta^{k-1} + c_2\beta^{k-2}$, so $g_k$ is at least $g_k(0)$ there, and equality holds by
-Theorem~\ref{thm:main}. The second half follows from~\eqref{eq:complement}.
-
-For distinctness, $c_1\beta + c_2$ determines $c_1$ (its imaginary part) and then $c_2$. It remains to
-see that $z + z' \ne N S_k$ for $z, z' \in \mathcal{M}^0$. As $S_k \equiv 1 \pmod\beta$ and
-$N = -\beta\gamma$, the largest power of $\beta$ dividing $N S_k$ is $\beta$ when $n \ge 2$ (because
-$\gamma \not\equiv 0$) and $\beta^2$ when $n = 1$ (because $\gamma = -i\beta$). On the other hand
-$z + z'$ is divisible by $\beta^{k-2}$, and by $\beta^{k-1}$ when $n = 1$ (then $c_2 = 0$); for $k \ge 4$
-this is a higher power.
+$2n + c_2 \le N$. This maps the words of value $0$ one-to-one to words of value $z$, so
+$g_k(z) \ge g_k(0)$, with equality by Theorem~\ref{thm:main}. For $N S_k - z$
+use~\eqref{eq:complement}.
 \end{proof}
 
-We do not know whether, for large $k$, these are all the points that tie with $0$.
+We do not know whether, for large $k$, other points tie with $0$.
 
-\subsection{The other three bases}
+\section{Other quadratic bases}\label{sec:general}
+
+The proof uses little about $-n + i$. In this section $N$ no longer stands for $n^2 + 1$: let $t$ and
+$N$ be integers with $2 \le t \le N$, and let $\beta$ be a root of $x^2 + tx + N$ that is not an
+integer. Then $\beta$ is irrational, because a rational root of such a polynomial is an integer. We
+consider the numbers $u + v\beta$ with $u, v \in \Z$. Here $u$ and $v$ are determined by the number,
+and the product of two such numbers is again such a number, because $\beta^2 = -t\beta - N$. The
+digits are $0, 1, \dots, N$; words, their values and $g_k$ are defined as in the introduction.
+
+\begin{theorem}\label{thm:general}
+For every $k \ge 0$, no number $u + v\beta$ has more words of length $k$ than $0$, which has $b_k$
+of them if $t < N$, and $a_k$ if $t = N$.
+\end{theorem}
+
+For $t = 2n$, $N = n^2 + 1$ and $\beta = -n + i$ this is Theorem~\ref{thm:main}, whose exception
+$n = 1$ is the case $t = N$. Two other examples are $\beta = (-3 + i\sqrt{3})/2$ (with $t = N = 3$)
+and the real number $\beta = -3 + \sqrt{2}$ (with $t = 6$, $N = 7$).
+
+\begin{proof}
+Put $\gamma = \beta + t$. Then $\beta\gamma = \beta^2 + t\beta = -N$: this is (F1) with $2n$ replaced
+by $t$, and we make this replacement everywhere. Next, $\beta(c + d\beta) = -Nd + (c - td)\beta$, so
+the multiples of $\beta$ are the numbers $u + v\beta$ with $N \mid u$. This gives (F2), the remainder
+of $u + v\beta$ being the remainder of $u$ on division by $N$. Lemma~\ref{lem:step} and its proof
+then hold as written, with $s = \rho + p + tq$.
+
+\emph{Words of value $0$.} As in the proof of Proposition~\ref{prop:zero}, a word of value $0$ begins
+with $0$ or $N$, and after $N$ the remaining value is $\gamma = \beta + t$. If $t < N$, the digits $t$
+and $1$ are then forced: the blocks are $0$ and $(N)(t)(1)$, and $g_k(0) = b_k$. If $t = N$, the
+second digit is $N$ or $0$. After $N$ the remaining value is $(\gamma - N)/\beta = 1$: this gives the
+block $(N)(N)(1)$. After $0$ the remaining values are $\gamma/\beta = 1 - \gamma$, then
+$-\gamma/\beta = \gamma - 1$, then $1$, with remainders $1$, $N - 1$, $1$: this gives the block
+$(N)(0)(1)(N-1)(1)$, and $g_k(0) = a_k$.
+
+\emph{The inequality.} We prove Proposition~\ref{prop:induction} in this setting, with the patterns
+and bounds of the case $n \ge 2$ if $t < N$, and of the case $n = 1$ if $t = N$. Level $0$ is as
+before, since the points of a pattern are distinct ($\beta$ is irrational).
+
+\emph{Induction step for $t < N$.} Section~\ref{sec:n2} uses $n$ only through (F1), (F2),
+Lemma~\ref{lem:step} and the inequalities $1 < 2n - 1 < 2n < N$. So if $3 \le t < N$, both tables of
+Section~\ref{sec:n2} hold as printed, with $2n$ replaced by $t$ (the second range of $\rho$ is empty
+if $t = N - 1$, the fifth if $t = 3$). If $t = 2$, the first three rows of these tables still hold,
+the fifth range is empty, and the fourth and sixth ranges are the same row $\rho = N - 1$. In this
+row the children are $y$ for $x$; $y - \gamma$ and $y$ for $x + 1$; $u$ for $x + \gamma$; $u$ and
+$y + 1$ for $x + \gamma - 1$. We group them as in the fourth range for the patterns S, P, Q, B, and
+as in the sixth range for I and A; the bounds add up as there.
+
+\emph{Induction step for $t = N$.} If $N = 2$, the tables of Section~\ref{sec:n1} hold as printed.
+Let $N \ge 3$. The row $\rho = 0$ of both tables is unchanged. For $\rho \ge 1$, Lemma~\ref{lem:step}
+gives the children of the row $\rho = 1$ of Section~\ref{sec:n1}, except that the children
+$y - \gamma$ of $x + 1$ and $y - 1$ of $x + 1 - \gamma$ are present only if $\rho = N - 1$, and the
+child $y + 1$ of $x + \gamma - 1$ only if $\rho = 1$. We group the children as follows (the second
+row is absent if $N = 3$):
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$\rho$ & $\st{S}$ & $\st{P}$ & $\st{Q}$ & $\st{A}$ & $\st{B}$ & $\st{F}$ \\
+\midrule
+$1$ & S$[y]$ & Q$[u]$ & B$[u]$ & Q$[u]$+S$[y]$ & B$[u]$+S$[u]$ & Q$[u]$+Q$[y]$ \\
+$2, \dots, N - 2$ & S$[y]$ & Q$[u]$ & Q$[u]$ & Q$[u]$+S$[y]$ & Q$[u]$+S$[u]$ & Q$[u]$+Q$[y]$ \\
+$N - 1$ & S$[y]$ & Q$[u]$ & Q$[u]$ & A$[y{-}\gamma]$+S$[y]$ & Q$[u]$+S$[u]$ & F$[y{-}1]$+Q$[u]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In each cell the bounds at level $m - 1$ add up to at most the required bound. This follows from
+$a_{m+2} = a_{m+1} + a_{m-1} + a_{m-3}$, from the three inequalities of Section~\ref{sec:n1}, and
+from $a_{m-1} + a_{m-3} \le a_m + a_{m-2}$, which holds because the sequence is non-decreasing.
+\end{proof}
+
+The condition $t \ge 2$ cannot be dropped: for $t = 1$ and $N = 2$ the words $20000$, $01010$,
+$01221$, $20211$, $22110$ all have value $2$ (use $\beta^2 = -\beta - 2$), while $0$ has only
+$b_5 = 4$ words of length $5$ (as above, its blocks are $0$ and $211$).
 
 \begin{proposition}\label{prop:signs}
-The bases $-n + i$, $-n - i$, $n + i$ and $n - i$, with the digits $\{0, \dots, N\}$, have the same
-maximum $M_n(k)$ for every $k$.
+With the digits $0, \dots, N$, the largest number of words of length $k$ with the same value is the
+same in the bases $\beta$ and $-\beta$. In particular the bases $-n - i$, $n + i$ and $n - i$, with
+the digits $0, \dots, n^2 + 1$, have the same maximum $M_n(k)$ as $-n + i$.
 \end{proposition}
 
 \begin{proof}
-Complex conjugation of digit words shows $g^{(\overline\beta)}_k(\overline z) = g^{(\beta)}_k(z)$. For the
-base $-\beta$, replace each digit $d_j$ with $j$ odd by $N - d_j$ and keep the others. This is a
-bijection of $\cD^k$, and since $(-\beta)^j = -\beta^j$ for odd $j$,
-\[
-  \sum_{j<k} d_j(-\beta)^j = \sum_{j<k} d'_j\beta^j - N C_k, \qquad
-  C_k = \sum_{\substack{j < k\\ j \text{ odd}}} \beta^j .
-\]
-Hence $g^{(-\beta)}_k(z) = g^{(\beta)}_k(z + N C_k)$. Conjugating once more handles $-\overline\beta$.
+Write $g^{(\beta)}_k$ and $g^{(-\beta)}_k$ for the two bases. Replace each digit $d_j$ with $j$ odd by
+$d'_j = N - d_j$ and keep the others. This is a bijection of the set of words of length $k$. Since
+$(-\beta)^j = -\beta^j$ for odd $j$, we get $\sum_{j<k} d_j(-\beta)^j = \sum_{j<k} d'_j\beta^j - N C_k$,
+where $C_k$ is the sum of the $\beta^j$ over the odd $j < k$. Hence
+$g^{(-\beta)}_k(z) = g^{(\beta)}_k(z + N C_k)$ for every $z$, and the two maxima are equal. Now let
+$\beta = -n + i$ and $N = n^2 + 1$. Complex conjugation of the values gives
+$g^{(\overline\beta)}_k(\overline z) = g^{(\beta)}_k(z)$, so the base $-n - i$ has the maximum
+$M_n(k)$; and $n \mp i = -(-n \pm i)$.
 \end{proof}
 
 \section{Formal verification}\label{sec:final}
@@ -460,16 +520,17 @@ $k$ with value $z$. In the Lean file $a_k$ and $b_k$ are defined by their recurr
 the words of value $0$ by blocks (Proposition~\ref{prop:zero}) is not formalized, only the resulting
 count. The four Lean statements are \texttt{penney\_zero\_eq\_comp} and
 \texttt{penney\_max\_multiplicity} ($n = 1$), and \texttt{general\_zero\_eq\_comp} and
-\texttt{general\_max\_multiplicity} ($n \ge 2$). Section~\ref{sec:max} is not formalized. The script \texttt{verify\_tables.py} checks the tables of
-Section~\ref{sec:proof} cell by cell, for $n = 1$ and $2 \le n \le 40$. Both files are at
+\texttt{general\_max\_multiplicity} ($n \ge 2$). Sections~\ref{sec:max} and~\ref{sec:general} are
+not formalized: the Lean file covers the bases $-n + i$ only. The script \texttt{verify\_tables.py}
+checks the tables of Section~\ref{sec:proof} cell by cell, for $n = 1$ and $2 \le n \le 40$. Both
+files are at
 \url{https://github.com/sinaayyy/redundant-gaussian-expansions}.
 
 \paragraph{Use of AI tools.}
 AI assistants (Claude, Antigravity, ChatGPT) were used for literature search, computer experiments, the
-search for the proof method of Section~\ref{sec:proof}, drafting, and the Lean formalization. All statements
-were checked by the author; the main theorem is verified in Lean and the tables of Section~\ref{sec:proof},
-for $n = 1$ and $2 \le n \le 40$, by the companion script, and every reference was checked against the original source. The author takes
-full responsibility for the content.
+search for the proof method (Sections~\ref{sec:proof} and~\ref{sec:general}), drafting, and the Lean
+formalization. All statements were checked by the author, and every reference
+was checked against the original source. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 
