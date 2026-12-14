@@ -1,7 +1,7 @@
 # Zéro a le plus d'écritures : écritures de longueur fixe avec un chiffre en plus dans les bases $-n + i$
 
 **Auteur :** Yanis Bardes  
-**Article :** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Page courte (FR/EN) :** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Preuves Lean 4 :** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean), [`lean/QuadraticBases.lean`](lean/QuadraticBases.lean) · **English version:** [`README.md`](README.md)
+**Prépublication (Zenodo) :** [doi:10.5281/zenodo.25186964](https://doi.org/10.5281/zenodo.25186964) · **Article :** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Page courte (FR/EN) :** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Preuves Lean 4 :** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean), [`lean/QuadraticBases.lean`](lean/QuadraticBases.lean) · **English version:** [`README.md`](README.md)
 
 ## La question
 

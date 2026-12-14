@@ -1,7 +1,7 @@
 # Zero has the most representations: fixed-length expansions with one extra digit in the bases $-n + i$
 
 **Author:** Yanis Bardes  
-**Paper:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Short page (FR/EN):** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Lean 4 proofs:** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean), [`lean/QuadraticBases.lean`](lean/QuadraticBases.lean) · **Version française :** [`README.fr.md`](README.fr.md)
+**Preprint (Zenodo):** [doi:10.5281/zenodo.25186964](https://doi.org/10.5281/zenodo.25186964) · **Paper:** [`paper/main.pdf`](paper/main.pdf) ([`paper/main.tex`](paper/main.tex)) · **Short page (FR/EN):** [sinaayyy.github.io/redundant-gaussian-expansions](https://sinaayyy.github.io/redundant-gaussian-expansions/) ([`docs/index.html`](docs/index.html)) · **Lean 4 proofs:** [`lean/RedundantPenney.lean`](lean/RedundantPenney.lean), [`lean/QuadraticBases.lean`](lean/QuadraticBases.lean) · **Version française :** [`README.fr.md`](README.fr.md)
 
 ## The question
 
