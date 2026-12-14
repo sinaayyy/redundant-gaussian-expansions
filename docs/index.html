@@ -61,7 +61,7 @@
 <p class="sub" lang="en">Fixed-length expansions with one extra digit in the bases &minus;<var>n</var> + <var>i</var>.</p>
 <ul class="links">
   <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/paper/main.pdf"><span lang="fr">Article (PDF)</span><span lang="en">Paper (PDF)</span></a></li>
-  <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/lean/RedundantPenney.lean"><span lang="fr">Preuve Lean 4</span><span lang="en">Lean 4 proof</span></a></li>
+  <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/tree/main/lean"><span lang="fr">Preuves Lean 4</span><span lang="en">Lean 4 proofs</span></a></li>
   <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions/blob/main/scripts/verify_tables.py"><span lang="fr">Script de vérification</span><span lang="en">Verification script</span></a></li>
   <li><a href="https://github.com/sinaayyy/redundant-gaussian-expansions">GitHub</a></li>
 </ul>
@@ -89,8 +89,8 @@
   <figcaption lang="fr">Base &minus;1 + <var>i</var>, chiffres 0, 1, 2, longueur 5. Chaque case est un entier de Gauss (partie réelle en abscisse, partie imaginaire en ordonnée). Le nombre dans la case compte les écritures de longueur 5 de ce nombre. La case encadrée est 0 : elle a 5 écritures, et aucune case n’en a plus (5 autres en ont autant). Les 141 entiers de Gauss qui ont au moins une écriture sont tous dessinés.</figcaption>
 <figcaption lang="en">Base &minus;1 + <var>i</var>, digits 0, 1, 2, length 5. Each cell is a Gaussian integer (real part across, imaginary part up). The number in the cell counts the representations of length 5 of that number. The outlined cell is 0: it has 5 representations, and no cell has more (5 others have as many). All 141 Gaussian integers with at least one representation are drawn.</figcaption>
 </figure>
-<p lang="fr">En base 2 avec les chiffres 0, 1, 2, c’est le contraire : 0 n’a qu’une seule écriture.</p>
-<p lang="en">In base 2 with the digits 0, 1, 2 the opposite happens: 0 has a single writing.</p>
+<p lang="fr">En base 2 avec les chiffres 0, 1, 2, c’est le contraire : 0 n’a qu’une seule écriture. Ici, le phénomène dépasse même les bases &minus;<var>n</var> + <var>i</var> : le même théorème vaut pour toute base quadratique racine de <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var> (2 &le; <var>t</var> &le; <var>N</var>), y compris des bases réelles, et le cas <var>n</var> = 1 n’est que la frontière <var>t</var> = <var>N</var>.</p>
+<p lang="en">In base 2 with the digits 0, 1, 2 the opposite happens: 0 has a single representation. Here the result goes well beyond the bases &minus;<var>n</var> + <var>i</var>: the same theorem holds for every quadratic base that is a root of <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var> (2 &le; <var>t</var> &le; <var>N</var>), including real bases, and <var>n</var> = 1 is simply the boundary case <var>t</var> = <var>N</var>.</p>
 </section>
 
 <section>
@@ -117,25 +117,27 @@
 </section>
 
 <section>
+<h2 lang="fr">Pourquoi <var>n</var> = 1 est à part : toutes les bases quadratiques</h2>
+<h2 lang="en">Why <var>n</var> = 1 stands out: all quadratic bases</h2>
+<p lang="fr">La même preuve vaut pour toute base &beta; qui est une racine non entière de <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var>, avec <var>t</var> et <var>N</var> entiers, 2 &le; <var>t</var> &le; <var>N</var>, et les chiffres 0, &hellip;, <var>N</var> : aucun nombre <var>u</var> + <var>v</var>&beta; (<var>u</var>, <var>v</var> entiers) n’a plus d’écritures de même longueur que 0. Les sommes utilisent 1 et 3 si <var>t</var> &lt; <var>N</var>, et 1, 3 et 5 si <var>t</var> = <var>N</var>.</p>
+<p lang="en">The same proof works for every base &beta; that is a non-integer root of <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var>, with integers 2 &le; <var>t</var> &le; <var>N</var>, and the digits 0, &hellip;, <var>N</var>: no number <var>u</var> + <var>v</var>&beta; (<var>u</var>, <var>v</var> integers) has more representations of the same length than 0. The sums use 1s and 3s if <var>t</var> &lt; <var>N</var>, and 1s, 3s and 5s if <var>t</var> = <var>N</var>.</p>
+<p lang="fr">Les bases &minus;<var>n</var> + <var>i</var> correspondent à <var>t</var> = 2<var>n</var> et <var>N</var> = <var>n</var><sup>2</sup> + 1 : <var>n</var> = 1 est donc le seul cas où <var>t</var> = <var>N</var>. Le théorème s’applique aussi à d’autres bases, y compris réelles comme &beta; = &minus;3 + &radic;2 (<var>t</var> = 6, <var>N</var> = 7). La borne <var>t</var> &ge; 2 est optimale : pour <var>t</var> = 1 et <var>N</var> = 2, le nombre 2 a déjà 5 écritures de longueur 5 contre 4 pour 0. Tout cela est prouvé dans l’article (section 5) et vérifié en Lean 4.</p>
+<p lang="en">The bases &minus;<var>n</var> + <var>i</var> are the case <var>t</var> = 2<var>n</var>, <var>N</var> = <var>n</var><sup>2</sup> + 1, so <var>n</var> = 1 is the only case with <var>t</var> = <var>N</var>. The theorem also covers other bases, including real ones such as &beta; = &minus;3 + &radic;2 (<var>t</var> = 6, <var>N</var> = 7). The bound <var>t</var> &ge; 2 is sharp: for <var>t</var> = 1 and <var>N</var> = 2, the number 2 already has 5 representations of length 5 against 4 for 0. This is proved in the paper (Section 5) and checked in Lean 4.</p>
+</section>
+
+<section>
 <h2 lang="fr">La preuve en trois lignes</h2>
 <h2 lang="en">The proof in three lines</h2>
 <ol lang="fr">
   <li>Retirer le premier chiffre d’une suite de chiffres fait passer de la longueur <var>k</var> à la longueur <var>k</var> &minus; 1 : le compte d’un nombre devient le compte d’un autre nombre, ou la somme de deux comptes quand le nombre est un multiple de &beta;.</li>
   <li>Une borne sur un seul nombre ne se prouve donc pas par récurrence. On borne à la place la somme des comptes sur six petits groupes de nombres voisins, qui se ramènent les uns aux autres : 12 cas pour <var>n</var> = 1, et 36 cas qui servent pour tous les <var>n</var> &ge; 2.</li>
-  <li>Le théorème est vérifié dans l’assistant de preuve Lean 4, et un script Python revérifie les tables case par case.</li>
+  <li>Le théorème (y compris son extension quadratique) est vérifié dans l’assistant de preuve Lean 4, et un script Python revérifie les tables case par case.</li>
 </ol>
 <ol lang="en">
   <li>Removing the first digit of a digit string goes from length <var>k</var> to length <var>k</var> &minus; 1: the count of a number becomes the count of another number, or the sum of two counts when the number is a multiple of &beta;.</li>
   <li>So a bound for a single number cannot be proved by induction. Instead we bound the sum of the counts over six small groups of neighbouring numbers, which reduce to one another: 12 cases for <var>n</var> = 1, and 36 cases that serve for every <var>n</var> &ge; 2.</li>
-  <li>The theorem is checked in the proof assistant Lean 4, and a Python script rechecks the tables cell by cell.</li>
+  <li>The theorem (including its quadratic extension) is checked in the proof assistant Lean 4, and a Python script rechecks the tables cell by cell.</li>
 </ol>
-</section>
-
-<section>
-<h2 lang="fr">Plus général</h2>
-<h2 lang="en">More general</h2>
-<p lang="fr">La même preuve vaut pour toute base &beta; qui est une racine non entière de <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var>, avec <var>t</var> et <var>N</var> entiers, 2 &le; <var>t</var> &le; <var>N</var>, et les chiffres 0, &hellip;, <var>N</var> : aucun nombre <var>u</var> + <var>v</var>&beta; (<var>u</var>, <var>v</var> entiers) n’a plus d’écritures de même longueur que 0. Les sommes utilisent 1 et 3 si <var>t</var> &lt; <var>N</var>, et 1, 3 et 5 si <var>t</var> = <var>N</var>. Les bases &minus;<var>n</var> + <var>i</var> sont le cas <var>t</var> = 2<var>n</var>, <var>N</var> = <var>n</var><sup>2</sup> + 1, et <var>n</var> = 1 est le seul cas où <var>t</var> = <var>N</var>. Cette extension est prouvée dans l’article (section 5) et vérifiée en Lean.</p>
-<p lang="en">The same proof works for every base &beta; that is a non-integer root of <var>x</var><sup>2</sup> + <var>tx</var> + <var>N</var>, with integers 2 &le; <var>t</var> &le; <var>N</var>, and the digits 0, &hellip;, <var>N</var>: no number <var>u</var> + <var>v</var>&beta; (<var>u</var>, <var>v</var> integers) has more representations of the same length than 0. The sums use 1s and 3s if <var>t</var> &lt; <var>N</var>, and 1s, 3s and 5s if <var>t</var> = <var>N</var>. The bases &minus;<var>n</var> + <var>i</var> are the case <var>t</var> = 2<var>n</var>, <var>N</var> = <var>n</var><sup>2</sup> + 1, and <var>n</var> = 1 is the only case with <var>t</var> = <var>N</var>. This extension is proved in the paper (Section 5) and checked in Lean.</p>
 </section>
 </main>
 
